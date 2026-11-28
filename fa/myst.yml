@@ -43,7 +43,7 @@ project:
         - file: high-dimensional-spaces/Clustering-Validation.ipynb
     - title: مدل‌های خطی و شبکه‌های عصبی
       children:
-        # - file: learning/Linear-Regression-Perceptron-and-Online-Learning.ipynb
+        # - file: learning/Linear-Regression.ipynb
         # - file: learning/MLP-and-Backpropagation.ipynb
     - title: خوشه‌بندی و موضوع‌های دیگر
       children:
@@ -54,6 +54,10 @@ project:
         - file: high-dimensional-spaces/Practical-Issues-Cluster-Number.ipynb
         - file: high-dimensional-spaces/Hierarchical-Clustering.ipynb
         # - file: high-dimensional-spaces/Spectral-Clustering.ipynb
+        - file: high-dimensional-spaces/DBSCAN.ipynb
+        - file: high-dimensional-spaces/Fuzzy-C-Means.ipynb
+        # - file: high-dimensional-spaces/Mean-Shift.ipynb
+        # - file: high-dimensional-spaces/Affinity-Propagation.ipynb
         - file: high-dimensional-spaces/Tumor-Microarray-Example.md
         - file: high-dimensional-spaces/Self-Organizing-Maps.ipynb
     - title: فضاهای با ابعاد بالا
@@ -65,7 +69,6 @@ project:
         - file: high-dimensional-spaces/High-Dimensional-Data-and-K-Means.ipynb
         # - file: high-dimensional-spaces/Random-Projection.ipynb
         - file: high-dimensional-spaces/Image-Clustering.ipynb
-        - file: high-dimensional-spaces/Image-Clustering-Hierarchical.ipynb
     - title: جبرخطی و SVD
       children:
         - file: linear-algebra/linear-algebra-basics.md
@@ -107,7 +110,8 @@ project:
     - title: پیوست
       children:
         # - file: python/Computation-on-arrays-broadcasting.ipynb
-        # - file: Appendix-Why-k-Means-Cannot-Be-Solved-by-Differentiation-Alone.md
+        # - file: Appendix-Clustering-Measures-and-Variants.ipynb
+        # - file: Appendix-k-Means-Differentiation.md
         # - file: random-graphs/Introduction-to-NetworkX.ipynb
         # - file: linear-algebra/Example-Principal-Components-Analysis.ipynb
     - title: موضوع‌های دیگر

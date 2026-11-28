@@ -48,6 +48,8 @@ project:
         - file: notebooks/high-dimensional-spaces/Spectral-Clustering.ipynb
         - file: notebooks/high-dimensional-spaces/DBSCAN.ipynb
         - file: notebooks/high-dimensional-spaces/Fuzzy-C-Means.ipynb
+        - file: notebooks/high-dimensional-spaces/Mean-Shift.ipynb
+        - file: notebooks/high-dimensional-spaces/Affinity-Propagation.ipynb
         - file: notebooks/high-dimensional-spaces/Tumor-Microarray-Example.md
         - file: notebooks/high-dimensional-spaces/Self-Organizing-Maps.ipynb
     - title: High-Dimensional Spaces
@@ -59,7 +61,6 @@ project:
         - file: notebooks/high-dimensional-spaces/High-Dimensional-Data-and-K-Means.ipynb
         - file: notebooks/high-dimensional-spaces/Random-Projection.ipynb
         - file: notebooks/high-dimensional-spaces/Image-Clustering.ipynb
-        - file: notebooks/high-dimensional-spaces/Image-Clustering-Hierarchical.ipynb
     - title: Linear Algebra and SVD
       children:
         - file: notebooks/linear-algebra/linear-algebra-basics.md      

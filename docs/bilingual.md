@@ -233,6 +233,8 @@ MSYS_NO_PATHCONV=1 JB='C:/programs/anaconda3/envs/pth/Scripts/jupyter-book.exe' 
 - `fa/high-dimensional-spaces/K-Medoids.ipynb`
 - `fa/high-dimensional-spaces/Practical-Issues-Cluster-Number.ipynb`
 - `fa/high-dimensional-spaces/Hierarchical-Clustering.ipynb`
+- `fa/high-dimensional-spaces/DBSCAN.ipynb`
+- `fa/high-dimensional-spaces/Fuzzy-C-Means.ipynb`
 - `fa/high-dimensional-spaces/Tumor-Microarray-Example.md`
 - `fa/high-dimensional-spaces/Self-Organizing-Maps.ipynb`
 - `fa/high-dimensional-spaces/High-Dimensional-Spaces.md`
@@ -240,17 +242,16 @@ MSYS_NO_PATHCONV=1 JB='C:/programs/anaconda3/envs/pth/Scripts/jupyter-book.exe' 
 - `fa/high-dimensional-spaces/High-Dimensional-Data-and-kNN.ipynb`
 - `fa/high-dimensional-spaces/High-Dimensional-Data-and-K-Means.ipynb`
 - `fa/high-dimensional-spaces/Image-Clustering.ipynb`
-- `fa/high-dimensional-spaces/Image-Clustering-Hierarchical.ipynb`
 - `fa/linear-algebra/linear-algebra-basics.md`
 - `fa/linear-algebra/Subspaces-and-Linear-Maps.md`
 - `fa/linear-algebra/Projection.ipynb`
 - `fa/random-graphs/Graph-Theory-Intro.md`
 - `fa/other/Course-Synthesis.md`
 
-**39 صفحهٔ دیگر** از فهرست انگلیسی هنوز ترجمه نشده است؛ به ترتیب درس ادامه دهید.
+**42 صفحهٔ دیگر** از فهرست انگلیسی هنوز ترجمه نشده است؛ به ترتیب درس ادامه دهید.
 
-قاعده: **صفحه‌ای که در نسخهٔ انگلیسی منتشر نشده، فارسی هم نمی‌شود** (مثلاً `IRIS-Clustering` و
-`Silhouette-clustering` که در `myst.yml` انگلیسی کامنت‌اند) تا سوییچ به صفحهٔ ناموجود اشاره نکند.
+قاعده: **صفحه‌ای که در نسخهٔ انگلیسی منتشر نشده، فارسی هم نمی‌شود** (مثلاً `IRIS-Clustering` که در `myst.yml` انگلیسی کامنت است، و
+`Mean-Shift` و `Affinity-Propagation` که فعلاً فقط انگلیسی‌اند) تا سوییچ به صفحهٔ ناموجود اشاره نکند.
 
 پس از افزودن هر صفحهٔ تازه این را اجرا کنید تا فهرست فارسی از فهرست انگلیسی بازتولید شود؛ مدخل
 هر صفحه‌ای که وجود دارد فعال و بقیه کامنت می‌شود:

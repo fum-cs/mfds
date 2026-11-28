@@ -72,7 +72,7 @@ GENERAL = {
     ' (تشخیص تهدیدات سایبری)': '',
     ' (عملیات جستجو و نجات)': '',
 
-    # --- shared code comments (Image-Clustering, Image-Clustering-Hierarchical)
+    # --- shared code comments (Image-Clustering)
     'وارد کردن کتابخانه های مورد نیاز': 'import the required libraries',
     'تعریف پوشه ای که تصاویر jpg در آن قرار دارند': 'define the folder that holds the jpg images',
     'خواندن تصاویر و تبدیل آنها به آرایه های NumPy': 'read the images and convert them to NumPy arrays',
@@ -110,7 +110,6 @@ TARGETS = [
     'notebooks/high-dimensional-spaces/Exhaustive-Clustering.ipynb',
     'notebooks/high-dimensional-spaces/IRIS-Clustering.ipynb',
     'notebooks/high-dimensional-spaces/Image-Clustering.ipynb',
-    'notebooks/high-dimensional-spaces/Image-Clustering-Hierarchical.ipynb',
     'notebooks/high-dimensional-spaces/kNN-Classification-Evaluation.ipynb',
 ]
 
