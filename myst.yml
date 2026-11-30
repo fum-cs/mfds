@@ -37,8 +37,14 @@ project:
       children:
         - file: notebooks/learning/Linear-Regression.ipynb
         - file: notebooks/learning/MLP-and-Backpropagation.ipynb
-    - title: "Clustering: Other Algorithms"
+    - title: "Prototype Methods: VQ, LVQ, SOM" 
       children:
+        - file: notebooks/high-dimensional-spaces/Vector-Quantization.ipynb
+        - file: notebooks/high-dimensional-spaces/Learning-Vector-Quantization.ipynb
+        - file: notebooks/high-dimensional-spaces/Self-Organizing-Maps.ipynb
+    - title: Clustering,  Other topics
+      children:
+        - file: notebooks/high-dimensional-spaces/Exhaustive-Clustering.ipynb
         - file: notebooks/high-dimensional-spaces/Proximity-Matrices-and-Dissimilarity.ipynb
         - file: notebooks/high-dimensional-spaces/Three-Families-of-Clustering-Algorithms.ipynb
         - file: notebooks/high-dimensional-spaces/K-Medoids.ipynb
@@ -50,11 +56,6 @@ project:
         - file: notebooks/high-dimensional-spaces/Mean-Shift.ipynb
         - file: notebooks/high-dimensional-spaces/Affinity-Propagation.ipynb
         - file: notebooks/high-dimensional-spaces/Tumor-Microarray-Example.md
-    - title: "Prototype Methods: VQ, LVQ, SOM"
-      children:
-        - file: notebooks/high-dimensional-spaces/Vector-Quantization.ipynb
-        - file: notebooks/high-dimensional-spaces/Learning-Vector-Quantization.ipynb
-        - file: notebooks/high-dimensional-spaces/Self-Organizing-Maps.ipynb
     - title: High-Dimensional Spaces
       children:
         - file: notebooks/high-dimensional-spaces/High-Dimensional-Spaces.md
@@ -109,12 +110,11 @@ project:
         - file: notebooks/Appendix-k-Means-Differentiation.md
         - file: notebooks/random-graphs/Introduction-to-NetworkX.ipynb
         - file: notebooks/linear-algebra/Example-Principal-Components-Analysis.ipynb
-    - title: Other Topics
-      children:
-        - file: notebooks/high-dimensional-spaces/Exhaustive-Clustering.ipynb
-        - file: notebooks/other/Course-Synthesis.md
+    # - title: Other Topics
+    #   children:
     - title: Course Plan Fall 2026
       children:
+        - file: notebooks/other/Course-Synthesis.md
         - file: course-plan-fall-2026.md
 
 site:
