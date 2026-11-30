@@ -37,9 +37,8 @@ project:
       children:
         - file: notebooks/learning/Linear-Regression.ipynb
         - file: notebooks/learning/MLP-and-Backpropagation.ipynb
-    - title: Clustering,  Other topics
+    - title: "Clustering: Other Algorithms"
       children:
-        - file: notebooks/high-dimensional-spaces/Learning-Vector-Quantization.ipynb
         - file: notebooks/high-dimensional-spaces/Proximity-Matrices-and-Dissimilarity.ipynb
         - file: notebooks/high-dimensional-spaces/Three-Families-of-Clustering-Algorithms.ipynb
         - file: notebooks/high-dimensional-spaces/K-Medoids.ipynb
@@ -51,6 +50,10 @@ project:
         - file: notebooks/high-dimensional-spaces/Mean-Shift.ipynb
         - file: notebooks/high-dimensional-spaces/Affinity-Propagation.ipynb
         - file: notebooks/high-dimensional-spaces/Tumor-Microarray-Example.md
+    - title: "Prototype Methods: VQ, LVQ, SOM"
+      children:
+        - file: notebooks/high-dimensional-spaces/Vector-Quantization.ipynb
+        - file: notebooks/high-dimensional-spaces/Learning-Vector-Quantization.ipynb
         - file: notebooks/high-dimensional-spaces/Self-Organizing-Maps.ipynb
     - title: High-Dimensional Spaces
       children:
@@ -90,7 +93,6 @@ project:
         - file: notebooks/linear-algebra/PCA-Part1.ipynb
         - file: notebooks/linear-algebra/PCA-Part2.ipynb
         - file: notebooks/high-dimensional-spaces/SVD-Image-Compression.ipynb
-        - file: notebooks/high-dimensional-spaces/Vector-Quantization.ipynb
     - title: Random Graphs and Random Walks
       children:
         - file: notebooks/random-graphs/Graph-Theory-Intro.md
