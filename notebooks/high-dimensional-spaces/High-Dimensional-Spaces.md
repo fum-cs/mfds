@@ -23,10 +23,9 @@ table of contents:
 
 | page | what it does |
 |---|---|
-| [High Dimensional Data & The Curse of Dimensionality](High-Dimensional-Data-and-The-Curse-of-Dimensionality.ipynb) | The theory: cubes and spheres in $d$ dimensions, the empty centre, local neighbourhoods and the distance to the boundary, and random directions that are nearly orthogonal. |
-| [Sampling in High Dimensional Spaces](High-Dimensional-Sampling.ipynb) | The laboratory: the thin-shell volume experiment, rejection sampling and its acceptance ratio, uniform points on a hypersphere (normalised Gaussian vectors) and inside the ball (inverse-transform radius), and the Gaussian annulus. |
-| [kNN in high dimensional spaces](High-Dimensional-Data-and-kNN.ipynb) | An experiment: classification accuracy of a 5-nearest-neighbour classifier on synthetic data as the number of features grows from 2 to 100. |
-| [k-means in high dimensional spaces](High-Dimensional-Data-and-K-Means.ipynb) | The same experiment for clustering: the adjusted Rand index of k-means against the true labels, as a function of $d$. |
+| [High-Dimensional Data, Part 1: The Geometry of Many Dimensions](High-Dimensional-Data-Part1.ipynb) | The theory, with the measurements that support it: the one-hot example, cubes and balls, the empty centre, the thin shell, the concentration of distances, neighbourhoods and the distance to the boundary, nearly orthogonal directions, and the Gaussian annulus. |
+| [High-Dimensional Data, Part 2: What It Does to k-NN and k-means](High-Dimensional-Data-Part2.ipynb) | The consequences: the accuracy of a 5-nearest-neighbour classifier and the adjusted Rand index of k-means as the number of features grows, how to read the two curves, and what to do about them. |
+| [Appendix: Sampling and Derivations](Appendix-High-Dimensional-Data.ipynb) | The material kept out of the main argument: the volume formula, rejection sampling, uniform points on the sphere and inside the ball, the moments behind the Gaussian annulus, and the proof that random directions are orthogonal. |
 | [Random Projection: Theory and Implementation](Random-Projection.ipynb) | The constructive answer: the Johnson–Lindenstrauss lemma, Gaussian and sparse (Achlioptas) projection matrices, the $1/\sqrt{k}$ scaling experiment, a Scikit-Learn check that pairwise distances survive the projection, and a short survey of compressed sensing. |
 
 ## Three facts behind the title
@@ -58,10 +57,9 @@ diameter stays fixed, so the ratio (farthest distance) / (nearest distance) tend
 to $1$. A neighbourhood stops being *local*: it is no longer a small ball around
 the query point, it is a slab that reaches across the whole data set.
 
-Facts 1 and 2 are what the first page proves and draws; fact 3 is what the two
-experiments measure, once for a classifier and once for a clustering. The last page
-then shows that the same concentration is the *reason why* a random projection
-works.
+Facts 1 and 2 are what Part 1 proves and draws; fact 3 is measured there and again
+in Part 2, once for a classifier and once for a clustering. The last page then shows
+that the same concentration is the *reason why* a random projection works.
 
 ## Reading order and prerequisites
 
@@ -71,12 +69,13 @@ Euclidean norm and the distance formula, both from
 [Images as high dimensional data](Images-as-High-Dimensional-Data.ipynb) — that an
 image is a vector and therefore a point in a high-dimensional space.
 
-Reading the theory page first matters: without it the two experiments look like
-"algorithms that get worse", when in fact the algorithms are doing exactly what
-they were told and the *space* is what changed. The sampling
-page then turns the same statements into measurements you can run yourself. In the other direction, the random
-projection page is where the same facts turn into an algorithm, so it is worth
-reading the theory page before it.
+Reading Part 1 first matters: without it the two experiments look like "algorithms
+that get worse", when in fact the algorithms are doing exactly what they were told
+and the *space* is what changed. Part 2 then turns the same statements into
+measurements of the two algorithms, and the appendix collects the sampling recipes
+and derivations — optional on a first reading, useful when a claim needs a proof.
+In the other direction, the random projection page is where the same facts turn
+into an algorithm, so it is worth reading Part 1 before it.
 
 ## Where this part sits in the course
 
@@ -97,7 +96,8 @@ reading the theory page before it.
 
 1. Verify the three facts of this page numerically in a few lines of NumPy: the distance concentration, the volume ratio of ball and cube, and the thin-shell fraction.
 2. Using the reading order given here, say which page you need *before* PCA, and why the order matters for a reader who has not seen eigenvalues before.
-3. Write down one claim from each of the three pages of this part that would still hold in two dimensions, and one that is specific to high dimension.
+3. Write down one claim from each of the two pages of this part that would still hold in two dimensions, and one that is specific to high dimension.
+4. One-hot encode a categorical variable with 1000 values and compute the distance matrix. Explain why every off-diagonal entry is $\sqrt2$, and what that means for a nearest-neighbour search over categories.
 
 
 ## Sources

@@ -59,10 +59,8 @@ project:
     - title: High-Dimensional Spaces
       children:
         - file: notebooks/high-dimensional-spaces/High-Dimensional-Spaces.md
-        - file: notebooks/high-dimensional-spaces/High-Dimensional-Data-and-The-Curse-of-Dimensionality.ipynb
-        - file: notebooks/high-dimensional-spaces/High-Dimensional-Sampling.ipynb
-        - file: notebooks/high-dimensional-spaces/High-Dimensional-Data-and-kNN.ipynb
-        - file: notebooks/high-dimensional-spaces/High-Dimensional-Data-and-K-Means.ipynb
+        - file: notebooks/high-dimensional-spaces/High-Dimensional-Data-Part1.ipynb
+        - file: notebooks/high-dimensional-spaces/High-Dimensional-Data-Part2.ipynb
         - file: notebooks/high-dimensional-spaces/Random-Projection.ipynb
         - file: notebooks/high-dimensional-spaces/Image-Clustering.ipynb
     - title: Linear Algebra and SVD
@@ -108,6 +106,7 @@ project:
         - file: "notebooks/Appendix-Clustering-Measures-and-Variants.ipynb"
           title: "Appendix: Further Clustering Measures and k-Means Variants"        
         - file: notebooks/Appendix-k-Means-Differentiation.md
+        - file: notebooks/high-dimensional-spaces/Appendix-High-Dimensional-Data.ipynb
         - file: notebooks/random-graphs/Introduction-to-NetworkX.ipynb
         - file: notebooks/linear-algebra/Example-Principal-Components-Analysis.ipynb
     # - title: Other Topics

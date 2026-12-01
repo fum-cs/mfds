@@ -151,9 +151,8 @@ LVQ: نمونه‌های برچسب‌دار، مرز نزدیک‌ترین نم
 ### S8 — دوشنبه ۱۶ آذر · هندسهٔ بُعد بالا
 ۲۰′ قانون اعداد بزرگ و اینکه «فاصله» در بُعد بالا معنای شهودی‌اش را از دست می‌دهد · ۲۵′ مکعب و
 کره: نسبت حجم، پوستهٔ نازک، زاویهٔ دو بردار تصادفی · ۲۵′ شبیه‌سازی: $\max/\min$ فاصلهٔ جفتی
-برحسب $d$ ✅ `High-Dimensional-Data-and-The-Curse-of-Dimensionality`,
-`High-Dimensional-Sampling` · ۱۵′ پیامد برای kNN و k-means ✅
-`High-Dimensional-Data-and-kNN`, `High-Dimensional-Data-and-K-Means` · ۵′.
+برحسب $d$ ✅ `High-Dimensional-Data-Part1` · ۱۵′ پیامد برای kNN و k-means ✅
+`High-Dimensional-Data-Part2` · ۵′.
 
 ### S9 — شنبه ۲۱ آذر · پیامدها، تصویر تصادفی، نمونه‌برداری فشرده
 ۲۵′ افت kNN با بُعد؛ چرا روش‌های محلی بی‌فایده می‌شوند؛ اشاره به hubness · ۲۵′ لم

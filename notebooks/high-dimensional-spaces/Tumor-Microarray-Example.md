@@ -34,7 +34,7 @@ output is read.
 
 With $p = 6830$ and $n = 64$ there are far more directions than points: the
 distances live in the regime described on the
-[curse-of-dimensionality page](High-Dimensional-Data-and-The-Curse-of-Dimensionality.ipynb).
+[curse-of-dimensionality page](High-Dimensional-Data-Part1.ipynb).
 Every distance is estimated from 64 points only, so no cluster boundary here is
 sharp in a statistical sense.
 
