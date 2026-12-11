@@ -47,7 +47,6 @@ project:
         # - file: learning/MLP-and-Backpropagation.ipynb
     - title: خوشه‌بندی و موضوع‌های دیگر
       children:
-        - file: high-dimensional-spaces/Learning-Vector-Quantization.ipynb
         - file: high-dimensional-spaces/Proximity-Matrices-and-Dissimilarity.ipynb
         - file: high-dimensional-spaces/Three-Families-of-Clustering-Algorithms.ipynb
         - file: high-dimensional-spaces/K-Medoids.ipynb
@@ -60,6 +59,7 @@ project:
         # - file: high-dimensional-spaces/Affinity-Propagation.ipynb
         - file: high-dimensional-spaces/Tumor-Microarray-Example.md
         - file: high-dimensional-spaces/Self-Organizing-Maps.ipynb
+        - file: high-dimensional-spaces/Learning-Vector-Quantization.ipynb
     - title: فضاهای با ابعاد بالا
       children:
         - file: high-dimensional-spaces/High-Dimensional-Spaces.md
