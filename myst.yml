@@ -37,11 +37,11 @@ project:
       children:
         - file: notebooks/learning/Linear-Regression.ipynb
         - file: notebooks/learning/MLP-and-Backpropagation.ipynb
-    - title: "Prototype Methods: VQ, LVQ, SOM" 
+    - title: "Prototype Methods: VQ, SOM, LVQ" 
       children:
         - file: notebooks/high-dimensional-spaces/Vector-Quantization.ipynb
-        - file: notebooks/high-dimensional-spaces/Learning-Vector-Quantization.ipynb
         - file: notebooks/high-dimensional-spaces/Self-Organizing-Maps.ipynb
+        - file: notebooks/high-dimensional-spaces/Learning-Vector-Quantization.ipynb
     - title: Clustering,  Other topics
       children:
         - file: notebooks/high-dimensional-spaces/Exhaustive-Clustering.ipynb
