@@ -37,6 +37,11 @@ project:
       children:
         - file: notebooks/learning/Linear-Regression.ipynb
         - file: notebooks/learning/MLP-and-Backpropagation.ipynb
+    - title: Practical Assignments
+      children:
+        - file: notebooks/HWs/prototypes-on-images.md
+        - file: notebooks/HWs/clustering-and-dimensions.md
+        - file: notebooks/HWs/segmentation-and-learning.md
     - title: "Prototype Methods: VQ, SOM, LVQ" 
       children:
         - file: notebooks/high-dimensional-spaces/Vector-Quantization.ipynb

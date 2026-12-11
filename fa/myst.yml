@@ -45,6 +45,11 @@ project:
       children:
         # - file: learning/Linear-Regression.ipynb
         # - file: learning/MLP-and-Backpropagation.ipynb
+    - title: تکالیف عملی
+      children:
+        - file: HWs/prototypes-on-images.md
+        - file: HWs/clustering-and-dimensions.md
+        - file: HWs/segmentation-and-learning.md
     - title: خوشه‌بندی و موضوع‌های دیگر
       children:
         - file: high-dimensional-spaces/Proximity-Matrices-and-Dissimilarity.ipynb
