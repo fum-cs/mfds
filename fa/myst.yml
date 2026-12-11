@@ -58,6 +58,7 @@ project:
         # - file: high-dimensional-spaces/Mean-Shift.ipynb
         # - file: high-dimensional-spaces/Affinity-Propagation.ipynb
         - file: high-dimensional-spaces/Tumor-Microarray-Example.md
+        - file: high-dimensional-spaces/Vector-Quantization.ipynb
         - file: high-dimensional-spaces/Self-Organizing-Maps.ipynb
         - file: high-dimensional-spaces/Learning-Vector-Quantization.ipynb
     - title: فضاهای با ابعاد بالا
@@ -98,7 +99,6 @@ project:
         # - file: linear-algebra/PCA-Part1.ipynb
         # - file: linear-algebra/PCA-Part2.ipynb
         # - file: high-dimensional-spaces/SVD-Image-Compression.ipynb
-        # - file: high-dimensional-spaces/Vector-Quantization.ipynb
     - title: گراف‌های تصادفی و قدم زدن تصادفی
       children:
         - file: random-graphs/Graph-Theory-Intro.md

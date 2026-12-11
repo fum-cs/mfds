@@ -215,7 +215,7 @@ MSYS_NO_PATHCONV=1 JB='C:/programs/anaconda3/envs/pth/Scripts/jupyter-book.exe' 
 
 این فهرست با `fa/myst.yml` جلو می‌رود؛ هر صفحه‌ای که مدخل فعال دارد، ترجمه شده است:
 
-29 صفحه ترجمه شده است:
+30 صفحه ترجمه شده است:
 
 - `fa/index.md`
 - `fa/other/Course-Opening.md`
@@ -236,6 +236,7 @@ MSYS_NO_PATHCONV=1 JB='C:/programs/anaconda3/envs/pth/Scripts/jupyter-book.exe' 
 - `fa/high-dimensional-spaces/DBSCAN.ipynb`
 - `fa/high-dimensional-spaces/Fuzzy-C-Means.ipynb`
 - `fa/high-dimensional-spaces/Tumor-Microarray-Example.md`
+- `fa/high-dimensional-spaces/Vector-Quantization.ipynb`
 - `fa/high-dimensional-spaces/Self-Organizing-Maps.ipynb`
 - `fa/high-dimensional-spaces/High-Dimensional-Spaces.md`
 - `fa/high-dimensional-spaces/High-Dimensional-Data-and-The-Curse-of-Dimensionality.ipynb`
@@ -248,7 +249,7 @@ MSYS_NO_PATHCONV=1 JB='C:/programs/anaconda3/envs/pth/Scripts/jupyter-book.exe' 
 - `fa/random-graphs/Graph-Theory-Intro.md`
 - `fa/other/Course-Synthesis.md`
 
-**42 صفحهٔ دیگر** از فهرست انگلیسی هنوز ترجمه نشده است؛ به ترتیب درس ادامه دهید.
+**41 صفحهٔ دیگر** از فهرست انگلیسی هنوز ترجمه نشده است؛ به ترتیب درس ادامه دهید.
 
 قاعده: **صفحه‌ای که در نسخهٔ انگلیسی منتشر نشده، فارسی هم نمی‌شود** (مثلاً `IRIS-Clustering` که در `myst.yml` انگلیسی کامنت است، و
 `Mean-Shift` و `Affinity-Propagation` که فعلاً فقط انگلیسی‌اند) تا سوییچ به صفحهٔ ناموجود اشاره نکند.
