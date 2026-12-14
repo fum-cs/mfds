@@ -114,6 +114,8 @@ project:
         - file: notebooks/high-dimensional-spaces/Appendix-High-Dimensional-Data.ipynb
         - file: notebooks/random-graphs/Introduction-to-NetworkX.ipynb
         - file: notebooks/linear-algebra/Example-Principal-Components-Analysis.ipynb
+        - file: notebooks/high-dimensional-spaces/Appendix-Nearest-Centroid-and-Voronoi.md
+          title: "Appendix: Nearest-Centroid Classification and Voronoi Diagrams"
     # - title: Other Topics
     #   children:
     - title: Course Plan Fall 2026
