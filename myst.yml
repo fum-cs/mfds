@@ -96,6 +96,7 @@ project:
         - file: notebooks/linear-algebra/Low-Rank-Matrix-Approximation.ipynb
         - file: notebooks/linear-algebra/PCA-Part1.ipynb
         - file: notebooks/linear-algebra/PCA-Part2.ipynb
+        - file: notebooks/linear-algebra/LDA.ipynb
         - file: notebooks/high-dimensional-spaces/SVD-Image-Compression.ipynb
     - title: Random Graphs and Random Walks
       children:

@@ -103,6 +103,7 @@ project:
         # - file: linear-algebra/Low-Rank-Matrix-Approximation.ipynb
         # - file: linear-algebra/PCA-Part1.ipynb
         # - file: linear-algebra/PCA-Part2.ipynb
+        # - file: linear-algebra/LDA.ipynb
         # - file: high-dimensional-spaces/SVD-Image-Compression.ipynb
     - title: گراف‌های تصادفی و قدم زدن تصادفی
       children:
