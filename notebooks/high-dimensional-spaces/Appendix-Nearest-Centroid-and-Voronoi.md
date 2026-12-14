@@ -1,0 +1,151 @@
+# Nearest-Centroid Classification and Voronoi Diagrams
+
+This appendix supplies two geometric ideas used in the
+[Learning Vector Quantization lesson](Learning-Vector-Quantization.ipynb):
+the **Nearest Class Mean (NCM) classifier** and the **Voronoi diagram**.
+It assumes familiarity with vectors, Euclidean distance, class labels, and
+k-nearest neighbours.
+
+## 1. From class means to a classifier
+
+Suppose the labelled training set contains $K$ classes,
+$C_1,\ldots,C_K$. Let $N_k$ be the number of training observations in class
+$k$. The arithmetic mean of class $k$ is
+
+$$
+\mu_k = \frac{1}{N_k}\sum_{i:y_i=k}x_i.
+$$
+
+The **Nearest Class Mean (NCM)** classifier represents each class by this
+single vector and classifies a new observation $x$ by
+
+$$
+\widehat y(x)=\arg\min_{k=1,\ldots,K}\|x-\mu_k\|_2.
+$$
+
+The rule is supervised: labels are needed to calculate the class means.
+Prediction, however, requires only distances to the $K$ stored means.
+
+NCM is not the same as k-NN. k-NN compares a new point with individual
+training observations and votes among the nearest labelled observations.
+NCM compresses each class to one representative before prediction. This makes
+it fast and compact, but it can lose important information when a class has
+several modes or a non-convex shape.
+
+## 2. Why the NCM boundary is a hyperplane
+
+Consider two classes with means $\mu_a$ and $\mu_b$. A point is equally
+distant from the two means when
+
+$$
+\|x-\mu_a\|_2^2=\|x-\mu_b\|_2^2.
+$$
+
+Expand both squared norms:
+
+$$
+x^Tx-2\mu_a^Tx+\mu_a^T\mu_a
+=
+x^Tx-2\mu_b^Tx+\mu_b^T\mu_b.
+$$
+
+The common $x^Tx$ terms cancel, leaving
+
+$$
+2(\mu_b-\mu_a)^Tx
+=
+\|\mu_b\|_2^2-\|\mu_a\|_2^2.
+$$
+
+This is the equation of a **hyperplane**. Its normal vector is
+$\mu_b-\mu_a$, so the boundary is perpendicular to the line joining the two
+class means. In two dimensions it is a straight line: the perpendicular
+bisector of the segment joining the means.
+
+Thus, with one prototype per class and ordinary Euclidean distance, NCM has
+linear pairwise decision boundaries. This is a useful baseline against which
+to understand the more flexible boundaries produced by multiple prototypes.
+
+## 3. Voronoi cells: the geometry of nearest prototypes
+
+Let $m_1,\ldots,m_M$ be any finite set of prototype locations in
+$\mathbb R^d$. The **Voronoi cell** of prototype $m_j$ is
+
+$$
+V_j=\{x:\|x-m_j\|_2\leq\|x-m_\ell\|_2
+\text{ for every }\ell\}.
+$$
+
+In words, $V_j$ contains all points for which $m_j$ is a nearest prototype.
+The collection of these cells is a **Voronoi diagram**. The boundary between
+two cells consists of points equidistant from their two prototypes, and is
+therefore part of a perpendicular-bisector hyperplane.
+
+For a classification problem, attach a class label $c_j$ to each prototype.
+The predicted class region is the union of all Voronoi cells whose prototypes
+have that label:
+
+$$
+\mathcal R_k=\bigcup_{j:c_j=k}V_j.
+$$
+
+This gives a direct geometric interpretation of a nearest-prototype
+classifier. With one prototype per class, the regions are the NCM regions.
+With several prototypes per class, each class can own several separated
+Voronoi cells. The resulting class boundary is **piecewise linear**; with
+enough well-placed prototypes it can approximate a much more complicated
+boundary, but it is not literally a smooth curved boundary.
+
+Ties can occur on cell boundaries. A practical implementation resolves them
+using a deterministic rule such as the first minimum returned by NumPy's
+argmin function.
+
+## 4. Where LVQ enters
+
+NCM fixes each prototype at its class mean. Class-wise K-means replaces one
+mean by several centres per class, but each class is clustered independently.
+Neither placement rule explicitly asks whether a prototype is useful for
+separating that class from its competitors.
+
+LVQ changes the **locations** of labelled prototypes using supervised
+feedback:
+
+- if the nearest prototype has the correct class, move it towards the
+  observation;
+- if it has the wrong class, move it away from the observation.
+
+The prediction rule remains nearest-prototype classification. Consequently,
+the Voronoi cells are still the geometric building blocks; LVQ changes their
+sites and therefore changes the cell boundaries.
+
+This distinction is important: LVQ does not replace the Voronoi classifier
+with a different prediction rule. It learns a more classification-oriented
+set of prototype locations.
+
+## 5. Comparison
+
+| Method | Stored representatives | How locations are chosen |
+|---|---:|---|
+| k-NN | All training observations | No prototype fitting; use neighbours at prediction |
+| Nearest Class Mean | One mean per class | Arithmetic mean of each labelled class |
+| Class-wise K-means | Several per class | Unsupervised clustering within each class |
+| LVQ1 | Several per class | Label-aware attraction and repulsion updates |
+
+The comparison in the LVQ lesson uses the same labelled training data and
+Euclidean distance, so the effect of changing the prototype-placement rule
+can be seen directly.
+
+## Exercises
+
+1. For two prototype locations in the plane, derive the equation of their
+   perpendicular-bisector boundary and verify that its midpoint is equidistant
+   from both.
+2. Place three prototypes at $(0,0)$, $(4,0)$, and $(2,3)$. Sketch their
+   Voronoi cells. Label the first two sites as class A and the third as class B.
+   Which parts of the diagram form the two class regions?
+3. Explain why one mean per class can fail when one class has two well-separated
+   clusters.
+4. Move one prototype while keeping all other sites fixed. Which Voronoi
+   boundaries can change?
+5. Explain why LVQ changes the Voronoi diagram even though its prediction rule
+   is still nearest-prototype classification.
