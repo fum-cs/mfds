@@ -37,12 +37,15 @@ project:
       children:
         - file: notebooks/learning/Linear-Regression.ipynb
         - file: notebooks/learning/MLP-and-Backpropagation.ipynb
-    - title: Practical Assignments
+    - title: Low-Rank Approximation, PCA, and Dimensionality Reduction
       children:
-        - file: notebooks/HWs/prototypes-on-images.md
-        - file: notebooks/HWs/clustering-and-dimensions.md
-        - file: notebooks/HWs/segmentation-and-learning.md
-    - title: "Prototype Methods: VQ, SOM, LVQ" 
+        - file: notebooks/linear-algebra/Low-Rank-Matrix-Approximation.ipynb
+        - file: notebooks/linear-algebra/PCA-Part1.ipynb
+        - file: notebooks/linear-algebra/PCA-Part2.ipynb
+        - file: notebooks/linear-algebra/LDA.ipynb
+        - file: notebooks/high-dimensional-spaces/SVD-Image-Compression.ipynb
+
+    - title: "Prototype Methods: VQ, SOM, LVQ"  
       children:
         - file: notebooks/high-dimensional-spaces/Vector-Quantization.ipynb
         - file: notebooks/high-dimensional-spaces/Self-Organizing-Maps.ipynb
@@ -91,13 +94,6 @@ project:
         - file: notebooks/learning/Boosting-Ranking-Voting.md
         - file: notebooks/learning/Kernel-Trick.md
         - file: notebooks/learning/Kernel-Regression.ipynb        
-    - title: Low-Rank Approximation, PCA, and Dimensionality Reduction
-      children:
-        - file: notebooks/linear-algebra/Low-Rank-Matrix-Approximation.ipynb
-        - file: notebooks/linear-algebra/PCA-Part1.ipynb
-        - file: notebooks/linear-algebra/PCA-Part2.ipynb
-        - file: notebooks/linear-algebra/LDA.ipynb
-        - file: notebooks/high-dimensional-spaces/SVD-Image-Compression.ipynb
     - title: Random Graphs and Random Walks
       children:
         - file: notebooks/random-graphs/Graph-Theory-Intro.md
@@ -117,6 +113,13 @@ project:
         - file: notebooks/linear-algebra/Example-Principal-Components-Analysis.ipynb
         - file: notebooks/high-dimensional-spaces/Appendix-Nearest-Centroid-and-Voronoi.md
           title: "Appendix: Nearest-Centroid Classification and Voronoi Diagrams"
+    - title: Practical Assignments
+      children:
+        - file: notebooks/HWs/prototypes-on-images.md
+        - file: notebooks/HWs/clustering-and-dimensions.md
+        - file: notebooks/HWs/segmentation-and-learning.md
+        - file: notebooks/HWs/pca-lda-and-svd.md
+        - file: notebooks/HWs/graphs-and-kernels.md
     # - title: Other Topics
     #   children:
     - title: Course Plan Fall 2026
