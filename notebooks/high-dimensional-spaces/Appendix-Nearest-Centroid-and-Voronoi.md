@@ -4,7 +4,9 @@ This appendix supplies two geometric ideas used in the
 [Learning Vector Quantization lesson](Learning-Vector-Quantization.ipynb):
 the **Nearest Class Mean (NCM) classifier** and the **Voronoi diagram**.
 It assumes familiarity with vectors, Euclidean distance, class labels, and
-k-nearest neighbours.
+k-nearest neighbours. Section 3 shows that one diagram — the Voronoi
+diagram — is simultaneously the decision boundary of three classifiers:
+NCM, 1-NN, and the equal-covariance Bayesian rule.
 
 ## 1. From class means to a classifier
 
@@ -66,6 +68,14 @@ Thus, with one prototype per class and ordinary Euclidean distance, NCM has
 linear pairwise decision boundaries. This is a useful baseline against which
 to understand the more flexible boundaries produced by multiple prototypes.
 
+The same perpendicular bisector shows up three times in this course: as the
+NCM boundary between two class means (above), as the decision boundary of
+1-NN between two training points, and as the Bayesian boundary between two
+Gaussians with equal covariance matrices and equal priors (both in
+Section 3). Whenever a classifier compares two representatives with
+ordinary Euclidean distance, its boundary is a piece of this same
+hyperplane.
+
 ## 3. Voronoi cells: the geometry of nearest prototypes
 
 Let $m_1,\ldots,m_M$ be any finite set of prototype locations in
@@ -80,6 +90,27 @@ In words, $V_j$ contains all points for which $m_j$ is a nearest prototype.
 The collection of these cells is a **Voronoi diagram**. The boundary between
 two cells consists of points equidistant from their two prototypes, and is
 therefore part of a perpendicular-bisector hyperplane.
+
+### An example
+
+![A Voronoi diagram of sites and their cells](img/voronoi-diagram.jpeg)
+*A Voronoi diagram: every point inside a cell is closer to that cell's site
+than to any other site. Image: Francesco Bellelli.*
+
+![A Voronoi diagram growing from its sites](img/5_voronoi-diagram.gif)
+*The cells grow from the sites; an edge exists only where two cells touch.*
+
+Three properties follow directly from the definition and are worth
+remembering when reading any Voronoi figure:
+
+1. Every cell is a convex polygon (or an unbounded convex region), and a
+   cell can even be empty when its site is never the nearest one.
+2. Every edge lies on the perpendicular bisector of the two sites whose
+   cells it separates — exactly the hyperplane derived in Section 2.
+3. Every vertex is equidistant from at least three sites; it is the
+   circumcentre of the corresponding Delaunay triangle (Section 5).
+
+### Class regions from labelled prototypes
 
 For a classification problem, attach a class label $c_j$ to each prototype.
 The predicted class region is the union of all Voronoi cells whose prototypes
@@ -96,11 +127,81 @@ Voronoi cells. The resulting class boundary is **piecewise linear**; with
 enough well-placed prototypes it can approximate a much more complicated
 boundary, but it is not literally a smooth curved boundary.
 
+### The same cells in three classifiers
+
+- **NCM** (Section 1): one site per class, so each class owns a single cell
+  — the class region derived in Section 2.
+- **1-NN**: every training observation is a site carrying its own label. The
+  decision boundary of the 1-NN classifier is *exactly* the Voronoi diagram
+  of the training set, and its class regions are the unions $\mathcal R_k$
+  with one site per observation instead of one per class. k-NN with $k>1$ no
+  longer coincides with the diagram: it votes among the $k$ nearest sites.
+- **Bayes with equal covariance and equal priors**: for two Gaussian classes
+  the boundary is $\mathbf{w}^T(\mathbf{x}-\mathbf{x}_0)=0$ with
+  $\mathbf{w}=\mu_1-\mu_2$ and $\mathbf{x}_0=\tfrac12(\mu_1+\mu_2)$ — the
+  perpendicular bisector of the two means, i.e. the single edge of the
+  two-cell diagram whose sites are the means.
+
 Ties can occur on cell boundaries. A practical implementation resolves them
 using a deterministic rule such as the first minimum returned by NumPy's
 argmin function.
 
-## 4. Where LVQ enters
+## 4. Where these diagrams appear
+
+Voronoi diagrams are a standard tool of computational geometry and appear
+far outside this course: nearest-neighbour search and motion planning in
+computer graphics, trade-area and facility-location analysis in geography,
+mesh generation, models of cell growth in biology, galaxy distributions in
+astronomy, and the soap bubbles of a foam, which settle into a
+Voronoi-like partition. In this course they show up as the decision
+boundaries of 1-NN and NCM (Section 3), as the cells that k-means and LVQ
+move (Sections 6 and 7), and as the grouping step of superpixel
+segmentation:
+
+![Superpixels on an image](img/super-pixels.jpg)
+*Superpixels group the pixels of an image into cells around seed points —
+the same partition, applied to pixels instead of to points.*
+
+## 5. Delaunay triangulation: the dual picture
+
+Two sites share a Voronoi edge exactly when they are connected in the
+**Delaunay triangulation** of the sites. Each Voronoi vertex is the
+circumcentre of one Delaunay triangle, and no other site lies inside that
+circumcircle; equivalently, the triangulation maximises the minimum angle of
+all triangles, which keeps them well shaped. The triangulation therefore
+records which cells touch each other — the neighbourhood structure of the
+diagram — often without computing the cells themselves.
+
+![A Voronoi diagram and its dual Delaunay triangulation](img/voronoi_delaunay.jpeg)
+*The Voronoi diagram and the Delaunay triangulation of the same sites are
+dual to each other.*
+
+## 6. Lloyd's relaxation: when prototypes become centroids
+
+Lloyd's algorithm (also called Voronoi iteration) starts from any set of
+sites and repeats three steps until nothing moves much:
+
+1. compute the Voronoi diagram of the current sites;
+2. move every site to the centroid of its own cell;
+3. repeat.
+
+![One iteration of Lloyd's algorithm](img/lloyds_algorithm.jpeg)
+*One iteration: form the cells, then move each site to the centre of mass of
+its cell.*
+
+![30 iterations of Lloyd's algorithm](img/lloyds_algorithm-iterations.gif)
+*From random sites to a centroidal diagram: 30 iterations. Image:
+Francesco Bellelli.*
+
+When the iteration stops, each site is the centroid of its own cell — a
+**centroidal Voronoi tessellation**, in which the cells are as even as the
+data allow. With the sites drawn from labelled data and the iteration run
+independently inside each class, this is exactly the **class-wise K-means**
+of the comparison table: it chooses several prototypes per class, but never
+asks whether a prototype helps to separate that class from its competitors.
+The next section changes that.
+
+## 7. Where LVQ enters
 
 NCM fixes each prototype at its class mean. Class-wise K-means replaces one
 mean by several centres per class, but each class is clustered independently.
@@ -122,7 +223,7 @@ This distinction is important: LVQ does not replace the Voronoi classifier
 with a different prediction rule. It learns a more classification-oriented
 set of prototype locations.
 
-## 5. Comparison
+## 8. Comparison
 
 | Method | Stored representatives | How locations are chosen |
 |---|---:|---|
@@ -149,3 +250,27 @@ can be seen directly.
    boundaries can change?
 5. Explain why LVQ changes the Voronoi diagram even though its prediction rule
    is still nearest-prototype classification.
+6. Draw five labelled points per class in the plane. Sketch both the 1-NN
+   boundary and the NCM boundary of the same set. Where do they coincide, and
+   where can 1-NN cut a class region into pieces that the single NCM cell
+   cannot?
+7. Two Gaussian classes have the same covariance matrix $\Sigma$ and equal
+   priors. Show that their Bayesian boundary is
+   $\mathbf{w}^T(\mathbf{x}-\mathbf{x}_0)=0$ with
+   $\mathbf{w}=\mu_1-\mu_2$ and $\mathbf{x}_0=\tfrac12(\mu_1+\mu_2)$, and
+   conclude that the rule coincides with NCM on the two means.
+8. *(optional, needs `scipy`)* Generate 100 uniform random points in the unit
+   square, run ten iterations of Lloyd's algorithm with
+   `scipy.spatial.Voronoi`, and plot the sites at the start, after one
+   iteration and after ten. Report the ratio of the largest to the smallest
+   cell area at each stage.
+
+## Figures
+
+All six figures were copied from the data-mining course notebook
+`Voronoi-Diagrams-and-Classification2Clustering.ipynb`. Credits as given
+there: the Voronoi and Lloyd diagrams by Francesco Bellelli, the
+Voronoi–Delaunay pair from Wikipedia (Delaunay triangulation), and the
+superpixel image from the superpixel segmentation example. The two GIFs
+were resized and colour-reduced for this site; the animation frames are
+unchanged.
