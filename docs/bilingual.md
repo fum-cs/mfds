@@ -215,7 +215,7 @@ MSYS_NO_PATHCONV=1 JB='C:/programs/anaconda3/envs/pth/Scripts/jupyter-book.exe' 
 
 این فهرست با `fa/myst.yml` جلو می‌رود؛ هر صفحه‌ای که مدخل فعال دارد، ترجمه شده است:
 
-33 صفحه ترجمه شده است:
+35 صفحه ترجمه شده است:
 
 - `fa/index.md`
 - `fa/other/Course-Opening.md`
@@ -229,6 +229,7 @@ MSYS_NO_PATHCONV=1 JB='C:/programs/anaconda3/envs/pth/Scripts/jupyter-book.exe' 
 - `fa/HWs/prototypes-on-images.md`
 - `fa/HWs/clustering-and-dimensions.md`
 - `fa/HWs/segmentation-and-learning.md`
+- `fa/HWs/eigenfaces-classification.md`
 - `fa/high-dimensional-spaces/Clustering-Validation.ipynb`
 - `fa/high-dimensional-spaces/Learning-Vector-Quantization.ipynb`
 - `fa/high-dimensional-spaces/Proximity-Matrices-and-Dissimilarity.ipynb`

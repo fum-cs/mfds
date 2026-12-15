@@ -122,6 +122,7 @@ project:
         - file: HWs/segmentation-and-learning.md
         # - file: HWs/pca-lda-and-svd.md
         # - file: HWs/graphs-and-kernels.md
+        - file: HWs/eigenfaces-classification.md
     - title: موضوع‌های دیگر
       children:
         # - file: high-dimensional-spaces/Exhaustive-Clustering.ipynb

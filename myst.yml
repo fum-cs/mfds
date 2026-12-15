@@ -120,6 +120,7 @@ project:
         - file: notebooks/HWs/segmentation-and-learning.md
         - file: notebooks/HWs/pca-lda-and-svd.md
         - file: notebooks/HWs/graphs-and-kernels.md
+        - file: notebooks/HWs/eigenfaces-classification.md
     # - title: Other Topics
     #   children:
     - title: Course Plan Fall 2026
