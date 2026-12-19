@@ -26,6 +26,8 @@ TITLES = {
     "Classification and Clustering": "دسته‌بندی و خوشه‌بندی",
     "Linear Models and Neural Networks": "مدل‌های خطی و شبکه‌های عصبی",
     "Clustering,  Other topics": "خوشه‌بندی و موضوع‌های دیگر",
+    "Prototype Methods: VQ, SOM, LVQ": "روش‌های پیش‌نمونه: VQ، SOM و LVQ",
+    "Practical Assignments": "تکالیف عملی",
     "High-Dimensional Spaces": "فضاهای با ابعاد بالا",
     "Linear Algebra and SVD": "جبرخطی و SVD",
     "Learning Foundations": "مبانی یادگیری",
@@ -56,7 +58,9 @@ def main() -> int:
             lines.append(f"    - file: {persian_path(item['file'])}")
             active += 1
             continue
-        lines.append(f"    - title: {TITLES.get(item['title'], item['title'])}")
+        # Quote the title: a group name may itself contain a colon
+        # (e.g. "روش‌های پیش‌نمونه: VQ، SOM و LVQ"), which bare YAML forbids.
+        lines.append(f'    - title: "{TITLES.get(item["title"], item["title"])}"')
         lines.append("      children:")
         for child in item["children"]:
             rel = persian_path(child["file"])
