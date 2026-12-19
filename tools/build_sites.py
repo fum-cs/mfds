@@ -105,6 +105,10 @@ def main(argv: list[str]) -> int:
     if which in {"both", "en"}:
         build(ROOT, en_base or None)
     if which in {"both", "fa"}:
+        # Keep the Persian pages in step with the English ones before the fa
+        # build reads them: regenerate the translated prototype notebooks
+        # from their English sources and copy any missing page assets.
+        subprocess.run([sys.executable, ROOT / "tools" / "sync_fa_content.py"], check=True)
         build(ROOT / "fa", fa_base)
 
     # The English build owns _build/html and wipes it, so a Persian build that
