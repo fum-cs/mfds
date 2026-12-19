@@ -6,7 +6,7 @@ the **Nearest Class Mean (NCM) classifier** and the **Voronoi diagram**.
 It assumes familiarity with vectors, Euclidean distance, class labels, and
 k-nearest neighbours. Section 3 shows that one diagram — the Voronoi
 diagram — is simultaneously the decision boundary of three classifiers:
-NCM, 1-NN, and the equal-covariance Bayesian rule.
+NCM, 1-NN, and the equal-covariance Bayesian rule in Bayesian decision theory in SML course.
 
 ## 1. From class means to a classifier
 
@@ -68,7 +68,7 @@ Thus, with one prototype per class and ordinary Euclidean distance, NCM has
 linear pairwise decision boundaries. This is a useful baseline against which
 to understand the more flexible boundaries produced by multiple prototypes.
 
-The same perpendicular bisector shows up three times in this course: as the
+The same perpendicular bisector shows up three times in this course and the SML course: as the
 NCM boundary between two class means (above), as the decision boundary of
 1-NN between two training points, and as the Bayesian boundary between two
 Gaussians with equal covariance matrices and equal priors (both in
@@ -94,11 +94,9 @@ therefore part of a perpendicular-bisector hyperplane.
 ### An example
 
 ![A Voronoi diagram of sites and their cells](img/voronoi-diagram.jpeg)
+
 *A Voronoi diagram: every point inside a cell is closer to that cell's site
 than to any other site. Image: Francesco Bellelli.*
-
-![A Voronoi diagram growing from its sites](img/5_voronoi-diagram.gif)
-*The cells grow from the sites; an edge exists only where two cells touch.*
 
 Three properties follow directly from the definition and are worth
 remembering when reading any Voronoi figure:
@@ -159,6 +157,7 @@ move (Sections 6 and 7), and as the grouping step of superpixel
 segmentation:
 
 ![Superpixels on an image](img/super-pixels.jpg)
+
 *Superpixels group the pixels of an image into cells around seed points —
 the same partition, applied to pixels instead of to points.*
 
@@ -173,6 +172,7 @@ records which cells touch each other — the neighbourhood structure of the
 diagram — often without computing the cells themselves.
 
 ![A Voronoi diagram and its dual Delaunay triangulation](img/voronoi_delaunay.jpeg)
+
 *The Voronoi diagram and the Delaunay triangulation of the same sites are
 dual to each other.*
 
@@ -186,10 +186,12 @@ sites and repeats three steps until nothing moves much:
 3. repeat.
 
 ![One iteration of Lloyd's algorithm](img/lloyds_algorithm.jpeg)
+
 *One iteration: form the cells, then move each site to the centre of mass of
 its cell.*
 
 ![30 iterations of Lloyd's algorithm](img/lloyds_algorithm-iterations.gif)
+
 *From random sites to a centroidal diagram: 30 iterations. Image:
 Francesco Bellelli.*
 
