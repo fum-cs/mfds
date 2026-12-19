@@ -176,6 +176,14 @@ diagram — often without computing the cells themselves.
 *The Voronoi diagram and the Delaunay triangulation of the same sites are
 dual to each other.*
 
+### Examples:
+
+![](img/Ferdowsi-tri.jpg)
+
+![](img/example2.png)
+
+[Source](https://www.gorillasun.de/blog/delaunay-triangulation-and-voronoi-diagrams/)
+
 ## 6. Lloyd's relaxation: when prototypes become centroids
 
 Lloyd's algorithm (also called Voronoi iteration) starts from any set of
