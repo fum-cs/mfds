@@ -1,5 +1,9 @@
 # Nearest-Centroid Classification and Voronoi Diagrams
 
+<div class="langswitch langswitch-ltr">
+  <strong>English</strong> · <a href="#lang-fa">فارسی</a>
+</div>
+
 This appendix supplies two geometric ideas used in the
 [Learning Vector Quantization lesson](Learning-Vector-Quantization.ipynb):
 the **Nearest Class Mean (NCM) classifier** and the **Voronoi diagram**.
