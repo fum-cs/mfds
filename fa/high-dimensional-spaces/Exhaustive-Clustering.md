@@ -1,6 +1,6 @@
 # خوشه‌بندی فراگیر: شمارش، بازگشت و هرس
 
-<div class="langswitch"><a href="#lang-en">English</a> · <strong>فارسی</strong></div>
+<div class="langswitch"><a href="../../notebooks/high-dimensional-spaces/Exhaustive-Clustering.ipynb">English</a> · <strong>فارسی</strong></div>
 
 ## هدف
 
