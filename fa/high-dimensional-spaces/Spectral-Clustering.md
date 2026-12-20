@@ -1,6 +1,6 @@
 # خوشه‌بندی طیفی (Spectral Clustering)
 
-<div class="langswitch"><a href="#lang-en">English</a> · <strong>فارسی</strong></div>
+<div class="langswitch"><a href="../../notebooks/high-dimensional-spaces/Spectral-Clustering.ipynb">English</a> · <strong>فارسی</strong></div>
 
 ## انگیزه
 
