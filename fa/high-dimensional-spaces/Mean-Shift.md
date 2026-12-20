@@ -1,6 +1,6 @@
 # یافتن مُد و الگوریتم Mean Shift
 
-<div class="langswitch"><a href="#lang-en">English</a> · <strong>فارسی</strong></div>
+<div class="langswitch"><a href="../../notebooks/high-dimensional-spaces/Mean-Shift.ipynb">English</a> · <strong>فارسی</strong></div>
 
 ## ۱. خوشه به‌مثابه حوزهٔ جذب یک مُد
 
