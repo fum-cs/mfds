@@ -65,11 +65,11 @@ project:
         - file: high-dimensional-spaces/K-Medoids.ipynb
         - file: high-dimensional-spaces/Practical-Issues-Cluster-Number.ipynb
         - file: high-dimensional-spaces/Hierarchical-Clustering.ipynb
-        - file: high-dimensional-spaces/Spectral-Clustering.md
+        - file: high-dimensional-spaces/Spectral-Clustering.ipynb
         - file: high-dimensional-spaces/DBSCAN.ipynb
         - file: high-dimensional-spaces/Fuzzy-C-Means.ipynb
-        - file: high-dimensional-spaces/Mean-Shift.md
-        - file: high-dimensional-spaces/Affinity-Propagation.md
+        - file: high-dimensional-spaces/Mean-Shift.ipynb
+        - file: high-dimensional-spaces/Affinity-Propagation.ipynb
         - file: high-dimensional-spaces/Tumor-Microarray-Example.md
     - title: "فضاهای با ابعاد بالا"
       children:
