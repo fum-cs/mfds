@@ -1,6 +1,6 @@
 # خوشه‌بندی مبتنی بر نماینده: Affinity Propagation
 
-<div class="langswitch"><a href="#lang-en">English</a> · <strong>فارسی</strong></div>
+<div class="langswitch"><a href="../../notebooks/high-dimensional-spaces/Affinity-Propagation.ipynb">English</a> · <strong>فارسی</strong></div>
 
 ## ایدهٔ اصلی
 
