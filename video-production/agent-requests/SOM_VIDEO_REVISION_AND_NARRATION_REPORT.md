@@ -241,5 +241,5 @@ ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame
 
 Commit and push:
 - Base commit before this work: `726037e` (Implement five-video SOM series source and publication deliverables).
-- The revision commit is recorded in the Git history of `video-production/agent-requests/SOM_VIDEO_REVISION_AND_NARRATION_REPORT.md` and the mirrored files under `video-production/som`.
-- Push status: pushed to `origin/main`.
+- Revision commit: `63feddb` (Revise five SOM videos, add bilingual narration scripts, and document 1080p/720p Video 01 comparison).
+- Push status: pushed to `origin/main` (revision commit `63feddb` and the follow-up report update).
