@@ -1,0 +1,463 @@
+{
+ "key": "video1",
+ "comp": "LvqFundamentals",
+ "filename": "01-lvq-fundamentals",
+ "title_en": "LVQ Fundamentals: Prototype-Based Classification",
+ "fps": 30,
+ "totalSeconds": 200,
+ "durationInFrames": 6000,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0,
+   "end": 8,
+   "from": 0,
+   "to": 240,
+   "slide": [
+    "Learning Vector Quantization",
+    "Supervised prototype-based classification"
+   ]
+  },
+  {
+   "id": "motivation",
+   "start": 8,
+   "end": 30,
+   "from": 240,
+   "to": 900,
+   "slide": [
+    "Why prototype-based classification?",
+    "Represent each class by labelled prototypes"
+   ]
+  },
+  {
+   "id": "npc-rule",
+   "start": 30,
+   "end": 55,
+   "from": 900,
+   "to": 1650,
+   "slide": [
+    "Nearest-prototype classifier",
+    "Assign the label of the closest prototype"
+   ]
+  },
+  {
+   "id": "ncm",
+   "start": 55,
+   "end": 80,
+   "from": 1650,
+   "to": 2400,
+   "slide": [
+    "Nearest Class Mean (NCM)",
+    "One prototype per class: the class mean"
+   ]
+  },
+  {
+   "id": "voronoi",
+   "start": 80,
+   "end": 100,
+   "from": 2400,
+   "to": 3000,
+   "slide": [
+    "Voronoi cells and decision boundaries",
+    "Each prototype owns a region"
+   ]
+  },
+  {
+   "id": "lvq-rules",
+   "start": 100,
+   "end": 130,
+   "from": 3000,
+   "to": 3900,
+   "slide": [
+    "LVQ update rules",
+    "Attract when classes agree, repel when they disagree"
+   ]
+  },
+  {
+   "id": "single-step",
+   "start": 130,
+   "end": 155,
+   "from": 3900,
+   "to": 4650,
+   "slide": [
+    "One LVQ update step",
+    "Winner moves toward or away from x"
+   ]
+  },
+  {
+   "id": "training",
+   "start": 155,
+   "end": 180,
+   "from": 4650,
+   "to": 5400,
+   "slide": [
+    "Training evolution",
+    "Prototypes move away from boundaries"
+   ]
+  },
+  {
+   "id": "comparison",
+   "start": 180,
+   "end": 195,
+   "from": 5400,
+   "to": 5850,
+   "slide": [
+    "Comparison: NCM vs K-means vs LVQ",
+    "Training and test errors"
+   ]
+  },
+  {
+   "id": "summary",
+   "start": 195,
+   "end": 200,
+   "from": 5850,
+   "to": 6000,
+   "slide": [
+    "Summary",
+    "LVQ: supervised, label-aware prototype adaptation"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 15,
+   "to": 105,
+   "start": 0.5,
+   "end": 3.5,
+   "file": "subs/video1/cue_01.png",
+   "text": "LVQ یک روش طبقه‌بندی با نظارت است که روی پیش‌نمونه‌ها بنا شده است."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 111,
+   "to": 225,
+   "start": 3.7,
+   "end": 7.5,
+   "file": "subs/video1/cue_02.png",
+   "text": "در این ویدیو LVQ را به خانوادهٔ روش‌های مبتنی بر پیش‌نمونه وصل می‌کنیم."
+  },
+  {
+   "id": "cue-03",
+   "scene": "motivation",
+   "from": 252,
+   "to": 390,
+   "start": 8.4,
+   "end": 13.0,
+   "file": "subs/video1/cue_03.png",
+   "text": "هر کلاس را با مجموعهٔ کوچکی از پیش‌نمونه‌های برچسب‌دار نمایش می‌دهیم."
+  },
+  {
+   "id": "cue-04",
+   "scene": "motivation",
+   "from": 396,
+   "to": 558,
+   "start": 13.2,
+   "end": 18.6,
+   "file": "subs/video1/cue_04.png",
+   "text": "یک مشاهدهٔ جدید به کلاس نزدیک‌ترین پیش‌نمونهٔ خودش اختصاص می‌یابد."
+  },
+  {
+   "id": "cue-05",
+   "scene": "motivation",
+   "from": 564,
+   "to": 720,
+   "start": 18.8,
+   "end": 24.0,
+   "file": "subs/video1/cue_05.png",
+   "text": "این کار دادهٔ آموزش را فشرده می‌کند و طبقه‌بند سریع و قابل فهم می‌سازد."
+  },
+  {
+   "id": "cue-06",
+   "scene": "motivation",
+   "from": 726,
+   "to": 882,
+   "start": 24.2,
+   "end": 29.4,
+   "file": "subs/video1/cue_06.png",
+   "text": "این ایدهٔ مشترک VQ، SOM و روش‌های مبتنی بر پیش‌نمونه است."
+  },
+  {
+   "id": "cue-07",
+   "scene": "npc-rule",
+   "from": 912,
+   "to": 1080,
+   "start": 30.4,
+   "end": 36.0,
+   "file": "subs/video1/cue_07.png",
+   "text": "با K ضربدر R پیش‌نمونهٔ برچسب‌دار، هر کدام با یک برچسب کلاس."
+  },
+  {
+   "id": "cue-08",
+   "scene": "npc-rule",
+   "from": 1086,
+   "to": 1260,
+   "start": 36.2,
+   "end": 42.0,
+   "file": "subs/video1/cue_08.png",
+   "text": "نقطهٔ x به برچسب نزدیک‌ترین پیش‌نمونه در فضای ویژگی طبقه‌بندی می‌شود."
+  },
+  {
+   "id": "cue-09",
+   "scene": "npc-rule",
+   "from": 1266,
+   "to": 1440,
+   "start": 42.2,
+   "end": 48.0,
+   "file": "subs/video1/cue_09.png",
+   "text": "این قاعدهٔ نزدیک‌ترین پیش‌نمونه است."
+  },
+  {
+   "id": "cue-10",
+   "scene": "npc-rule",
+   "from": 1446,
+   "to": 1632,
+   "start": 48.2,
+   "end": 54.4,
+   "file": "subs/video1/cue_10.png",
+   "text": "هستهٔ مشترک NCM، پیش‌نمونه‌های K-means و LVQ است."
+  },
+  {
+   "id": "cue-11",
+   "scene": "ncm",
+   "from": 1662,
+   "to": 1830,
+   "start": 55.4,
+   "end": 61.0,
+   "file": "subs/video1/cue_11.png",
+   "text": "NCM از یک پیش‌نمونه به ازای هر کلاس استفاده می‌کند."
+  },
+  {
+   "id": "cue-12",
+   "scene": "ncm",
+   "from": 1836,
+   "to": 2010,
+   "start": 61.2,
+   "end": 67.0,
+   "file": "subs/video1/cue_12.png",
+   "text": "پیش‌نمونه در میانگین کلاس قرار می‌گیرد."
+  },
+  {
+   "id": "cue-13",
+   "scene": "ncm",
+   "from": 2016,
+   "to": 2190,
+   "start": 67.2,
+   "end": 73.0,
+   "file": "subs/video1/cue_13.png",
+   "text": "این روش شفاف و قابل فهم است."
+  },
+  {
+   "id": "cue-14",
+   "scene": "ncm",
+   "from": 2196,
+   "to": 2382,
+   "start": 73.2,
+   "end": 79.4,
+   "file": "subs/video1/cue_14.png",
+   "text": "اما یک نقطه به ازای هر کلاس وقتی کلاس چندوجهی است بسیار ساده است."
+  },
+  {
+   "id": "cue-15",
+   "scene": "voronoi",
+   "from": 2412,
+   "to": 2580,
+   "start": 80.4,
+   "end": 86.0,
+   "file": "subs/video1/cue_15.png",
+   "text": "هر پیش‌نمونه یک سلول Voronoi دارد."
+  },
+  {
+   "id": "cue-16",
+   "scene": "voronoi",
+   "from": 2586,
+   "to": 2760,
+   "start": 86.2,
+   "end": 92.0,
+   "file": "subs/video1/cue_16.png",
+   "text": "مجموعهٔ نقاطی که به آن نزدیک‌ترند تا به هر پیش‌نمونهٔ دیگر."
+  },
+  {
+   "id": "cue-17",
+   "scene": "voronoi",
+   "from": 2766,
+   "to": 2982,
+   "start": 92.2,
+   "end": 99.4,
+   "file": "subs/video1/cue_17.png",
+   "text": "یک ناحیهٔ کلاس، اجتماع سلول‌هایی با آن برچسب است."
+  },
+  {
+   "id": "cue-18",
+   "scene": "lvq-rules",
+   "from": 3012,
+   "to": 3180,
+   "start": 100.4,
+   "end": 106.0,
+   "file": "subs/video1/cue_18.png",
+   "text": "LVQ1 از پیش‌نمونه‌های برچسب‌دار شروع می‌کند."
+  },
+  {
+   "id": "cue-19",
+   "scene": "lvq-rules",
+   "from": 3186,
+   "to": 3360,
+   "start": 106.2,
+   "end": 112.0,
+   "file": "subs/video1/cue_19.png",
+   "text": "وقتی نقطه و پیش‌نمونه کلاس یکسانی دارند، پیش‌نمونه به سمت نقطه حرکت می‌کند."
+  },
+  {
+   "id": "cue-20",
+   "scene": "lvq-rules",
+   "from": 3366,
+   "to": 3540,
+   "start": 112.2,
+   "end": 118.0,
+   "file": "subs/video1/cue_20.png",
+   "text": "وقتی متفاوت‌اند، دور می‌شود."
+  },
+  {
+   "id": "cue-21",
+   "scene": "lvq-rules",
+   "from": 3546,
+   "to": 3720,
+   "start": 118.2,
+   "end": 124.0,
+   "file": "subs/video1/cue_21.png",
+   "text": "نرخ یادگیری به سمت صفر کاهش می‌یابد."
+  },
+  {
+   "id": "cue-22",
+   "scene": "lvq-rules",
+   "from": 3726,
+   "to": 3882,
+   "start": 124.2,
+   "end": 129.4,
+   "file": "subs/video1/cue_22.png",
+   "text": "فقط برنده در LVQ1 به‌روز می‌شود."
+  },
+  {
+   "id": "cue-23",
+   "scene": "single-step",
+   "from": 3912,
+   "to": 4080,
+   "start": 130.4,
+   "end": 136.0,
+   "file": "subs/video1/cue_23.png",
+   "text": "یک نقطهٔ آموزشی x انتخاب می‌شود."
+  },
+  {
+   "id": "cue-24",
+   "scene": "single-step",
+   "from": 4086,
+   "to": 4260,
+   "start": 136.2,
+   "end": 142.0,
+   "file": "subs/video1/cue_24.png",
+   "text": "نزدیک‌ترین پیش‌نمونه برنده می‌شود."
+  },
+  {
+   "id": "cue-25",
+   "scene": "single-step",
+   "from": 4266,
+   "to": 4440,
+   "start": 142.2,
+   "end": 148.0,
+   "file": "subs/video1/cue_25.png",
+   "text": "بسته به برچسب‌ها، برنده به سمت x حرکت یا از آن دور می‌شود."
+  },
+  {
+   "id": "cue-26",
+   "scene": "single-step",
+   "from": 4446,
+   "to": 4632,
+   "start": 148.2,
+   "end": 154.4,
+   "file": "subs/video1/cue_26.png",
+   "text": "فقط برنده در LVQ1 به‌روز می‌شود."
+  },
+  {
+   "id": "cue-27",
+   "scene": "training",
+   "from": 4662,
+   "to": 4830,
+   "start": 155.4,
+   "end": 161.0,
+   "file": "subs/video1/cue_27.png",
+   "text": "تکرار به‌روزرسانی پیش‌نمونه‌ها را از مرزها دور می‌کند."
+  },
+  {
+   "id": "cue-28",
+   "scene": "training",
+   "from": 4836,
+   "to": 5010,
+   "start": 161.2,
+   "end": 167.0,
+   "file": "subs/video1/cue_28.png",
+   "text": "و از پیش‌نمونه‌های کلاس رقیب."
+  },
+  {
+   "id": "cue-29",
+   "scene": "training",
+   "from": 5016,
+   "to": 5190,
+   "start": 167.2,
+   "end": 173.0,
+   "file": "subs/video1/cue_29.png",
+   "text": "میانهٔ فاصلهٔ هر پیش‌نمونه تا نزدیک‌ترین پیش‌نمونهٔ دشمن رشد می‌کند."
+  },
+  {
+   "id": "cue-30",
+   "scene": "training",
+   "from": 5196,
+   "to": 5382,
+   "start": 173.2,
+   "end": 179.4,
+   "file": "subs/video1/cue_30.png",
+   "text": "این همان اثری است که LVQ برای آن طراحی شده است."
+  },
+  {
+   "id": "cue-31",
+   "scene": "comparison",
+   "from": 5412,
+   "to": 5580,
+   "start": 180.4,
+   "end": 186.0,
+   "file": "subs/video1/cue_31.png",
+   "text": "NCM، K-means با پنج پیش‌نمونه و LVQ1 مقایسه می‌شوند."
+  },
+  {
+   "id": "cue-32",
+   "scene": "comparison",
+   "from": 5586,
+   "to": 5730,
+   "start": 186.2,
+   "end": 191.0,
+   "file": "subs/video1/cue_32.png",
+   "text": "بر اساس خطای آموزش و آزمون."
+  },
+  {
+   "id": "cue-33",
+   "scene": "comparison",
+   "from": 5736,
+   "to": 5832,
+   "start": 191.2,
+   "end": 194.4,
+   "file": "subs/video1/cue_33.png",
+   "text": "خطای آزمون معیار صادقانه است."
+  },
+  {
+   "id": "cue-34",
+   "scene": "summary",
+   "from": 5862,
+   "to": 5982,
+   "start": 195.4,
+   "end": 199.4,
+   "file": "subs/video1/cue_34.png",
+   "text": "LVQ با نظارت است و به برچسب‌ها حساس است."
+  }
+ ]
+}

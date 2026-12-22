@@ -1,0 +1,412 @@
+{
+ "key": "video2",
+ "comp": "LvqPython",
+ "filename": "02-lvq-python-implementation",
+ "title_en": "LVQ Python Implementation",
+ "fps": 30,
+ "totalSeconds": 180,
+ "durationInFrames": 5400,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0,
+   "end": 6,
+   "from": 0,
+   "to": 180,
+   "slide": [
+    "LVQ Python Implementation",
+    "Code walkthrough and visualization"
+   ]
+  },
+  {
+   "id": "setup",
+   "start": 6,
+   "end": 30,
+   "from": 180,
+   "to": 900,
+   "slide": [
+    "Setup: data and standardization",
+    "make_mixture, standardize"
+   ]
+  },
+  {
+   "id": "ncm-code",
+   "start": 30,
+   "end": 55,
+   "from": 900,
+   "to": 1650,
+   "slide": [
+    "NCM prototype computation",
+    "One mean per class"
+   ]
+  },
+  {
+   "id": "kmeans-code",
+   "start": 55,
+   "end": 80,
+   "from": 1650,
+   "to": 2400,
+   "slide": [
+    "K-means prototypes",
+    "R centres per class"
+   ]
+  },
+  {
+   "id": "lvq-code",
+   "start": 80,
+   "end": 110,
+   "from": 2400,
+   "to": 3300,
+   "slide": [
+    "LVQ1 update loop",
+    "Online attract/repel"
+   ]
+  },
+  {
+   "id": "predict-code",
+   "start": 110,
+   "end": 130,
+   "from": 3300,
+   "to": 3900,
+   "slide": [
+    "Prediction function",
+    "Nearest prototype"
+   ]
+  },
+  {
+   "id": "training-run",
+   "start": 130,
+   "end": 155,
+   "from": 3900,
+   "to": 4650,
+   "slide": [
+    "Training run",
+    "150 epochs, eps0=0.1"
+   ]
+  },
+  {
+   "id": "results",
+   "start": 155,
+   "end": 175,
+   "from": 4650,
+   "to": 5250,
+   "slide": [
+    "Results and errors",
+    "Training and test error"
+   ]
+  },
+  {
+   "id": "summary",
+   "start": 175,
+   "end": 180,
+   "from": 5250,
+   "to": 5400,
+   "slide": [
+    "Summary",
+    "Reproducible LVQ pipeline"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 15,
+   "to": 90,
+   "start": 0.5,
+   "end": 3.0,
+   "file": "subs/video2/cue_01.png",
+   "text": "در این ویدیو پیاده‌سازی پایتون LVQ1 را بررسی می‌کنیم."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 96,
+   "to": 174,
+   "start": 3.2,
+   "end": 5.8,
+   "file": "subs/video2/cue_02.png",
+   "text": "هر مرحلهٔ ریاضی را به کد اجرایی وصل می‌کنیم."
+  },
+  {
+   "id": "cue-03",
+   "scene": "setup",
+   "from": 192,
+   "to": 360,
+   "start": 6.4,
+   "end": 12.0,
+   "file": "subs/video2/cue_03.png",
+   "text": "سه کلاس، دو ویژگی، صد نقطه به ازای هر کلاس."
+  },
+  {
+   "id": "cue-04",
+   "scene": "setup",
+   "from": 366,
+   "to": 540,
+   "start": 12.2,
+   "end": 18.0,
+   "file": "subs/video2/cue_04.png",
+   "text": "ده مرکز خوشه به ازای هر کلاس با نویز گاوسی."
+  },
+  {
+   "id": "cue-05",
+   "scene": "setup",
+   "from": 546,
+   "to": 720,
+   "start": 18.2,
+   "end": 24.0,
+   "file": "subs/video2/cue_05.png",
+   "text": "ویژگی‌ها فقط با آمار آموزش استاندارد می‌شوند."
+  },
+  {
+   "id": "cue-06",
+   "scene": "setup",
+   "from": 726,
+   "to": 882,
+   "start": 24.2,
+   "end": 29.4,
+   "file": "subs/video2/cue_06.png",
+   "text": "seed ثابت تضمین تکرارپذیری را می‌دهد."
+  },
+  {
+   "id": "cue-07",
+   "scene": "ncm-code",
+   "from": 912,
+   "to": 1080,
+   "start": 30.4,
+   "end": 36.0,
+   "file": "subs/video2/cue_07.png",
+   "text": "NCM یک میانگین حسابی به ازای هر کلاس محاسبه می‌کند."
+  },
+  {
+   "id": "cue-08",
+   "scene": "ncm-code",
+   "from": 1086,
+   "to": 1260,
+   "start": 36.2,
+   "end": 42.0,
+   "file": "subs/video2/cue_08.png",
+   "text": "این ساده‌ترین پایه است."
+  },
+  {
+   "id": "cue-09",
+   "scene": "ncm-code",
+   "from": 1266,
+   "to": 1440,
+   "start": 42.2,
+   "end": 48.0,
+   "file": "subs/video2/cue_09.png",
+   "text": "سه پیش‌نمونه می‌دهد."
+  },
+  {
+   "id": "cue-10",
+   "scene": "ncm-code",
+   "from": 1446,
+   "to": 1632,
+   "start": 48.2,
+   "end": 54.4,
+   "file": "subs/video2/cue_10.png",
+   "text": "اما برای کلاس‌های چندوجهی بسیار ساده است."
+  },
+  {
+   "id": "cue-11",
+   "scene": "kmeans-code",
+   "from": 1662,
+   "to": 1830,
+   "start": 55.4,
+   "end": 61.0,
+   "file": "subs/video2/cue_11.png",
+   "text": "K-means به‌طور جداگانه در هر کلاس اجرا می‌شود."
+  },
+  {
+   "id": "cue-12",
+   "scene": "kmeans-code",
+   "from": 1836,
+   "to": 2010,
+   "start": 61.2,
+   "end": 67.0,
+   "file": "subs/video2/cue_12.png",
+   "text": "R مرکز به ازای هر کلاس."
+  },
+  {
+   "id": "cue-13",
+   "scene": "kmeans-code",
+   "from": 2016,
+   "to": 2190,
+   "start": 67.2,
+   "end": 73.0,
+   "file": "subs/video2/cue_13.png",
+   "text": "برچسب‌ها داده را تقسیم می‌کنند."
+  },
+  {
+   "id": "cue-14",
+   "scene": "kmeans-code",
+   "from": 2196,
+   "to": 2382,
+   "start": 73.2,
+   "end": 79.4,
+   "file": "subs/video2/cue_14.png",
+   "text": "K-means خودش بدون نظارت است."
+  },
+  {
+   "id": "cue-15",
+   "scene": "lvq-code",
+   "from": 2412,
+   "to": 2580,
+   "start": 80.4,
+   "end": 86.0,
+   "file": "subs/video2/cue_15.png",
+   "text": "LVQ1 آنلاین است."
+  },
+  {
+   "id": "cue-16",
+   "scene": "lvq-code",
+   "from": 2586,
+   "to": 2760,
+   "start": 86.2,
+   "end": 92.0,
+   "file": "subs/video2/cue_16.png",
+   "text": "برای هر مشاهده نزدیک‌ترین پیش‌نمونه را پیدا می‌کند."
+  },
+  {
+   "id": "cue-17",
+   "scene": "lvq-code",
+   "from": 2766,
+   "to": 2940,
+   "start": 92.2,
+   "end": 98.0,
+   "file": "subs/video2/cue_17.png",
+   "text": "اگر برچسب‌ها یکسان باشند جذب، اگر متفاوت باشند دفع."
+  },
+  {
+   "id": "cue-18",
+   "scene": "lvq-code",
+   "from": 2946,
+   "to": 3120,
+   "start": 98.2,
+   "end": 104.0,
+   "file": "subs/video2/cue_18.png",
+   "text": "نرخ یادگیری به صورت اپسیلون‌صفر تقسیم بر یک به‌اضافهٔ دوره کاهش می‌یابد."
+  },
+  {
+   "id": "cue-19",
+   "scene": "lvq-code",
+   "from": 3126,
+   "to": 3282,
+   "start": 104.2,
+   "end": 109.4,
+   "file": "subs/video2/cue_19.png",
+   "text": "فقط برنده در LVQ1 به‌روز می‌شود."
+  },
+  {
+   "id": "cue-20",
+   "scene": "predict-code",
+   "from": 3312,
+   "to": 3480,
+   "start": 110.4,
+   "end": 116.0,
+   "file": "subs/video2/cue_20.png",
+   "text": "پیش‌بینی از فاصلهٔ اقلیدسی مربعی استفاده می‌کند."
+  },
+  {
+   "id": "cue-21",
+   "scene": "predict-code",
+   "from": 3486,
+   "to": 3660,
+   "start": 116.2,
+   "end": 122.0,
+   "file": "subs/video2/cue_21.png",
+   "text": "تا همهٔ پیش‌نمونه‌ها."
+  },
+  {
+   "id": "cue-22",
+   "scene": "predict-code",
+   "from": 3666,
+   "to": 3882,
+   "start": 122.2,
+   "end": 129.4,
+   "file": "subs/video2/cue_22.png",
+   "text": "برچسب کلاس argmin را برمی‌گرداند."
+  },
+  {
+   "id": "cue-23",
+   "scene": "training-run",
+   "from": 3912,
+   "to": 4080,
+   "start": 130.4,
+   "end": 136.0,
+   "file": "subs/video2/cue_23.png",
+   "text": "با شروع از جایگاه‌های K-means."
+  },
+  {
+   "id": "cue-24",
+   "scene": "training-run",
+   "from": 4086,
+   "to": 4260,
+   "start": 136.2,
+   "end": 142.0,
+   "file": "subs/video2/cue_24.png",
+   "text": "LVQ پیش‌نمونه‌ها را در صد و پنجاه دوره به‌روز می‌کند."
+  },
+  {
+   "id": "cue-25",
+   "scene": "training-run",
+   "from": 4266,
+   "to": 4440,
+   "start": 142.2,
+   "end": 148.0,
+   "file": "subs/video2/cue_25.png",
+   "text": "پیش‌نمونه‌ها از مرزها دور می‌شوند."
+  },
+  {
+   "id": "cue-26",
+   "scene": "training-run",
+   "from": 4446,
+   "to": 4632,
+   "start": 148.2,
+   "end": 154.4,
+   "file": "subs/video2/cue_26.png",
+   "text": "میانهٔ فاصلهٔ هر پیش‌نمونه تا نزدیک‌ترین پیش‌نمونهٔ دشمن رشد می‌کند."
+  },
+  {
+   "id": "cue-27",
+   "scene": "results",
+   "from": 4662,
+   "to": 4830,
+   "start": 155.4,
+   "end": 161.0,
+   "file": "subs/video2/cue_27.png",
+   "text": "خطاهای آموزش و آزمون برای NCM، K-means و LVQ1."
+  },
+  {
+   "id": "cue-28",
+   "scene": "results",
+   "from": 4836,
+   "to": 5010,
+   "start": 161.2,
+   "end": 167.0,
+   "file": "subs/video2/cue_28.png",
+   "text": "مقایسه می‌شوند."
+  },
+  {
+   "id": "cue-29",
+   "scene": "results",
+   "from": 5016,
+   "to": 5232,
+   "start": 167.2,
+   "end": 174.4,
+   "file": "subs/video2/cue_29.png",
+   "text": "خطای آزمون معیار صادقانه است."
+  },
+  {
+   "id": "cue-30",
+   "scene": "summary",
+   "from": 5262,
+   "to": 5382,
+   "start": 175.4,
+   "end": 179.4,
+   "file": "subs/video2/cue_30.png",
+   "text": "خط لوله قابل تکرار است."
+  }
+ ]
+}

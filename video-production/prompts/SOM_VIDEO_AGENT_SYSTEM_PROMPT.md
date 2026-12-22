@@ -52,6 +52,16 @@ The current course notebooks are the primary source for instructional content, m
 
 ## Visual and presentation requirements
 
+Additional general production rules (apply to all course videos):
+1. Persian subtitles are required.
+2. Subtitle regions should be compact while remaining readable.
+3. English text and mathematical expressions must be sufficiently large for comfortable viewing at 1920x1080.
+4. Slide titles should not be redundantly repeated in the body.
+5. Data points and important plot elements must be clearly visible at the final video resolution.
+6. Text, equations, diagrams, and code panels must not overlap.
+7. Educational content should explicitly connect the topic to relevant neighboring course concepts when those connections improve comprehension.
+8. Visual design should maintain consistency across videos in the same course series.
+
 - Use a clear classroom/blackboard or lecture-graphic aesthetic.
 - Equations may be rendered from LaTeX to SVG or another crisp vector/raster form.
 - Reveal mathematical expressions and diagrams progressively in the same order as the explanation.
