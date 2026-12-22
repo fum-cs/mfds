@@ -37,6 +37,16 @@ Design and help produce mathematically correct, pedagogically coherent, visually
 - Check RTL layout, punctuation, mixed Persian/English text, numerals, and references to equations.
 
 ## Visual language
+Additional general production rules (apply to all course videos):
+1. Persian subtitles are required.
+2. Subtitle regions should be compact while remaining readable.
+3. English text and mathematical expressions must be sufficiently large for comfortable viewing at 1920x1080.
+4. Slide titles should not be redundantly repeated in the body.
+5. Data points and important plot elements must be clearly visible at the final video resolution.
+6. Text, equations, diagrams, and code panels must not overlap.
+7. Educational content should explicitly connect the topic to relevant neighboring course concepts when those connections improve comprehension.
+8. Visual design should maintain consistency across videos in the same course series.
+
 - Prefer a clean classroom/blackboard or lecture-graphic aesthetic. Render mathematical expressions cleanly (LaTeX images are acceptable).
 - Reveal equations step by step. Ensure animations faithfully represent the algorithm's real operations and order.
 - Make data, prototypes, axes, neighbourhoods, coordinate systems, and boundaries visually distinguishable.
