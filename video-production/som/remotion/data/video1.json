@@ -4,8 +4,8 @@
  "filename": "01-som-fundamentals-v-example",
  "title_en": "SOM Fundamentals and the V-Shaped Example",
  "fps": 30,
- "totalSeconds": 251,
- "durationInFrames": 7530,
+ "totalSeconds": 289,
+ "durationInFrames": 8670,
  "scenes": [
   {
    "id": "title",
@@ -19,11 +19,22 @@
    ]
   },
   {
-   "id": "model",
+   "id": "intro",
    "start": 7,
-   "end": 33,
+   "end": 29,
    "from": 210,
-   "to": 990,
+   "to": 870,
+   "slide": [
+    "What is a Self-Organizing Map?",
+    "Unsupervised learning · Kohonen, early 1980s · neighbourhood-preserving organization"
+   ]
+  },
+  {
+   "id": "model",
+   "start": 29,
+   "end": 55,
+   "from": 870,
+   "to": 1650,
    "slide": [
     "Two spaces: map and feature",
     "Map coordinates are fixed · prototype vectors live in feature space"
@@ -31,10 +42,10 @@
   },
   {
    "id": "bmu",
-   "start": 33,
-   "end": 55,
-   "from": 990,
-   "to": 1650,
+   "start": 55,
+   "end": 77,
+   "from": 1650,
+   "to": 2310,
    "slide": [
     "The Best-Matching Unit (BMU)",
     "The prototype closest to the observation in feature space"
@@ -42,10 +53,10 @@
   },
   {
    "id": "update",
-   "start": 55,
-   "end": 89,
-   "from": 1650,
-   "to": 2670,
+   "start": 77,
+   "end": 111,
+   "from": 2310,
+   "to": 3330,
    "slide": [
     "Neighbourhood update",
     "The winner and its grid neighbours move toward x"
@@ -53,10 +64,10 @@
   },
   {
    "id": "schedules",
-   "start": 89,
-   "end": 107,
-   "from": 2670,
-   "to": 3210,
+   "start": 111,
+   "end": 129,
+   "from": 3330,
+   "to": 3870,
    "slide": [
     "Learning rate and neighbourhood radius",
     "Broad cooperation first, local refinement later"
@@ -64,10 +75,10 @@
   },
   {
    "id": "v-data",
-   "start": 107,
-   "end": 131,
-   "from": 3210,
-   "to": 3930,
+   "start": 129,
+   "end": 153,
+   "from": 3870,
+   "to": 4590,
    "slide": [
     "The V-shaped data",
     "150 observations · upright V · apex at the bottom"
@@ -75,21 +86,21 @@
   },
   {
    "id": "v-setup",
-   "start": 131,
-   "end": 155,
-   "from": 3930,
-   "to": 4650,
+   "start": 153,
+   "end": 177,
+   "from": 4590,
+   "to": 5310,
    "slide": [
     "Map space vs feature space",
-    "20-node 1-D chain · horizontal initial prototypes"
+    "11-node 1-D chain · horizontal initial prototypes at x₂ = 0.5"
    ]
   },
   {
    "id": "v-step",
-   "start": 155,
-   "end": 187,
-   "from": 4650,
-   "to": 5610,
+   "start": 177,
+   "end": 209,
+   "from": 5310,
+   "to": 6270,
    "slide": [
     "One online update on the V",
     "Sample x → BMU → move the winner and its map neighbours"
@@ -97,10 +108,10 @@
   },
   {
    "id": "v-training",
-   "start": 187,
-   "end": 227,
-   "from": 5610,
-   "to": 6810,
+   "start": 209,
+   "end": 249,
+   "from": 6270,
+   "to": 7470,
    "slide": [
     "Training the chain",
     "Local neighbourhood updates produce global organization"
@@ -108,13 +119,24 @@
   },
   {
    "id": "v-result",
-   "start": 227,
-   "end": 251,
-   "from": 6810,
-   "to": 7530,
+   "start": 249,
+   "end": 273,
+   "from": 7470,
+   "to": 8190,
    "slide": [
     "Result: initial · middle · final",
-    "Order is preserved; the chain bends and stretches"
+    "Order is kept; the 11-node chain bends into the V"
+   ]
+  },
+  {
+   "id": "v-compare",
+   "start": 273,
+   "end": 289,
+   "from": 8190,
+   "to": 8670,
+   "slide": [
+    "Another run: a different random visit order",
+    "Same data and algorithm · the chain can twist near the vertex"
    ]
   }
  ],
@@ -137,417 +159,487 @@
    "start": 3.6,
    "end": 6.8,
    "file": "subs/video1/cue_02.png",
-   "text": "در این ویدیو مدل را می‌سازیم و سپس زنجیره‌ای یک‌بعدی را روی دادهٔ V‌شکل می‌بینیم."
+   "text": "در این ویدیو مدل SOM را می‌سازیم و زنجیره‌ای یک‌بعدی را روی دادهٔ V‌شکل می‌بینیم."
   },
   {
    "id": "cue-03",
-   "scene": "model",
+   "scene": "intro",
    "from": 222,
    "to": 360,
    "start": 7.4,
    "end": 12.0,
    "file": "subs/video1/cue_03.png",
-   "text": "دو فضا داریم: فضای نقشه که شبکهٔ ثابت خانه‌هاست، و فضای ویژگی که داده‌ها در آن‌اند."
+   "text": "SOM یک روش یادگیری بدون‌نظارت است؛ داده‌ها برچسب یا خروجی هدف ندارند."
   },
   {
    "id": "cue-04",
-   "scene": "model",
+   "scene": "intro",
    "from": 366,
    "to": 522,
    "start": 12.2,
    "end": 17.4,
    "file": "subs/video1/cue_04.png",
-   "text": "هر خانهٔ شبکه یک بردار پیش‌نمونه در فضای ویژگی دارد."
+   "text": "تیوو کوهونن آن را در اوایل دههٔ ۱۹۸۰ معرفی کرد."
   },
   {
    "id": "cue-05",
-   "scene": "model",
+   "scene": "intro",
    "from": 528,
    "to": 696,
    "start": 17.6,
    "end": 23.2,
    "file": "subs/video1/cue_05.png",
-   "text": "مختصات خانه‌ها روی نقشه هرگز تغییر نمی‌کند؛ فقط بردارهای پیش‌نمونه جابه‌جا می‌شوند."
+   "text": "هدف، سازمان‌دهی مشاهده‌های چندبعدی با حفظ رابطهٔ همسایگی است."
   },
   {
    "id": "cue-06",
-   "scene": "model",
+   "scene": "intro",
    "from": 702,
-   "to": 840,
+   "to": 858,
    "start": 23.4,
-   "end": 28.0,
+   "end": 28.6,
    "file": "subs/video1/cue_06.png",
-   "text": "همسایگی روی شبکه تعریف می‌شود، نه در فضای داده."
+   "text": "تحلیل اکتشافی داده‌ها، سازمان‌دهی الگوها و مصورسازی از کاربردهای آن است."
   },
   {
    "id": "cue-07",
    "scene": "model",
-   "from": 846,
-   "to": 978,
-   "start": 28.2,
-   "end": 32.6,
+   "from": 882,
+   "to": 1020,
+   "start": 29.4,
+   "end": 34.0,
    "file": "subs/video1/cue_07.png",
-   "text": "شبکه می‌تواند کشیده یا خم شود؛ حفظ کامل توپولوژی تضمین نشده است."
+   "text": "دو فضا داریم: فضای نقشه که شبکهٔ ثابت خانه‌هاست، و فضای ویژگی که داده‌ها در آن‌اند."
   },
   {
    "id": "cue-08",
-   "scene": "bmu",
-   "from": 1002,
-   "to": 1140,
-   "start": 33.4,
-   "end": 38.0,
+   "scene": "model",
+   "from": 1026,
+   "to": 1182,
+   "start": 34.2,
+   "end": 39.4,
    "file": "subs/video1/cue_08.png",
-   "text": "برای مشاهدهٔ x فاصلهٔ آن را تا همهٔ پیش‌نمونه‌ها در فضای ویژگی حساب می‌کنیم."
+   "text": "هر خانهٔ شبکه یک بردار پیش‌نمونه در فضای ویژگی دارد."
   },
   {
    "id": "cue-09",
-   "scene": "bmu",
-   "from": 1146,
-   "to": 1308,
-   "start": 38.2,
-   "end": 43.6,
+   "scene": "model",
+   "from": 1188,
+   "to": 1356,
+   "start": 39.6,
+   "end": 45.2,
    "file": "subs/video1/cue_09.png",
-   "text": "پیش‌نمونه‌ای که کمترین فاصله را دارد برنده می‌شود؛ به خانهٔ آن BMU می‌گوییم."
+   "text": "مختصات خانه‌ها روی نقشه هرگز تغییر نمی‌کند؛ فقط بردارهای پیش‌نمونه جابه‌جا می‌شوند."
   },
   {
    "id": "cue-10",
-   "scene": "bmu",
-   "from": 1314,
-   "to": 1470,
-   "start": 43.8,
-   "end": 49.0,
+   "scene": "model",
+   "from": 1362,
+   "to": 1500,
+   "start": 45.4,
+   "end": 50.0,
    "file": "subs/video1/cue_10.png",
-   "text": "رابطهٔ آن j ستاره برابر است با argmin فاصلهٔ x تا m-k."
+   "text": "همسایگی روی شبکه تعریف می‌شود، نه در فضای داده."
   },
   {
    "id": "cue-11",
-   "scene": "bmu",
-   "from": 1476,
+   "scene": "model",
+   "from": 1506,
    "to": 1638,
-   "start": 49.2,
+   "start": 50.2,
    "end": 54.6,
    "file": "subs/video1/cue_11.png",
-   "text": "فاصله همیشه در فضای ویژگی سنجیده می‌شود، نه روی شبکهٔ نقشه."
+   "text": "شبکه می‌تواند کشیده یا خم شود؛ حفظ کامل توپولوژی تضمین نشده است."
   },
   {
    "id": "cue-12",
-   "scene": "update",
+   "scene": "bmu",
    "from": 1662,
-   "to": 1818,
+   "to": 1800,
    "start": 55.4,
-   "end": 60.6,
+   "end": 60.0,
    "file": "subs/video1/cue_12.png",
-   "text": "پس از یافتن برنده، همسایه‌های آن روی شبکه هم در یادگیری شرکت می‌کنند."
+   "text": "برای مشاهدهٔ x فاصلهٔ آن را تا همهٔ پیش‌نمونه‌ها در فضای ویژگی حساب می‌کنیم."
   },
   {
    "id": "cue-13",
-   "scene": "update",
-   "from": 1824,
-   "to": 1998,
-   "start": 60.8,
-   "end": 66.6,
+   "scene": "bmu",
+   "from": 1806,
+   "to": 1968,
+   "start": 60.2,
+   "end": 65.6,
    "file": "subs/video1/cue_13.png",
-   "text": "اپسیلون نرخ یادگیری است و اندازهٔ گام حرکت را کنترل می‌کند."
+   "text": "پیش‌نمونه‌ای که کمترین فاصله را دارد برنده می‌شود؛ به خانهٔ آن BMU می‌گوییم."
   },
   {
    "id": "cue-14",
-   "scene": "update",
-   "from": 2004,
-   "to": 2178,
-   "start": 66.8,
-   "end": 72.6,
+   "scene": "bmu",
+   "from": 1974,
+   "to": 2130,
+   "start": 65.8,
+   "end": 71.0,
    "file": "subs/video1/cue_14.png",
-   "text": "تابع h فاصلهٔ نقشه‌ای را به میزان تأثیر همسایگی تبدیل می‌کند."
+   "text": "در رابطهٔ روی تصویر، j* شاخص پیش‌نمونهٔ برنده است."
   },
   {
    "id": "cue-15",
-   "scene": "update",
-   "from": 2184,
-   "to": 2358,
-   "start": 72.8,
-   "end": 78.6,
+   "scene": "bmu",
+   "from": 2136,
+   "to": 2298,
+   "start": 71.2,
+   "end": 76.6,
    "file": "subs/video1/cue_15.png",
-   "text": "در همسایگی شعاعی، همهٔ گره‌های داخل شعاع r با ضریب یک حرکت می‌کنند."
+   "text": "فاصله همیشه در فضای ویژگی سنجیده می‌شود، نه روی شبکهٔ نقشه."
   },
   {
    "id": "cue-16",
    "scene": "update",
-   "from": 2364,
-   "to": 2526,
-   "start": 78.8,
-   "end": 84.2,
+   "from": 2322,
+   "to": 2478,
+   "start": 77.4,
+   "end": 82.6,
    "file": "subs/video1/cue_16.png",
-   "text": "عبارت x منهای m-k جهت حرکت از جای فعلی به سمت مشاهده است."
+   "text": "پس از یافتن برنده، همسایه‌های آن روی شبکه هم در یادگیری شرکت می‌کنند."
   },
   {
    "id": "cue-17",
    "scene": "update",
-   "from": 2532,
+   "from": 2484,
    "to": 2658,
-   "start": 84.4,
+   "start": 82.8,
    "end": 88.6,
    "file": "subs/video1/cue_17.png",
-   "text": "برنده و همسایه‌هایش به سمت x می‌روند و بقیه دست‌نخورده می‌مانند."
+   "text": "اپسیلون نرخ یادگیری است و اندازهٔ گام حرکت را کنترل می‌کند."
   },
   {
    "id": "cue-18",
-   "scene": "schedules",
-   "from": 2682,
-   "to": 2832,
-   "start": 89.4,
-   "end": 94.4,
+   "scene": "update",
+   "from": 2664,
+   "to": 2838,
+   "start": 88.8,
+   "end": 94.6,
    "file": "subs/video1/cue_18.png",
-   "text": "نرخ یادگیری اپسیلون به‌صورت خطی از یک به صفر کم می‌شود."
+   "text": "تابع h فاصلهٔ نقشه‌ای را به میزان تأثیر همسایگی تبدیل می‌کند."
   },
   {
    "id": "cue-19",
-   "scene": "schedules",
-   "from": 2838,
-   "to": 3006,
-   "start": 94.6,
-   "end": 100.2,
+   "scene": "update",
+   "from": 2844,
+   "to": 3018,
+   "start": 94.8,
+   "end": 100.6,
    "file": "subs/video1/cue_19.png",
-   "text": "شعاع همسایگی از R صفر شروع می‌شود و تا پایان آموزش خطی کاهش می‌یابد."
+   "text": "در همسایگی شعاعی، همهٔ گره‌های داخل شعاع r با ضریب یک حرکت می‌کنند."
   },
   {
    "id": "cue-20",
-   "scene": "schedules",
-   "from": 3012,
-   "to": 3198,
-   "start": 100.4,
-   "end": 106.6,
+   "scene": "update",
+   "from": 3024,
+   "to": 3186,
+   "start": 100.8,
+   "end": 106.2,
    "file": "subs/video1/cue_20.png",
-   "text": "اول شعاع بزرگ نظم کلی می‌سازد؛ آخر شعاع کوچک تنظیم محلی را دقیق می‌کند."
+   "text": "عبارت x منهای m_k جهت حرکت از جای فعلی به سمت مشاهده است."
   },
   {
    "id": "cue-21",
-   "scene": "v-data",
-   "from": 3222,
-   "to": 3378,
-   "start": 107.4,
-   "end": 112.6,
+   "scene": "update",
+   "from": 3192,
+   "to": 3318,
+   "start": 106.4,
+   "end": 110.6,
    "file": "subs/video1/cue_21.png",
-   "text": "مثال اول: صد و پنجاه نقطه دور دو بازوی یک V عمودی تولید می‌کنیم."
+   "text": "برنده و همسایه‌هایش به سمت x می‌روند و بقیه دست‌نخورده می‌مانند."
   },
   {
    "id": "cue-22",
-   "scene": "v-data",
-   "from": 3384,
-   "to": 3540,
-   "start": 112.8,
-   "end": 118.0,
+   "scene": "schedules",
+   "from": 3342,
+   "to": 3492,
+   "start": 111.4,
+   "end": 116.4,
    "file": "subs/video1/cue_22.png",
-   "text": "u ارتفاع روی بازو است و side بازوی چپ یا راست را انتخاب می‌کند."
+   "text": "نرخ یادگیری اپسیلون به‌صورت خطی از یک به صفر کم می‌شود."
   },
   {
    "id": "cue-23",
-   "scene": "v-data",
-   "from": 3546,
-   "to": 3702,
-   "start": 118.2,
-   "end": 123.4,
+   "scene": "schedules",
+   "from": 3498,
+   "to": 3666,
+   "start": 116.6,
+   "end": 122.2,
    "file": "subs/video1/cue_23.png",
-   "text": "نویز گاوسی کوچک دو بازو را پهن‌تر می‌کند."
+   "text": "شعاع همسایگی از R0 شروع می‌شود و تا پایان آموزش خطی کاهش می‌یابد."
   },
   {
    "id": "cue-24",
-   "scene": "v-data",
-   "from": 3708,
-   "to": 3912,
-   "start": 123.6,
-   "end": 130.4,
+   "scene": "schedules",
+   "from": 3672,
+   "to": 3858,
+   "start": 122.4,
+   "end": 128.6,
    "file": "subs/video1/cue_24.png",
-   "text": "رأس پایین است و بازوها به بالا باز می‌شوند؛ الگوریتم هیچ برچسبی از بازوها ندارد."
+   "text": "اول شعاع بزرگ نظم کلی می‌سازد؛ آخر شعاع کوچک تنظیم محلی را دقیق می‌کند."
   },
   {
    "id": "cue-25",
-   "scene": "v-setup",
-   "from": 3942,
-   "to": 4104,
-   "start": 131.4,
-   "end": 136.8,
+   "scene": "v-data",
+   "from": 3882,
+   "to": 4038,
+   "start": 129.4,
+   "end": 134.6,
    "file": "subs/video1/cue_25.png",
-   "text": "نقشه یک زنجیرهٔ یک‌بعدی از بیست گره است؛ مختصات آن‌ها صفر تا نوزده است."
+   "text": "مثال اول: صد و پنجاه نقطه در اطراف دو بازوی یک V قائم تولید می‌کنیم."
   },
   {
    "id": "cue-26",
-   "scene": "v-setup",
-   "from": 4110,
-   "to": 4272,
-   "start": 137.0,
-   "end": 142.4,
+   "scene": "v-data",
+   "from": 4044,
+   "to": 4200,
+   "start": 134.8,
+   "end": 140.0,
    "file": "subs/video1/cue_26.png",
-   "text": "در فضای نقشه، همسایگی هر گره گره‌های مجاور همان زنجیره است."
+   "text": "u ارتفاع روی بازو است و side بازوی چپ یا راست را انتخاب می‌کند."
   },
   {
    "id": "cue-27",
-   "scene": "v-setup",
-   "from": 4278,
-   "to": 4440,
-   "start": 142.6,
-   "end": 148.0,
+   "scene": "v-data",
+   "from": 4206,
+   "to": 4362,
+   "start": 140.2,
+   "end": 145.4,
    "file": "subs/video1/cue_27.png",
-   "text": "پیش‌نمونه‌های اولیه یک پاره‌خط افقی در فضای ویژگی می‌سازند."
+   "text": "نویز گاوسی کوچک دو بازو را پهن‌تر می‌کند."
   },
   {
    "id": "cue-28",
-   "scene": "v-setup",
-   "from": 4446,
-   "to": 4638,
-   "start": 148.2,
-   "end": 154.6,
+   "scene": "v-data",
+   "from": 4368,
+   "to": 4572,
+   "start": 145.6,
+   "end": 152.4,
    "file": "subs/video1/cue_28.png",
-   "text": "ترتیب زنجیره ثابت است، ولی جایگاه پیش‌نمونه‌ها می‌تواند خم و کشیده شود."
+   "text": "رأس پایین است و بازوها به بالا باز می‌شوند؛ الگوریتم هیچ برچسبی از بازوها ندارد."
   },
   {
    "id": "cue-29",
-   "scene": "v-step",
-   "from": 4662,
-   "to": 4824,
-   "start": 155.4,
-   "end": 160.8,
+   "scene": "v-setup",
+   "from": 4602,
+   "to": 4764,
+   "start": 153.4,
+   "end": 158.8,
    "file": "subs/video1/cue_29.png",
-   "text": "یک به‌روزرسانی واقعی از اجرای کد با بذر تصادفی سه درس را می‌بینیم."
+   "text": "نقشه یک زنجیرهٔ یک‌بعدی از 11 گره است؛ node_v مختصات ثابت 0 تا 10 را دارد."
   },
   {
    "id": "cue-30",
-   "scene": "v-step",
-   "from": 4830,
-   "to": 4992,
-   "start": 161.0,
-   "end": 166.4,
+   "scene": "v-setup",
+   "from": 4770,
+   "to": 4932,
+   "start": 159.0,
+   "end": 164.4,
    "file": "subs/video1/cue_30.png",
-   "text": "یک مشاهدهٔ تصادفی x انتخاب می‌شود و گره نزدیک‌تر به آن برنده است."
+   "text": "node_v فقط ترتیب و همسایگی را روی نقشه تعیین می‌کند."
   },
   {
    "id": "cue-31",
-   "scene": "v-step",
-   "from": 4998,
-   "to": 5172,
-   "start": 166.6,
-   "end": 172.4,
+   "scene": "v-setup",
+   "from": 4938,
+   "to": 5100,
+   "start": 164.6,
+   "end": 170.0,
    "file": "subs/video1/cue_31.png",
-   "text": "شعاع r مشخص می‌کند کدام گره‌های زنجیره همراه برنده به‌روز شوند."
+   "text": "M0_v یک زنجیرهٔ افقی در ارتفاع 0.5 در فضای ویژگی است."
   },
   {
    "id": "cue-32",
-   "scene": "v-step",
-   "from": 5178,
-   "to": 5364,
-   "start": 172.6,
-   "end": 178.8,
+   "scene": "v-setup",
+   "from": 5106,
+   "to": 5298,
+   "start": 170.2,
+   "end": 176.6,
    "file": "subs/video1/cue_32.png",
-   "text": "گره‌های داخل شعاع به اندازهٔ اپسیلون به سمت x جابه‌جا می‌شوند."
+   "text": "ترتیب زنجیره ثابت است، ولی جایگاه M0_v در فضای ویژگی خم می‌شود."
   },
   {
    "id": "cue-33",
    "scene": "v-step",
-   "from": 5370,
-   "to": 5598,
-   "start": 179.0,
-   "end": 186.6,
+   "from": 5322,
+   "to": 5484,
+   "start": 177.4,
+   "end": 182.8,
    "file": "subs/video1/cue_33.png",
-   "text": "برنده بیشترین حرکت را دارد و گره‌های بیرون شعاع دست‌نخورده می‌مانند."
+   "text": "یک به‌روزرسانی واقعی از اجرای آموزش SOM را می‌بینیم."
   },
   {
    "id": "cue-34",
-   "scene": "v-training",
-   "from": 5622,
-   "to": 5790,
-   "start": 187.4,
-   "end": 193.0,
+   "scene": "v-step",
+   "from": 5490,
+   "to": 5652,
+   "start": 183.0,
+   "end": 188.4,
    "file": "subs/video1/cue_34.png",
-   "text": "تکرار این به‌روزرسانی‌های کوچک زنجیره را کم‌کم به سمت ابر داده خم می‌کند."
+   "text": "یک مشاهدهٔ تصادفی x انتخاب می‌شود و نزدیک‌ترین گره به آن برنده است."
   },
   {
    "id": "cue-35",
-   "scene": "v-training",
-   "from": 5796,
-   "to": 5970,
-   "start": 193.2,
-   "end": 199.0,
+   "scene": "v-step",
+   "from": 5658,
+   "to": 5832,
+   "start": 188.6,
+   "end": 194.4,
    "file": "subs/video1/cue_35.png",
-   "text": "به‌روزرسانی‌های گستردهٔ اولیه زنجیره را به دو شاخه باز می‌کنند."
+   "text": "شعاع r مشخص می‌کند کدام گره‌های زنجیره همراه برنده به‌روز شوند."
   },
   {
    "id": "cue-36",
-   "scene": "v-training",
-   "from": 5976,
-   "to": 6150,
-   "start": 199.2,
-   "end": 205.0,
+   "scene": "v-step",
+   "from": 5838,
+   "to": 6024,
+   "start": 194.6,
+   "end": 200.8,
    "file": "subs/video1/cue_36.png",
-   "text": "با کوچک شدن شعاع، هر شاخه روی یک بازوی V قرار می‌گیرد."
+   "text": "گره‌های داخل شعاع به اندازهٔ اپسیلون به سمت x جابه‌جا می‌شوند."
   },
   {
    "id": "cue-37",
-   "scene": "v-training",
-   "from": 6156,
-   "to": 6348,
-   "start": 205.2,
-   "end": 211.6,
+   "scene": "v-step",
+   "from": 6030,
+   "to": 6258,
+   "start": 201.0,
+   "end": 208.6,
    "file": "subs/video1/cue_37.png",
-   "text": "گره‌های همسایه در زنجیره معمولاً در فضای ویژگی هم نزدیک می‌مانند."
+   "text": "برنده بیشترین حرکت را دارد و گره‌های بیرون شعاع دست‌نخورده می‌مانند."
   },
   {
    "id": "cue-38",
    "scene": "v-training",
-   "from": 6354,
-   "to": 6528,
-   "start": 211.8,
-   "end": 217.6,
+   "from": 6282,
+   "to": 6450,
+   "start": 209.4,
+   "end": 215.0,
    "file": "subs/video1/cue_38.png",
-   "text": "این نظم از همکاری همسایه‌ها می‌آید، نه از دانستن شکل داده."
+   "text": "تکرار این به‌روزرسانی‌های کوچک زنجیره را کم‌کم به سمت ابر داده خم می‌کند."
   },
   {
    "id": "cue-39",
    "scene": "v-training",
-   "from": 6534,
-   "to": 6792,
-   "start": 217.8,
-   "end": 226.4,
+   "from": 6456,
+   "to": 6630,
+   "start": 215.2,
+   "end": 221.0,
    "file": "subs/video1/cue_39.png",
-   "text": "در مراحل آخر، شعاع کوچک فقط تنظیم‌های محلی و ظریف را انجام می‌دهد."
+   "text": "به‌روزرسانی‌های گستردهٔ اولیه زنجیره را به دو شاخه باز می‌کنند."
   },
   {
    "id": "cue-40",
-   "scene": "v-result",
-   "from": 6822,
-   "to": 6984,
-   "start": 227.4,
-   "end": 232.8,
+   "scene": "v-training",
+   "from": 6636,
+   "to": 6810,
+   "start": 221.2,
+   "end": 227.0,
    "file": "subs/video1/cue_40.png",
-   "text": "سه تصویر زنجیرهٔ اولیه، میانی و نهایی را از اجرای واقعی مقایسه می‌کنند."
+   "text": "با کوچک شدن شعاع، هر شاخه روی یک بازوی V قرار می‌گیرد."
   },
   {
    "id": "cue-41",
-   "scene": "v-result",
-   "from": 6990,
-   "to": 7158,
-   "start": 233.0,
-   "end": 238.6,
+   "scene": "v-training",
+   "from": 6816,
+   "to": 7008,
+   "start": 227.2,
+   "end": 233.6,
    "file": "subs/video1/cue_41.png",
-   "text": "زنجیره شکل V را دنبال می‌کند و ترتیب گره‌ها حفظ شده است."
+   "text": "گره‌های همسایه در زنجیره معمولاً در فضای ویژگی هم نزدیک می‌مانند."
   },
   {
    "id": "cue-42",
-   "scene": "v-result",
-   "from": 7164,
-   "to": 7332,
-   "start": 238.8,
-   "end": 244.4,
+   "scene": "v-training",
+   "from": 7014,
+   "to": 7188,
+   "start": 233.8,
+   "end": 239.6,
    "file": "subs/video1/cue_42.png",
-   "text": "نزدیک رأس یک پل کوتاه تاخورده هم دیده می‌شود."
+   "text": "این نظم از همکاری همسایه‌ها می‌آید، نه از دانستن شکل داده."
   },
   {
    "id": "cue-43",
-   "scene": "v-result",
-   "from": 7338,
-   "to": 7518,
-   "start": 244.6,
-   "end": 250.6,
+   "scene": "v-training",
+   "from": 7194,
+   "to": 7452,
+   "start": 239.8,
+   "end": 248.4,
    "file": "subs/video1/cue_43.png",
-   "text": "پس SOM توپولوژی را تشویق می‌کند ولی حفظ بدون اعوجاج را تضمین نمی‌کند."
+   "text": "در مراحل آخر، شعاع کوچک فقط تنظیم‌های محلی و ظریف را انجام می‌دهد."
+  },
+  {
+   "id": "cue-44",
+   "scene": "v-result",
+   "from": 7482,
+   "to": 7644,
+   "start": 249.4,
+   "end": 254.8,
+   "file": "subs/video1/cue_44.png",
+   "text": "سه تصویر زنجیرهٔ اولیه، میانی و نهایی را از اجرای واقعی مقایسه می‌کنند."
+  },
+  {
+   "id": "cue-45",
+   "scene": "v-result",
+   "from": 7650,
+   "to": 7818,
+   "start": 255.0,
+   "end": 260.6,
+   "file": "subs/video1/cue_45.png",
+   "text": "زنجیره شکل V را دنبال می‌کند و ترتیب گره‌ها حفظ شده است."
+  },
+  {
+   "id": "cue-46",
+   "scene": "v-result",
+   "from": 7824,
+   "to": 7992,
+   "start": 260.8,
+   "end": 266.4,
+   "file": "subs/video1/cue_46.png",
+   "text": "در این اجرا زنجیره تمیز و بدون پیچ اضافی روی دو بازو می‌نشیند."
+  },
+  {
+   "id": "cue-47",
+   "scene": "v-result",
+   "from": 7998,
+   "to": 8178,
+   "start": 266.6,
+   "end": 272.6,
+   "file": "subs/video1/cue_47.png",
+   "text": "اما SOM توپولوژی را تشویق می‌کند؛ حفظ بدون اعوجاج تضمین نمی‌شود."
+  },
+  {
+   "id": "cue-48",
+   "scene": "v-compare",
+   "from": 8202,
+   "to": 8370,
+   "start": 273.4,
+   "end": 279.0,
+   "file": "subs/video1/cue_48.png",
+   "text": "اجرای دیگری با همان داده و الگوریتم، اما با ترتیب تصادفی متفاوت نمونه‌ها."
+  },
+  {
+   "id": "cue-49",
+   "scene": "v-compare",
+   "from": 8376,
+   "to": 8550,
+   "start": 279.2,
+   "end": 285.0,
+   "file": "subs/video1/cue_49.png",
+   "text": "نزدیک رأس V، زنجیره به‌صورت محسوس پیچ می‌خورد و تاخوردگی دیده می‌شود."
+  },
+  {
+   "id": "cue-50",
+   "scene": "v-compare",
+   "from": 8556,
+   "to": 8658,
+   "start": 285.2,
+   "end": 288.6,
+   "file": "subs/video1/cue_50.png",
+   "text": "ترتیب گره‌ها همان است؛ فقط جایگاه آن‌ها در فضای ویژگی تغییر کرده است."
   }
  ]
 }

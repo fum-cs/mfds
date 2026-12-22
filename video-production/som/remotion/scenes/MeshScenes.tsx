@@ -44,7 +44,7 @@ const Model2D: SceneComp = ({ t, data }) => {
       <MapGrid5 x={gx} y={gy} cell={cell} labels />
       <Label x={410} y={756} text="coordinates (i, j) ∈ {0,…,4}² never move" size={23} color={TEAL} />
       <Label x={410} y={802} text="map neighbours are one grid step apart" size={23} color={DIM} />
-      <Label x={1420} y={232} text="Feature space: initial mesh M0 (0.2 to 0.8)" size={25} color={INK} weight={700} />
+      <Label x={1420} y={232} text="Feature space: initial mesh M0 (0.4 to 0.6)" size={25} color={INK} weight={700} />
       <g opacity={P(t, 4.0, 5.0)}>
         <PlotPanel plot={plot} labels={false} />
         {data.X.map((pt: number[], i: number) => (
@@ -65,7 +65,7 @@ const Gaussian: SceneComp = ({ t, data }) => {
   const gridX = 250, gridY = 330, cell = 105;
   const heatIn = P(t, 1.0, 2.0), eqIn = P(t, 4.0, 5.0), cmpIn = P(t, 12.0, 13.0), updIn = P(t, 22.0, 23.0);
   const pulse = 0.5 + 0.5 * Math.sin(t * 6);
-  const plot = makePlot({ x: 1000, y: 280, w: 500, h: 420 }, { xmin: -0.08, xmax: 1.08, ymin: -0.08, ymax: 1.08 });
+  const plot = makePlot({ x: 870, y: 460, w: 460, h: 340 }, { xmin: -0.08, xmax: 1.08, ymin: -0.08, ymax: 1.08 });
   return (
     <g>
       <Label x={512} y={236} text="Gaussian weights h on the 5×5 map" size={25} color={INK} weight={700} />
@@ -73,35 +73,43 @@ const Gaussian: SceneComp = ({ t, data }) => {
         <MapGrid5 x={gridX} y={gridY} cell={cell} winner={j} weights={h} labels />
       </g>
       <Label x={512} y={868} text={`winner cell ${j} · σ = ${sigma.toFixed(2)} cells · strongest weight at the winner`} size={22} color={CORAL} opacity={heatIn} />
+      {/* top band: equation, caption, hard-radius comparison */}
       <g opacity={eqIn}>
-        <Eq name="gaussian_h" x={1450} y={238} height={92} anchor="middle" />
+        <Eq name="gaussian_h" x={1360} y={236} height={86} anchor="middle" />
       </g>
-      <Label x={1450} y={360} text="r_c = winner map coordinate · r_j = another cell" size={22} color={DIM} opacity={P(t, 6.0, 7.0)} />
+      <Label x={1310} y={360} text="r_c = winner map coordinate · r_j = another cell" size={20} color={DIM} opacity={P(t, 6.0, 7.0)} />
       <g opacity={cmpIn}>
-        <rect x={1580} y={400} width={310} height={180} rx={12} fill={PANEL} fillOpacity={0.8} stroke={INK} strokeOpacity={0.12} />
-        <Label x={1735} y={440} text="hard radius" size={23} color= {TEAL} weight={700} />
-        <Label x={1735} y={484} text="inside: 1" size={22} color={DIM} mono />
-        <Label x={1735} y={522} text="outside: 0" size={22} color={DIM} mono />
+        <rect x={1600} y={230} width={280} height={170} rx={12} fill={PANEL} fillOpacity={0.8} stroke={INK} strokeOpacity={0.12} />
+        <Label x={1740} y={270} text="hard radius" size={22} color={TEAL} weight={700} />
+        <Label x={1740} y={314} text="inside: 1" size={21} color={DIM} mono />
+        <Label x={1740} y={352} text="outside: 0" size={21} color={DIM} mono />
       </g>
-      <g opacity={P(t, 16.0, 17.0)}>
-        <rect x={1180} y={640} width={680} height={210} rx={12} fill={PANEL} fillOpacity={0.8} stroke={INK} strokeOpacity={0.12} />
-        <Label x={1520} y={678} text="mesh_update" size={1} opacity={0} />
-        <Label x={1520} y={676} text="m_k ← m_k + α h_cj (x − m_k)" size={27} color={INK} weight={700} />
-        <Label x={1520} y={726} text={`α(t) = ${alpha.toFixed(3)}   ·   h: from 1 at winner to small values far away`} size={22} color= {CORAL} />
-        <Label x={1520} y={768} text="every prototype moves, scaled by its own Gaussian weight" size={22} color={DIM} />
-        <Label x={1520} y={812} text="the weights here are the real h array of this update" size={21} color={TEAL} />
-      </g>
+      {/* lower-left: feature-space plot */}
+      <Label x={1100} y={426} text="Feature space: one real update" size={22} color={INK} weight={700} opacity={updIn} />
       <g opacity={updIn}>
         <PlotPanel plot={plot} labels={false} />
         {data.X.map((pt: number[], i: number) => (
-          <circle key={i} cx={plot.X(pt[0])} cy={plot.Y(pt[1])} r={3.4} fill={TEAL} opacity={0.3} />
+          <circle key={i} cx={plot.X(pt[0])} cy={plot.Y(pt[1])} r={3.2} fill={TEAL} opacity={0.3} />
         ))}
         {h.map((w, i) => (
           <circle key={i} cx={plot.X(M[i][0])} cy={plot.Y(M[i][1])} r={4 + 5 * w}
-            fill={i === j ? CORAL : "#7FA9B0"} opacity={0.5 + 0.5 * w} />
+            fill={i === j ? CORAL : "#7FA9B0"} opacity={0.45 + 0.55 * w} />
         ))}
         <circle cx={plot.X(x[0])} cy={plot.Y(x[1])} r={10} fill={BLUE} stroke={INK} strokeWidth={2} />
         <Label x={plot.X(x[0]) + 14} y={plot.Y(x[1]) - 10} text="x" size={22} color={BLUE} weight={700} anchor="start" />
+      </g>
+      <Label x={1100} y={838} text="circle size and opacity follow h" size={20} color={DIM} opacity={updIn} />
+      {/* lower-right: update rule and notes */}
+      <g opacity={P(t, 16.0, 17.0)}>
+        <rect x={1350} y={416} width={530} height={430} rx={14} fill={PANEL} fillOpacity={0.82} stroke={INK} strokeOpacity={0.12} />
+        <Eq name="mesh_update" x={1615} y={440} height={44} anchor="middle" />
+        <Label x={1615} y={530} text={`α(t) = ${alpha.toFixed(3)}`} size={23} color={CORAL} mono />
+        <Label x={1615} y={570} text="h is largest at the winner" size={21} color={DIM} />
+        <Label x={1615} y={604} text="and fades smoothly with map distance" size={20} color={DIM} />
+        <Label x={1615} y={660} text="every prototype moves" size={22} color={TEAL} weight={700} />
+        <Label x={1615} y={696} text="scaled by its own h" size={22} color={TEAL} weight={700} />
+        <Label x={1615} y={752} text="the weights shown here are the real" size={20} color={DIM} />
+        <Label x={1615} y={786} text="h array of this update" size={20} color={DIM} />
       </g>
     </g>
   );
@@ -162,10 +170,10 @@ const MeshData: SceneComp = ({ t, data }) => {
         <MeshPlot plot={plot} M={data.M0} node={data.node} />
       </g>
       <g opacity={P(t, 14.0, 15.0)}>
-        <Chip x={960} y={232} text="220 uniform points · seed 7" color={TEAL} fontSize={24} />
+        <Chip x={960} y={232} text="220 uniform points" color={TEAL} fontSize={24} />
       </g>
-      <Label x={960} y={806} text="Initial mesh: axis = linspace(0.2, 0.8, 5) for both coordinates" size={23} color= {CORAL} mono opacity={P(t, 10.0, 11.0)} />
-      <Label x={960} y={852} text="Map coordinates: node_mesh (25×2) · initial prototypes: M0_mesh (25×2)" size={22} color={DIM} opacity={P(t, 14.0, 15.0)} />
+      <Label x={960} y={824} text="Initial mesh: axis = linspace(0.4, 0.6, 5) for both coordinates" size={23} color={CORAL} mono opacity={P(t, 10.0, 11.0)} />
+      <Label x={960} y={862} text="Map coordinates: node_mesh (25×2) · initial prototypes: M0_mesh (25×2)" size={21} color={DIM} opacity={P(t, 14.0, 15.0)} />
     </g>
   );
 };

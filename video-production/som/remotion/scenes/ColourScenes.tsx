@@ -167,7 +167,7 @@ const Learning: SceneComp = ({ t, data }) => {
       <Label x={1285} y={650} text="cell colour = its current RGB weight vector" size={23} color={DIM} opacity={P(t, 22.0, 23.0)} />
       <Label x={1285} y={700} text="big r early: many cells change together" size={22} color={DIM} opacity={P(t, 8.0, 9.0)} />
       <Label x={1285} y={744} text="small r late: only local cells adjust" size={22} color={DIM} opacity={P(t, 16.0, 17.0)} />
-      <Label x={1285} y={790} text="actual steps from the seed-0 colour run" size={21} color= {TEAL} opacity={P(t, 2.0, 3.0)} />
+      <Label x={1285} y={790} text="actual steps from the training run" size={21} color={TEAL} opacity={P(t, 2.0, 3.0)} />
     </g>
   );
 };

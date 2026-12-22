@@ -15,7 +15,7 @@ EXPORTS="$HERE/exports"
 
 cd "$HERE"
 
-# 1. Data, equations, subtitles, timing (deterministic, from the course notebooks)
+# 1. Data, equations, subtitles, narration, timing (deterministic, from the source)
 "$PY" scripts/prepare_data.py
 "$PY" scripts/build_equations.py
 "$PY" scripts/build_subs.py
@@ -47,3 +47,25 @@ for key in "${TARGETS[@]}"; do
   "$FP" -v error -show_entries stream=codec_type,width,height,r_frame_rate \
         -show_entries format=duration,size -of default=nw=1 "$EXPORTS/$slug.mp4"
 done
+
+# 3. Video 01 resolution comparison: 1080p copy + native 720p render from the same composition.
+#    The 720p version uses Remotion --scale=2/3 on the same composition and timing, not an
+#    after-the-fact resize of the encoded 1080p MP4.
+if printf '%s\n' "${TARGETS[@]}" | grep -qx video1; then
+  cp -f "$EXPORTS/01-som-fundamentals-v-example.mp4" "$EXPORTS/01-som-fundamentals-1080p.mp4"
+  raw720="$(mktemp --suffix=.mp4)"
+  echo "Rendering SomFundamentalsV at 1280x720 (scale=2/3) -> 01-som-fundamentals-720p.mp4"
+  npx remotion render "$ENTRY" SomFundamentalsV "$raw720" \
+    --public-dir="$PUB" --codec=h264 --crf=20 --concurrency=4 --scale=0.6666666666666666
+  "$FF" -y -loglevel error -i "$raw720" -c:v copy -an "$EXPORTS/01-som-fundamentals-720p.mp4"
+  rm -f "$raw720"
+  for f in 01-som-fundamentals-1080p.mp4 01-som-fundamentals-720p.mp4; do
+    echo "--- $EXPORTS/$f"
+    "$FP" -v error -show_entries stream=codec_type,width,height,r_frame_rate \
+          -show_entries format=duration,size -of default=nw=1 "$EXPORTS/$f"
+  done
+fi
+
+# 4. Refresh thumbnails from the rendered exports
+cd "$HERE"
+"$PY" scripts/build_thumbnails.py

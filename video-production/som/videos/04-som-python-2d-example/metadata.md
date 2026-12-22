@@ -13,14 +13,14 @@ Python Implementation of the Two-Dimensional SOM
 پیاده‌سازی پایتون SOM دوبعدی
 
 ## English description
-A silent instructional video (English on-screen content, Persian subtitles) that explains the Python implementation of the two-dimensional SOM with a Gaussian neighbourhood from the MFDS notebook. It covers the 5×5 grid and initial mesh, the som_gaussian function, BMU selection, α and σ schedules, map-distance weights, and the vectorised NumPy update, using the actual seed-7 data and seed-0 training run.
+A silent instructional video (English on-screen content, Persian subtitles) that explains the Python implementation of the two-dimensional SOM with a Gaussian neighbourhood. It covers the 5×5 grid and initial mesh from 0.4 to 0.6, the som_gaussian function, BMU selection, α and σ schedules, map-distance weights, and the vectorised NumPy update on the actual training run.
 
 Course page: https://fum-cs.github.io/mfds/notebooks/high-dimensional-spaces/Self-Organizing-Maps.html
 Notebook: https://github.com/fum-cs/mfds/blob/main/notebooks/high-dimensional-spaces/Self-Organizing-Maps.ipynb
 Source and licence: MFDS course materials, Computer Science Department, Ferdowsi University of Mashhad (CC0 per repository notice).
 
 ## Persian description
-ویدیوی آموزشی بی‌صدا (متن انگلیسی روی تصویر و زیرنویس فارسی) که پیاده‌سازی پایتون SOM دوبعدی با همسایگی گاوسی را از دفترچهٔ MFDS توضیح می‌دهد: شبکهٔ ۵ در ۵ و مش اولیه، تابع som_gaussian، انتخاب BMU، برنامهٔ آلفا و سیگما، وزن‌های فاصلهٔ نقشه و به‌روزرسانی برداری در NumPy، با دادهٔ واقعی بذر ۷ و آموزش بذر صفر.
+ویدیوی آموزشی بی‌صدا (متن انگلیسی روی تصویر و زیرنویس فارسی) که پیاده‌سازی پایتون SOM دوبعدی با همسایگی گاوسی را توضیح می‌دهد: شبکهٔ ۵ در ۵ و مش اولیه از 0.4 تا 0.6، تابع som_gaussian، انتخاب BMU، برنامهٔ آلفا و سیگما، وزن‌های فاصلهٔ نقشه و به‌روزرسانی برداری در NumPy روی اجرای واقعی آموزش.
 
 صفحهٔ درس: https://fum-cs.github.io/mfds/notebooks/high-dimensional-spaces/Self-Organizing-Maps.html
 مخزن درس: https://github.com/fum-cs/mfds
@@ -47,7 +47,7 @@ SOM Python, Gaussian neighbourhood code, som_gaussian, NumPy, map distance, sigm
 - `2:59` Gaussian ↔ hard radius
 
 ## Source attribution and licence
-Course material: MFDS, Department of Computer Science, Ferdowsi University of Mashhad; instructor Mahmood Amintoosi. Code shown matches notebook cells som-mesh-code and som-mesh-explain. Repository notice states CC0 licensing.
+Course material: MFDS, Department of Computer Science, Ferdowsi University of Mashhad; instructor Mahmood Amintoosi. Code shown matches the course notebook Self-Organizing-Maps.ipynb. Repository notice states CC0 licensing.
 
 ## Links
 - Course page: https://fum-cs.github.io/mfds/notebooks/high-dimensional-spaces/Self-Organizing-Maps.html

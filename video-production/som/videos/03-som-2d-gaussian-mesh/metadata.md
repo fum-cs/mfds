@@ -13,14 +13,14 @@ Two-Dimensional SOM and the Gaussian Neighbourhood
 SOM دوبعدی و همسایگی گاوسی
 
 ## English description
-A silent instructional video (English on-screen content, Persian subtitles) on a two-dimensional 5×5 Self-Organizing Map with a Gaussian neighbourhood function. It defines the Gaussian weights, compares them with a hard-radius neighbourhood, explains the α(t) and σ(t) schedules, and shows the mesh expanding over 220 points in a unit square using the exact MFDS notebook code (seed 7 data, seed 0 training).
+A silent instructional video (English on-screen content, Persian subtitles) on a two-dimensional 5×5 Self-Organizing Map with a Gaussian neighbourhood function. It defines the Gaussian weights, compares them with a hard-radius neighbourhood, explains the α(t) and σ(t) schedules, and shows the mesh expanding from the central square 0.4 to 0.6 over 220 points in a unit square using the exact implementation.
 
 Course page: https://fum-cs.github.io/mfds/notebooks/high-dimensional-spaces/Self-Organizing-Maps.html
 Notebook: https://github.com/fum-cs/mfds/blob/main/notebooks/high-dimensional-spaces/Self-Organizing-Maps.ipynb
 Source and licence: MFDS course materials, Computer Science Department, Ferdowsi University of Mashhad (CC0 per repository notice).
 
 ## Persian description
-ویدیوی آموزشی بی‌صدا (متن انگلیسی روی تصویر و زیرنویس فارسی) دربارهٔ SOM دوبعدی با شبکهٔ ۵ در ۵ و همسایگی گاوسی. تابع وزن گاوسی تعریف می‌شود، با همسایگی شعاعی سخت مقایسه می‌شود، برنامهٔ کاهش آلفا و سیگما توضیح داده می‌شود و گسترش مش روی ۲۲۰ نقطه در مربع واحد با کد دقیق دفترچهٔ MFDS نشان داده می‌شود.
+ویدیوی آموزشی بی‌صدا (متن انگلیسی روی تصویر و زیرنویس فارسی) دربارهٔ SOM دوبعدی با شبکهٔ ۵ در ۵ و همسایگی گاوسی. تابع وزن گاوسی تعریف می‌شود، با همسایگی شعاعی سخت مقایسه می‌شود، برنامهٔ کاهش آلفا و سیگما توضیح داده می‌شود و گسترش مش از مربع مرکزی 0.4 تا 0.6 روی ۲۲۰ نقطه در مربع واحد با کد دقیق نشان داده می‌شود.
 
 صفحهٔ درس: https://fum-cs.github.io/mfds/notebooks/high-dimensional-spaces/Self-Organizing-Maps.html
 مخزن درس: https://github.com/fum-cs/mfds
@@ -47,7 +47,7 @@ Self-Organizing Map, 2D SOM, Gaussian neighbourhood, neighbourhood function, map
 - `3:13` Result: initial · after epoch 18 · final
 
 ## Source attribution and licence
-Course material: MFDS, Department of Computer Science, Ferdowsi University of Mashhad; instructor Mahmood Amintoosi. Mesh experiment follows notebook cells som-mesh-intro, som-mesh-code and som-mesh-explain. Repository notice states CC0 licensing.
+Course material: MFDS, Department of Computer Science, Ferdowsi University of Mashhad; instructor Mahmood Amintoosi. Mesh experiment follows the course notebook Self-Organizing-Maps.ipynb. Repository notice states CC0 licensing.
 
 ## Links
 - Course page: https://fum-cs.github.io/mfds/notebooks/high-dimensional-spaces/Self-Organizing-Maps.html

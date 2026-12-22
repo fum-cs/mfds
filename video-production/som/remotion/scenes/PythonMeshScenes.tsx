@@ -51,7 +51,7 @@ const Setup: SceneComp = ({ t, data }) => {
     { text: "q = 5" },
     { text: "node_mesh = np.array(" },
     { text: "    [[i, j] for i in range(q) for j in range(q)], float)" },
-    { text: "axis = np.linspace(0.2, 0.8, q)" },
+    { text: "axis = np.linspace(0.4, 0.6, q)" },
     { text: "M0_mesh = np.array(" },
     { text: "    [[x, y] for y in axis for x in axis], dtype=float)" },
   ];
@@ -68,8 +68,8 @@ const Setup: SceneComp = ({ t, data }) => {
       <Label x={500} y={746} text="node_mesh (25×2): fixed map coordinates" size={23} color={TEAL} mono opacity={P(t, 14.0, 15.0)} />
       <Label x={500} y={792} text="M0_mesh (25×2): initial prototypes in feature space" size={23} color={CORAL} mono opacity={P(t, 26.0, 27.0)} />
       <Label x={500} y={838} text="node and M are different: map coordinates vs feature vectors" size={22} color={CORAL} weight={700} opacity={P(t, 34.0, 35.0)} />
-      <Label x={1515} y={250} text="Seed 7: 220 uniform points" size={24} color={INK} weight={700} />
-      <Label x={1515} y={298} text="axis = linspace(0.2, 0.8, 5)" size={22} color={DIM} mono opacity={P(t, 24.0, 25.0)} />
+      <Label x={1515} y={250} text="220 uniform points" size={24} color={INK} weight={700} />
+      <Label x={1515} y={298} text="axis = linspace(0.4, 0.6, 5)" size={22} color={DIM} mono opacity={P(t, 24.0, 25.0)} />
       <Label x={1515} y={340} text="row index i · column index j" size={22} color={DIM} opacity={P(t, 18.0, 19.0)} />
       <g opacity={P(t, 5.0, 6.0)}>
         <PlotPanel plot={plot} labels={false} />
@@ -106,7 +106,7 @@ const GaussianFunc: SceneComp = ({ t }) => {
       <CodeView x={40} y={210} w={1140} lines={lines} active={active} fontSize={22} lineHeight={42} title="THE som_gaussian() FUNCTION" />
       <g opacity={P(t, 1.0, 1.8)}>
         <rect x={1230} y={230} width={620} height={140} rx={14} fill={PANEL} fillOpacity={0.82} stroke={INK} strokeOpacity={0.14} />
-        <Label x={1540} y={272} text="defaults = notebook values" size={24} color={INK} weight={700} />
+        <Label x={1540} y={272} text="default values of som_gaussian" size={24} color={INK} weight={700} />
         <Label x={1540} y={316} text="epochs 35 · α 0.35→0.04 · σ 2.5→0.35" size={22} color={DIM} mono />
       </g>
       <g opacity={P(t, 12.0, 13.0)}>
@@ -272,7 +272,7 @@ const LoopSnapshots: SceneComp = ({ t, data }) => {
         <Label x={460} y={634} text="no diagonal connections are drawn" size={22} color={DIM} />
       </g>
       <Label x={460} y={730} text="same Gaussian code → verified mesh expansion" size={24} color={CORAL} weight={700} opacity={P(t, 10.0, 11.0)} />
-      <Label x={1400} y={232} text="Actual snapshots from the seed-0 training run" size={24} color={INK} weight={700} />
+      <Label x={1400} y={232} text="Actual snapshots from the training run" size={24} color={INK} weight={700} />
       <PlotPanel plot={plot} labels={false} />
       {data.X.map((pt: number[], i: number) => (
         <circle key={i} cx={plot.X(pt[0])} cy={plot.Y(pt[1])} r={3} fill={TEAL} opacity={0.3} />

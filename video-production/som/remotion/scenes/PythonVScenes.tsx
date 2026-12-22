@@ -26,7 +26,7 @@ const Title: SceneComp = ({ t }) => {
         Python Implementation of the V-Shaped SOM
       </text>
       <text x={960} y={348} textAnchor="middle" fontFamily={SANS} fontSize={28} fill={TEAL}>
-        Connecting each SOM equation to the course code
+        Connecting each SOM equation to its Python code
       </text>
       <g opacity={P(t, 0.3, 1.1)}>
         <rect x={290} y={420} width={1340} height={370} rx={16} fill={PANEL} fillOpacity={0.85} stroke={INK} strokeOpacity={0.14} />
@@ -47,26 +47,26 @@ const Setup: SceneComp = ({ t, data }) => {
     { text: "rng = np.random.default_rng(2)" },
     { text: "u = rng.uniform(0.0, 1.0, 150)" },
     { text: "side = rng.integers(0, 2, 150) * 2 - 1" },
-    { text: "Xv = np.c_[side * u, u] + rng.normal(0.0, 0.06, (150, 2))" },
+    { text: "Xv = np.c_[side * u, u] + rng.normal(0.0, 0.05, (150, 2))" },
     { text: "" },
-    { text: "n_nodes = 20" },
+    { text: "n_nodes = 11" },
     { text: "node_v = np.c_[np.arange(n_nodes), np.zeros(n_nodes)]" },
-    { text: "M0_v = np.c_[np.linspace(0.0, 1.0, n_nodes), np.zeros(n_nodes)]" },
+    { text: "M0_v = np.c_[np.linspace(0.0, 1.0, n_nodes) - .5," },
+    { text: "             np.full(n_nodes, 0.5)]" },
   ];
   const active: number[] = [];
   if (t < 17) active.push(0, 1, 2, 3);
-  else if (t < 25) active.push(4, 5, 6);
-  else if (t < 32) active.push(6);
-  else active.push(7);
+  else if (t < 25) active.push(5, 6);
+  else if (t < 34) active.push(7, 8);
   const plot = makePlot({ x: 1120, y: 400, w: 730, h: 400 }, DOM);
   return (
     <g>
-      <CodeView x={40} y={215} w={1040} lines={lines} active={active} fontSize={21} lineHeight={41} title="V-SHAPED DATA AND 1-D MAP" />
-      <Label x={480} y={710} text="node_v (20×2) = fixed map coordinates" size={23} color={TEAL} mono opacity={P(t, 27.0, 28.0)} />
-      <Label x={480} y={756} text="M0_v (20×2) = initial prototypes in feature space" size={23} color={CORAL} mono opacity={P(t, 27.0, 28.0)} />
-      <Label x={480} y={804} text="training seed = 3 (notebook setting)" size={24} color={INK} weight={700} mono opacity={P(t, 45.0, 46.0)} />
-      <Label x={480} y={852} text="node_v and M0_v are different objects in different spaces" size={22} color={DIM} opacity={P(t, 52.0, 53.0)} />
-      <Label x={1430} y={250} text="Seed 2 creates a reproducible upright V" size={24} color={INK} weight={700} opacity={P(t, 0.5, 1.4)} />
+      <CodeView x={40} y={215} w={1040} lines={lines} active={active} fontSize={20} lineHeight={37} title="V-SHAPED DATA AND 1-D MAP" />
+      <Label x={480} y={690} text="node_v (11×2) = fixed 1-D map coordinates" size={22} color={TEAL} mono opacity={P(t, 27.0, 28.0)} />
+      <Label x={480} y={736} text="M0_v (11×2) = initial prototypes in feature space" size={22} color={CORAL} mono opacity={P(t, 27.0, 28.0)} />
+      <Label x={480} y={784} text="M0_v lies in the same 2-D feature space as Xv" size={22} color={DIM} opacity={P(t, 32.0, 33.0)} />
+      <Label x={480} y={832} text="node_v never moves · M0_v is updated during training" size={21} color={DIM} opacity={P(t, 35.0, 36.0)} />
+      <Label x={1430} y={250} text="150 observations form an upright V" size={24} color={INK} weight={700} opacity={P(t, 0.5, 1.4)} />
       <Label x={1430} y={296} text="u = height along an arm" size={22} color={DIM} opacity={P(t, 3.0, 3.8)} />
       <Label x={1430} y={336} text="side = +1 right arm · −1 left arm" size={22} color={DIM} opacity={P(t, 6.0, 6.8)} />
       <PlotPanel plot={plot} labels={false} opacity={P(t, 1.2, 2.2)} />
@@ -74,39 +74,72 @@ const Setup: SceneComp = ({ t, data }) => {
         <VCloud plot={plot} X={data.X} opacity={0.5} />
         <VChain plot={plot} M={data.M0} r={5.5} />
       </g>
-      <Label x={1485} y={846} text="M0_v is horizontal in feature space" size={22} color={CORAL} weight={700} opacity={P(t, 9.0, 10.0)} />
+      <Label x={1485} y={846} text="M0_v is horizontal at x₂ = 0.5 in feature space" size={22} color={CORAL} weight={700} opacity={P(t, 9.0, 10.0)} />
     </g>
   );
 };
 
 /* initial map vs weights */
 const Initial: SceneComp = ({ t, data }) => {
-  const n = 20;
-  const mx0 = 120, mx1 = 830, my = 270;
+  const n = data.node.length as number;
+  const mx0 = 140, mx1 = 820, my = 300;
   const mx = (i: number) => mx0 + (i / (n - 1)) * (mx1 - mx0);
-  const plot = makePlot({ x: 950, y: 420, w: 850, h: 410 }, DOM);
+  const plot = makePlot({ x: 960, y: 300, w: 860, h: 400 }, DOM);
   return (
     <g>
-      <Label x={475} y={232} text="Map space: node_v (fixed)" size={26} color={INK} weight={700} />
+      <Label x={460} y={232} text="Map space: node_v (fixed 1-D topology)" size={25} color={INK} weight={700} />
       {Array.from({ length: n - 1 }).map((_, i) => (
-        <line key={i} x1={mx(i)} y1={my} x2={mx(i + 1)} y2={my} stroke={INK} strokeOpacity={0.35} strokeWidth={2} />
+        <line key={i} x1={mx(i)} y1={my} x2={mx(i + 1)} y2={my} stroke={BLUE} strokeOpacity={0.45} strokeWidth={2.4} />
       ))}
       {Array.from({ length: n }).map((_, i) => (
-        <circle key={i} cx={mx(i)} cy={my} r={9} fill={chainColor(i, n)} stroke={INK} strokeWidth={1.5} />
+        <circle key={i} cx={mx(i)} cy={my} r={i === 4 ? 13 : 9.5}
+          fill={i === 4 ? "#7FA9C9" : i === 3 || i === 5 ? "#A9C6D9" : BLUE}
+          stroke={i === 4 ? CORAL : INK} strokeWidth={i === 4 ? 3 : 1.5} />
       ))}
-      <text x={mx(0)} y={my + 32} textAnchor="start" fontFamily={MONO} fontSize={19} fill={DIM}>0</text>
-      <text x={mx(n - 1)} y={my + 32} textAnchor="end" fontFamily={MONO} fontSize={19} fill={DIM}>19</text>
-      <Label x={475} y={370} text="20 fixed nodes on one line" size={23} color={TEAL} />
-      <Label x={475} y={418} text="node 7 → node 8 → node 9" size={22} color={DIM} mono />
-      <Label x={475} y={480} text="M = M.copy() protects the input" size={25} color={CORAL} weight={700} opacity={P(t, 16.0, 17.0)} />
-      <Label x={475} y={528} text="Xv: 150×2 · node_v: 20×2 · M0_v: 20×2" size={22} color={DIM} mono opacity={P(t, 16.0, 17.0)} />
+      <text x={mx(0)} y={my + 34} textAnchor="start" fontFamily={MONO} fontSize={19} fill={DIM}>0</text>
+      <text x={mx(n - 1)} y={my + 34} textAnchor="end" fontFamily={MONO} fontSize={19} fill={DIM}>{n - 1}</text>
+      <Label x={460} y={376} text="indices 0 … 10 fixed forever · chain order defines neighbours" size={21} color={DIM} />
+      <rect x={70} y={420} width={820} height={390} rx={14} fill={PANEL} fillOpacity={0.82} stroke={INK} strokeOpacity={0.12} />
+      <Label x={100} y={458} text="Three objects, two roles" size={24} color={INK} weight={700} anchor="start" />
+      {/* node_v legend row */}
+      <g opacity={P(t, 8.0, 8.8)}>
+        <line x1={108} y1={514} x2={178} y2={514} stroke={BLUE} strokeOpacity={0.5} strokeWidth={2.4} />
+        {[108, 132, 156, 178].map((x, i) => <circle key={i} cx={x} cy={514} r={6} fill={BLUE} stroke={INK} strokeWidth={1.2} />)}
+        <text x={205} y={510} fontFamily={MONO} fontSize={21} fill={TEAL} fontWeight={700}>node_v (11×2): fixed 1-D map coordinates</text>
+        <text x={205} y={544} fontFamily={SANS} fontSize={20} fill={DIM}>Defines chain order and neighbours. Never changes during training.</text>
+      </g>
+      {/* Xv legend row */}
+      <g opacity={P(t, 12.0, 12.8)}>
+        <circle cx={128} cy={606} r={7} fill={TEAL} opacity={0.65} />
+        <circle cx={154} cy={596} r={7} fill={TEAL} opacity={0.65} />
+        <circle cx={180} cy={612} r={7} fill={TEAL} opacity={0.65} />
+        <text x={205} y={602} fontFamily={MONO} fontSize={21} fill={INK} fontWeight={700}>Xv (150×2): observed data points</text>
+        <text x={205} y={636} fontFamily={SANS} fontSize={20} fill={DIM}>Drawn in the 2-D feature space (green dots).</text>
+      </g>
+      {/* M0_v legend row */}
+      <g opacity={P(t, 16.0, 16.8)}>
+        <line x1={108} y1={700} x2={178} y2={700} stroke="#8C3B26" strokeWidth={2.4} />
+        {[108, 132, 156, 178].map((x, i) => <circle key={i} cx={x} cy={700} r={6.5} fill={CORAL} stroke={INK} strokeWidth={1.2} />)}
+        <text x={205} y={694} fontFamily={MONO} fontSize={21} fill={CORAL} fontWeight={700}>M0_v (11×2): initial prototypes</text>
+        <text x={205} y={728} fontFamily={SANS} fontSize={20} fill={DIM}>In the SAME 2-D feature space as Xv. Updated during training.</text>
+      </g>
+      <Label x={480} y={788} text="node_v and M0_v are different objects, not different spaces" size={21} color={TEAL} weight={700} />
+      {/* feature-space plot */}
       <g opacity={P(t, 10.0, 11.0)}>
-        <Label x={1375} y={380} text="Feature space: Xv (green) and M0_v (orange)" size={25} color={INK} weight={700} />
+        <Label x={1395} y={232} text="Feature space: Xv and M0_v in ONE 2-D space" size={24} color={INK} weight={700} />
         <PlotPanel plot={plot} labels={false} />
         <VCloud plot={plot} X={data.X} opacity={0.5} />
         <VChain plot={plot} M={data.M0} r={6} />
       </g>
-      <Label x={1375} y={858} text="horizontal initial chain, as in the notebook" size={23} color={CORAL} weight={700} opacity={P(t, 20.0, 21.0)} />
+      <g opacity={P(t, 20.0, 21.0)}>
+        <circle cx={992} cy={746} r={7} fill={TEAL} opacity={0.65} />
+        <text x={1014} y={753} fontFamily={SANS} fontSize={22} fill={TEAL} fontWeight={700}>Xv: 150 observations</text>
+        <line x1={1340} y1={746} x2={1384} y2={746} stroke="#8C3B26" strokeWidth={2.4} />
+        <circle cx={1362} cy={746} r={6.5} fill={CORAL} stroke={INK} strokeWidth={1.2} />
+        <text x={1400} y={753} fontFamily={SANS} fontSize={22} fill={CORAL} fontWeight={700}>M0_v: 11 initial prototypes</text>
+        <Label x={1395} y={802} text="Both are drawn in the same axes: one shared 2-D feature space." size={21} color={DIM} />
+        <Label x={1395} y={846} text="node_v is not shown here: it belongs to map space." size={21} color={TEAL} weight={700} />
+      </g>
     </g>
   );
 };
@@ -176,8 +209,8 @@ const Bmu: SceneComp = ({ t, data }) => {
         <Label x={430} y={550} text="one random observation" size={21} color={DIM} anchor="start" />
       </g>
       <g opacity={allP}>
-        <text x={84} y={612} fontFamily={MONO} fontSize={22} fill={INK}>(M - x) ** 2  →  20 squared gaps</text>
-        <text x={84} y={660} fontFamily={MONO} fontSize={22} fill={INK}>.sum(axis=1)  →  20 distances²</text>
+        <text x={84} y={612} fontFamily={MONO} fontSize={22} fill={INK}>(M - x) ** 2  →  {M.length} squared gaps</text>
+        <text x={84} y={660} fontFamily={MONO} fontSize={22} fill={INK}>.sum(axis=1)  →  {M.length} distances²</text>
       </g>
       <g opacity={bmuP}>
         <text x={84} y={722} fontFamily={MONO} fontSize={23} fill={CORAL}>argmin(...) → j = {j} (the BMU)</text>
@@ -215,20 +248,21 @@ const SchedulesMask: SceneComp = ({ t, data }) => {
   const active: number[] = t < 7 ? [0] : t < 15 ? [1] : [2];
   const p = clamp01((t - 1.0) / 31.0);
   const eps = 1 - p, r = 2.0 * (1 - p);
-  const j: number = step.j, n = 20;
+  const j: number = step.j;
+  const n = data.node.length as number;
   const mx0 = 1090, mx1 = 1820, my = 650;
   const mx = (i: number) => mx0 + (i / (n - 1)) * (mx1 - mx0);
   const isN = (i: number) => Math.abs(i - j) <= r + 1e-9;
   const pulse = 0.5 + 0.5 * Math.sin(t * 6);
   return (
     <g>
-      <CodeView x={40} y={220} w={1020} lines={lines} active={active} fontSize={22} lineHeight={52} title="SCHEDULES AND NEIGHBOURHOOD MASK" />
+      <CodeView x={40} y={215} w={1020} lines={lines} active={active} fontSize={22} lineHeight={52} title="SCHEDULES AND NEIGHBOURHOOD MASK" />
+      <Label x={550} y={500} text="t runs from 0 to total − 1" size={23} color={DIM} />
       <g opacity={P(t, 0.5, 1.3)}>
-        <Eq name="code_sched_hard" x={550} y={475} height={72} anchor="middle" />
+        <Eq name="code_sched_hard" x={550} y={536} height={72} anchor="middle" />
       </g>
-      <Label x={550} y={408} text="t runs from 0 to total − 1" size={23} color={DIM} />
-      <Label x={550} y={610} text="r reaches 0 exactly on the last update" size={23} color={TEAL} />
-      <Label x={550} y={660} text="every node within map distance r gets True" size={23} color={DIM} />
+      <Label x={550} y={664} text="r reaches 0 exactly on the last update" size={23} color={TEAL} />
+      <Label x={550} y={712} text="every node within map distance r gets True" size={23} color={DIM} />
       <rect x={1070} y={230} width={810} height={570} rx={16} fill={PANEL} fillOpacity={0.72} stroke={INK} strokeOpacity={0.12} />
       <Label x={1475} y={278} text="Schedules and the chain mask" size={26} color={INK} weight={700} />
       <g opacity={P(t, 1.5, 2.4)}>
@@ -344,8 +378,8 @@ const TrainResult: SceneComp = ({ t, data }) => {
         <Label x={705} y={608} text="final" size={21} color={CORAL} weight={700} />
         <VChain plot={makePlot({ x: 600, y: 640, w: 210, h: 140 }, DOM)} M={data.final} r={4.2} lineOpacity={0.7} />
       </g>
-      <Label x={460} y={850} text="the raw result bends into the V and keeps a short folded bridge" size={22} color= {TEAL} opacity={P(t, 18.0, 19.0)} />
-      <Label x={1400} y={232} text="Actual snapshots from the seed-3 training run" size={24} color={INK} weight={700} />
+      <Label x={460} y={850} text="the chain bends into the V and keeps its node order" size={22} color={TEAL} opacity={P(t, 18.0, 19.0)} />
+      <Label x={1400} y={232} text="Actual snapshots from the training run" size={24} color={INK} weight={700} />
       <PlotPanel plot={plot} labels={false} />
       <VCloud plot={plot} X={data.X} opacity={0.35} />
       <VChain plot={plot} M={snap.M} r={6} />

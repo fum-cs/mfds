@@ -14,8 +14,9 @@ PUB_SUBS = ROOT / "public" / "subs"
 SUBS_OUT = ROOT / "subtitles"
 REM_DATA = ROOT / "remotion" / "data"
 CONTENT_OUT = ROOT / "scripts" / "content"
+NARR_OUT = ROOT / "scripts" / "narration"
 DELIV = ROOT / "deliverables"
-for d in (PUB_SUBS, SUBS_OUT, REM_DATA, CONTENT_OUT, DELIV):
+for d in (PUB_SUBS, SUBS_OUT, REM_DATA, CONTENT_OUT, NARR_OUT, DELIV):
     d.mkdir(parents=True, exist_ok=True)
 
 FPS = 30
@@ -86,17 +87,35 @@ def mmss(seconds: float) -> str:
     return f"{s // 60}:{s % 60:02d}"
 
 
-def write_narration(v: dict, lang: str) -> str:
+def write_narration(v: dict, lang: str, total: float) -> str:
+    narr = {sid: text for sid, text in v[f"narration_{lang}"]}
+    scene_ids = [sc["id"] for sc in v["scenes"]]
+    missing = [sid for sid in scene_ids if not narr.get(sid, "").strip()]
+    extra = [sid for sid in narr if sid not in scene_ids]
+    if missing or extra:
+        raise ValueError(f"{v['key']} narration_{lang}: missing={missing} extra={extra}")
+    vid = v["key"].replace("video", "")
+    lang_name = "English" if lang == "en" else "Persian"
     head = (
-        f"# {'English' if lang == 'en' else 'Persian'} narration script — {v['title_en']}\n\n"
-        f"Independent script for future voice-over recording. Not a transcription of the on-screen text "
-        f"or the subtitles. Organized by scene id; times match the silent video.\n\n"
+        f"# {lang_name} narration script — Video {vid}: {v['title_en']}\n\n"
+        f"- **Video:** {vid}\n"
+        f"- **Title:** {v['title_en']}\n"
+        f"- **Language:** {lang_name}\n"
+        f"- **Total duration:** {mmss(total)} ({total:.0f} s)\n"
+        f"- **Use:** complete spoken script for future voice-over; not a transcription of slide text or subtitles.\n\n"
+        "Timings are approximate and follow the silent video's final scene timeline. "
+        "Each block gives the scene number, scene id, on-screen title, and approximate start and end time. "
+        "The script does not depend on subtitle line length or subtitle display duration.\n\n"
     )
     parts = [head]
-    narr = {sid: text for sid, text in v[f"narration_{lang}"]}
-    for sc in v["scenes"]:
-        text = narr.get(sc["id"], "")
-        parts.append(f"## `{sc['id']}` ({mmss(sc['start'])}–{mmss(sc['end'])})\n\n{text}\n\n")
+    for i, sc in enumerate(v["scenes"], start=1):
+        title = v["title_en"] if sc["id"] == "title" else sc["slide"][0]
+        dur = sc["end"] - sc["start"]
+        parts.append(
+            f"## Scene {i} — `{sc['id']}` — {title}\n\n"
+            f"**Approx. time:** {mmss(sc['start'])}–{mmss(sc['end'])} ({sc['start']}–{sc['end']} s, {dur} s)\n\n"
+            f"{narr[sc['id']].strip()}\n\n"
+        )
     return "".join(parts)
 
 
@@ -200,12 +219,18 @@ def main() -> None:
         (CONTENT_OUT / f"{v['filename']}.md").write_text("".join(md), encoding="utf-8")
 
         # Per-video deliverables folder
+        en_script = write_narration(v, "en", total)
+        fa_script = write_narration(v, "fa", total)
         ddir = DELIV / v["filename"]
         ddir.mkdir(parents=True, exist_ok=True)
-        (ddir / "narration-en.md").write_text(write_narration(v, "en"), encoding="utf-8")
-        (ddir / "narration-fa.md").write_text(write_narration(v, "fa"), encoding="utf-8")
+        (ddir / "narration-en.md").write_text(en_script, encoding="utf-8")
+        (ddir / "narration-fa.md").write_text(fa_script, encoding="utf-8")
         (ddir / "subtitles.fa.srt").write_text("\n".join(srt), encoding="utf-8")
         (ddir / "metadata.md").write_text(write_metadata(v, total), encoding="utf-8")
+        # Complete bilingual narration scripts (one file per language, aligned to scene timings)
+        nslug = v["narration_slug"]
+        (NARR_OUT / f"{nslug}.en.md").write_text(en_script, encoding="utf-8")
+        (NARR_OUT / f"{nslug}.fa.md").write_text(fa_script, encoding="utf-8")
 
         summary[key] = {"total": total, "cues": n, "scenes": len(scenes)}
         print(f"{key}: {total}s, {len(scenes)} scenes, {n} cues")

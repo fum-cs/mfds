@@ -71,29 +71,39 @@ def snaps_json(snaps):
 rng = np.random.default_rng(2)
 u = rng.uniform(0.0, 1.0, 150)
 side = rng.integers(0, 2, 150) * 2 - 1
-Xv = np.c_[side * u, u] + rng.normal(0.0, 0.06, (150, 2))
+Xv = np.c_[side * u, u] + rng.normal(0.0, 0.05, (150, 2))
 
-n_nodes = 20
+# Current English notebook: 11 fixed 1-D map nodes, horizontal prototypes at x2 = 0.5.
+n_nodes = 11
 node_v = np.c_[np.arange(n_nodes), np.zeros(n_nodes)]
-M0_v = np.c_[np.linspace(0.0, 1.0, n_nodes), np.zeros(n_nodes)]
+M0_v = np.c_[np.linspace(0.0, 1.0, n_nodes) - 0.5, np.full(n_nodes, 0.5)]
 
-# Notebook cell som-v-run-code: seed=3.
-Mv_ref = som_course(Xv, M0_v, epochs=40, R0=2.0, seed=3, node=node_v)
+# Main example: seed=0 (requested main result). Optional comparison: seed=10.
+Mv_ref = som_course(Xv, M0_v, epochs=40, R0=2.0, seed=0, node=node_v)
 v_windows = set(range(0, 8)) | set(range(2995, 3003)) | set(range(5994, 6000))
 Mv, snaps_v, steps_v, total_v = som_instrumented(
-    Xv, M0_v, epochs=40, R0=2.0, seed=3, node=node_v,
+    Xv, M0_v, epochs=40, R0=2.0, seed=0, node=node_v,
     snapshot_every=50, snapshot_epochs={0, 19, 39},
     capture_t=v_windows,
 )
 assert np.allclose(Mv, Mv_ref), "V training mismatch"
 assert total_v == 40 * 150
 
+# Optional second run: same data and algorithm, different random visit order.
+Mv_alt_ref = som_course(Xv, M0_v, epochs=40, R0=2.0, seed=10, node=node_v)
+Mv_alt, _, _, _ = som_instrumented(
+    Xv, M0_v, epochs=40, R0=2.0, seed=10, node=node_v,
+    snapshot_epochs={39},
+)
+assert np.allclose(Mv_alt, Mv_alt_ref), "V alternative run mismatch"
+
 (DATA / "vdata.json").write_text(json.dumps({
     "X": rl(Xv), "M0": rl(M0_v), "node": rl(node_v),
-    "epochs": 40, "R0": 2.0, "seed": 3, "total": total_v,
+    "n_nodes": n_nodes, "epochs": 40, "R0": 2.0, "seed": 0, "total": total_v,
     "snapshots": snaps_json(snaps_v),
     "steps": save_steps(steps_v),
     "final": rl(Mv),
+    "alt_final": rl(Mv_alt),
 }))
 print(f"V data: {len(snaps_v)} snapshots, {len(steps_v)} steps, total={total_v}")
 
@@ -103,7 +113,7 @@ q = 5
 rng = np.random.default_rng(7)
 X_mesh = rng.uniform(0.0, 1.0, size=(220, 2))
 node_mesh = np.array([[i, j] for i in range(q) for j in range(q)], dtype=float)
-axis = np.linspace(0.2, 0.8, q)
+axis = np.linspace(0.4, 0.6, q)
 M0_mesh = np.array([[x, y] for y in axis for x in axis], dtype=float)
 
 Mmesh_ref = som_gaussian_course(
@@ -194,12 +204,22 @@ np.save(VAL / "Mmesh_final.npy", Mmesh)
 fig, axes = plt.subplots(1, 3, figsize=(13, 4), dpi=100)
 fig.patch.set_facecolor("#F6F2EA")
 mid_v = snaps_v[[i for i, s in enumerate(snaps_v) if s["epoch"] == 20][0]]["M"]
-for ax, M, title in zip(axes, [M0_v, mid_v, Mv], ["initial horizontal chain", "after epoch 20", "after training"]):
+for ax, M, title in zip(axes, [M0_v, mid_v, Mv], ["initial horizontal chain (x2 = 0.5)", "after epoch 20", "after training"]):
     ax.scatter(Xv[:, 0], Xv[:, 1], s=14, c="#2F5F6B", alpha=0.45)
     ax.plot(M[:, 0], M[:, 1], "-o", c="#C0492F", ms=4, lw=1.8)
     ax.set_title(title); ax.set_xlim(-1.15, 1.15); ax.set_ylim(-0.15, 1.15)
     ax.set_aspect("equal"); ax.grid(alpha=0.2)
 fig.tight_layout(); fig.savefig(VAL / "v_final_python.png", dpi=100, facecolor="#F6F2EA")
+plt.close(fig)
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4), dpi=100)
+fig.patch.set_facecolor("#F6F2EA")
+for ax, M, title in zip(axes, [Mv, Mv_alt], ["main run (seed 0)", "alternate run (seed 10)"]):
+    ax.scatter(Xv[:, 0], Xv[:, 1], s=14, c="#2F5F6B", alpha=0.45)
+    ax.plot(M[:, 0], M[:, 1], "-o", c="#C0492F", ms=4, lw=1.8)
+    ax.set_title(title); ax.set_xlim(-1.15, 1.15); ax.set_ylim(-0.15, 1.15)
+    ax.set_aspect("equal"); ax.grid(alpha=0.2)
+fig.tight_layout(); fig.savefig(VAL / "v_seed_compare_python.png", dpi=100, facecolor="#F6F2EA")
 plt.close(fig)
 
 fig, axes = plt.subplots(1, 3, figsize=(13, 4), dpi=100)

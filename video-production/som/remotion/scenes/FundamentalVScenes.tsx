@@ -21,7 +21,7 @@ const Title: SceneComp = ({ t, data }) => {
         Self-Organizing Maps
       </text>
       <text x={960} y={352} textAnchor="middle" fontFamily={SANS} fontSize={30} fill={TEAL}>
-        Model, BMU, neighbourhood update, and the V-shaped example
+        Unsupervised organization of high-dimensional observations
       </text>
       <g opacity={P(t, 0.4, 1.3)}>
         <PlotPanel plot={plot} labels={false} />
@@ -29,6 +29,77 @@ const Title: SceneComp = ({ t, data }) => {
         <VChain plot={plot} M={snap.M} r={6.5} />
       </g>
       <Label x={960} y={852} text="prototypes live in feature space · their grid positions are fixed" size={23} color={DIM} opacity={P(t, 1.2, 2.2)} />
+    </g>
+  );
+};
+
+/* what is a SOM */
+const Intro: SceneComp = ({ t }) => {
+  const card = (i: number) => P(t, 0.4 + i * 0.9, 1.3 + i * 0.9);
+  const cloud = Array.from({ length: 34 }).map((_, i) => {
+    const a = i * 2.399 + 0.4;
+    const r = 18 + 58 * Math.sqrt((i + 0.5) / 34);
+    return { x: 742 + Math.cos(a) * r * 1.15, y: 462 + Math.sin(a) * r * 0.82 };
+  });
+  return (
+    <g>
+      {/* unsupervised learning + Kohonen */}
+      <g opacity={card(0)}>
+        <rect x={70} y={250} width={505} height={560} rx={16} fill={PANEL} fillOpacity={0.82} stroke={INK} strokeOpacity={0.12} />
+        <Label x={322} y={312} text="Unsupervised learning" size={28} color={INK} weight={700} />
+        <Label x={322} y={376} text="No labels or target outputs" size={23} color={DIM} />
+        <Label x={322} y={416} text="The data reveal their own structure" size={22} color={DIM} />
+        <line x1={120} y1={458} x2={525} y2={458} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
+        <Label x={322} y={514} text="Teuvo Kohonen · early 1980s" size={25} color={CORAL} weight={700} />
+        <Label x={322} y={554} text="Introduced the Self-Organizing Map" size={21} color={DIM} />
+        <Label x={322} y={650} text="A fixed grid of prototypes" size={23} color={TEAL} weight={700} />
+        <Label x={322} y={688} text="organizes the data." size={23} color={TEAL} weight={700} />
+      </g>
+      {/* data -> ordered map */}
+      <g opacity={card(1)}>
+        <rect x={610} y={250} width={605} height={560} rx={16} fill={PANEL} fillOpacity={0.82} stroke={INK} strokeOpacity={0.12} />
+        <Label x={912} y={312} text="From observations to an ordered map" size={26} color={INK} weight={700} />
+        {cloud.map((p, i) => (
+          <circle key={i} cx={p.x} cy={p.y} r={6} fill={TEAL} opacity={0.55} />
+        ))}
+        <Label x={742} y={604} text="high-dimensional observations" size={16} color={DIM} />
+        <line x1={846} y1={462} x2={972} y2={462} stroke={CORAL} strokeWidth={4} />
+        <polygon points="972,448 1000,462 972,476" fill={CORAL} />
+        <Label x={923} y={438} text="SOM" size={22} color={CORAL} weight={700} />
+        {Array.from({ length: 16 }).map((_, i) => {
+          const r = Math.floor(i / 4), c = i % 4;
+          const win = i === 5;
+          const shade = 0.22 + 0.11 * ((r + c) % 3);
+          return (
+            <g key={i}>
+              <rect x={1015 + c * 38} y={392 + r * 38} width={34} height={34} rx={4}
+                fill={win ? CORAL : TEAL} fillOpacity={win ? 0.85 : shade} stroke={INK} strokeWidth={1.3} />
+            </g>
+          );
+        })}
+        <Label x={1092} y={604} text="ordered low-dimensional map" size={16} color={DIM} />
+        <Label x={912} y={676} text="Neighbouring cells learn to represent" size={23} color={TEAL} weight={700} />
+        <Label x={912} y={714} text="similar observations." size={23} color={TEAL} weight={700} />
+        <Label x={912} y={764} text="Neighbourhood structure is encouraged." size={21} color={DIM} />
+      </g>
+      {/* applications */}
+      <g opacity={card(2)}>
+        <rect x={1250} y={250} width={590} height={560} rx={16} fill={PANEL} fillOpacity={0.82} stroke={INK} strokeOpacity={0.12} />
+        <Label x={1545} y={312} text="Applications" size={28} color={INK} weight={700} />
+        {[
+          "Exploratory data analysis",
+          "Pattern organization",
+          "Visualization of complex data",
+        ].map((txt, i) => (
+          <g key={i} opacity={P(t, 2.2 + i * 0.8, 3.0 + i * 0.8)}>
+            <circle cx={1310} cy={396 + i * 72} r={7} fill={CORAL} />
+            <text x={1340} y={405 + i * 72} fontFamily={SANS} fontSize={24} fill={INK}>{txt}</text>
+          </g>
+        ))}
+        <line x1={1300} y1={604} x2={1790} y2={604} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
+        <Label x={1545} y={656} text="A structured, visual summary" size={22} color={DIM} />
+        <Label x={1545} y={694} text="of high-dimensional data." size={22} color={DIM} />
+      </g>
     </g>
   );
 };
@@ -188,7 +259,7 @@ const VData: SceneComp = ({ t, data }) => {
   const nPts = Math.ceil(150 * P(t, 0.4, 3.4, lin));
   return (
     <g>
-      <Eq name="v_data" x={960} y={800} height={46} anchor="middle" opacity={P(t, 8.0, 9.0)} />
+      <Eq name="v_data" x={960} y={832} height={44} anchor="middle" opacity={P(t, 8.0, 9.0)} />
       <PlotPanel plot={plot} labels />
       <VCloud plot={plot} X={data.X} n={nPts} opacity={0.72} />
       <g opacity={P(t, 1.6, 2.4)}>
@@ -196,11 +267,11 @@ const VData: SceneComp = ({ t, data }) => {
         <Label x={plot.X(-0.62)} y={plot.Y(-0.1)} text="vertex at the bottom" size={24} color={CORAL} weight={700} anchor="end" />
       </g>
       <g opacity={P(t, 4.0, 4.8)}>
-        <Label x={plot.X(0.72)} y={plot.Y(0.92)} text="right arm (side = +1)" size={22} color= {TEAL} weight={700} />
-        <Label x={plot.X(-0.82)} y={plot.Y(0.92)} text="left arm (side = −1)" size={22} color={TEAL} weight={700} anchor="end" />
+        <Label x={plot.X(0.92)} y={plot.Y(0.16)} text="right arm (side = +1)" size={21} color={TEAL} weight={700} anchor="end" />
+        <Label x={plot.X(-0.92)} y={plot.Y(0.16)} text="left arm (side = −1)" size={21} color={TEAL} weight={700} anchor="start" />
       </g>
       <g opacity={P(t, 12.0, 13.0)}>
-        <Chip x={960} y={232} text="150 unlabeled observations · no arm labels are given" color={TEAL} fontSize={23} />
+        <Chip x={960} y={216} text="150 unlabeled observations · no arm labels are given" color={TEAL} fontSize={22} />
       </g>
     </g>
   );
@@ -208,7 +279,7 @@ const VData: SceneComp = ({ t, data }) => {
 
 /* V setup */
 const VSetup: SceneComp = ({ t, data }) => {
-  const n = 20;
+  const n = data.node.length as number;
   const mapX0 = 130, mapX1 = 870, mapY = 300;
   const mx = (i: number) => mapX0 + (i / (n - 1)) * (mapX1 - mapX0);
   const plot = makePlot({ x: 1000, y: 430, w: 800, h: 380 }, DOM);
@@ -217,27 +288,27 @@ const VSetup: SceneComp = ({ t, data }) => {
   const pulse = 0.5 + 0.5 * Math.sin(t * 5);
   return (
     <g>
-      <Label x={500} y={232} text="Map space: node_v — 1-D chain of 20 nodes" size={26} color={INK} weight={700} opacity={mapOp} />
+      <Label x={500} y={232} text="Map space: node_v — 1-D chain of 11 nodes" size={26} color={INK} weight={700} opacity={mapOp} />
       <g opacity={mapOp}>
         {Array.from({ length: n - 1 }).map((_, i) => (
           <line key={i} x1={mx(i)} y1={mapY} x2={mx(i + 1)} y2={mapY} stroke={INK} strokeOpacity={0.35} strokeWidth={2} />
         ))}
         {Array.from({ length: n }).map((_, i) => (
-          <circle key={i} cx={mx(i)} cy={mapY} r={i === 8 ? 14 : 10}
-            fill={i === 8 ? CORAL : i === 7 || i === 9 ? "#7FA9B0" : chainColor(i, n)} stroke={INK} strokeWidth={1.5} />
+          <circle key={i} cx={mx(i)} cy={mapY} r={i === 4 ? 14 : 10}
+            fill={i === 4 ? CORAL : i === 3 || i === 5 ? "#7FA9B0" : chainColor(i, n)} stroke={INK} strokeWidth={1.5} />
         ))}
         <text x={mx(0)} y={mapY + 34} textAnchor="start" fontFamily={MONO} fontSize={18} fill={DIM}>0</text>
-        <text x={mx(n - 1)} y={mapY + 34} textAnchor="end" fontFamily={MONO} fontSize={18} fill={DIM}>19</text>
-        <Label x={500} y={392} text="node 8 and its map neighbours 7 and 9" size={22} color={DIM} opacity={P(t, 4.5, 5.3)} />
+        <text x={mx(n - 1)} y={mapY + 34} textAnchor="end" fontFamily={MONO} fontSize={18} fill={DIM}>{n - 1}</text>
+        <Label x={500} y={392} text="node 4 and its map neighbours 3 and 5" size={22} color={DIM} opacity={P(t, 4.5, 5.3)} />
       </g>
       <g opacity={featOp}>
-        <Label x={1400} y={232} text="Feature space: data X and initial chain M0_v" size={25} color={INK} weight={700} />
+        <Label x={1400} y={232} text="Feature space: data Xv and initial chain M0_v" size={25} color={INK} weight={700} />
         <PlotPanel plot={plot} labels={false} />
         <VCloud plot={plot} X={data.X} opacity={0.4} />
         <VChain plot={plot} M={data.M0} r={6.5} ring={null} />
       </g>
-      <Label x={1400} y={852} text="M0_v is horizontal: x₁ from 0 to 1, x₂ = 0" size={22} color={CORAL} weight={700} opacity={P(t, 12.0, 13.0)} />
-      <Label x={500} y={780} text="M0_v = (linspace(0, 1, 20), 0) in feature space" size={22} color= {TEAL} mono opacity={P(t, 13.0, 14.0)} />
+      <Label x={1400} y={852} text="M0_v is horizontal at x₂ = 0.5: x₁ from −0.5 to 0.5" size={22} color={CORAL} weight={700} opacity={P(t, 12.0, 13.0)} />
+      <Label x={500} y={780} text="M0_v = (linspace(0, 1, 11) − 0.5, 0.5) in feature space" size={21} color={TEAL} mono opacity={P(t, 13.0, 14.0)} />
       <Label x={500} y={830} text="map order is fixed · feature positions are free to bend" size={23} color={DIM} opacity={P(t, 17.0, 18.0)} />
     </g>
   );
@@ -320,9 +391,9 @@ const VTraining: SceneComp = ({ t, data }) => {
 const VResult: SceneComp = ({ t, data }) => {
   const mid = data.snapshots.find((s: any) => s.epoch === 20) ?? data.snapshots[Math.floor(data.snapshots.length / 2)];
   const panels = [
-    { M: data.M0, title: "initial", note: "horizontal chain" },
+    { M: data.M0, title: "initial", note: "horizontal chain at x₂ = 0.5" },
     { M: mid.M, title: `after epoch ${mid.epoch}`, note: "chain bends to the V" },
-    { M: data.final, title: "after training", note: "order kept · folded bridge" },
+    { M: data.final, title: "after training", note: "clean V · order kept" },
   ];
   const dom = { xmin: -1.2, xmax: 1.2, ymin: -0.15, ymax: 1.15 };
   return (
@@ -340,13 +411,49 @@ const VResult: SceneComp = ({ t, data }) => {
           </g>
         );
       })}
-      <Label x={960} y={806} text="The chain follows the V and keeps its node order, but can stretch and fold." size={25} color={INK} weight={700} opacity={P(t, 8.0, 9.0)} />
+      <Label x={960} y={806} text="The chain follows the V and keeps its eleven nodes in order." size={25} color={INK} weight={700} opacity={P(t, 8.0, 9.0)} />
       <Label x={960} y={850} text="SOM encourages neighbourhood preservation; it does not guarantee a distortion-free map." size={23} color={TEAL} opacity={P(t, 14.0, 15.0)} />
     </g>
   );
 };
 
+/* optional second run with a different random visit order */
+const VCompare: SceneComp = ({ t, data }) => {
+  const dom = { xmin: -1.2, xmax: 1.2, ymin: -0.15, ymax: 1.15 };
+  const panels = [
+    { x: 80, M: data.final, title: "Main run", note: "clean bend into the V" },
+    { x: 1000, M: data.alt_final, title: "Another run: different random visit order", note: "twist and fold near the vertex" },
+  ];
+  return (
+    <g>
+      {panels.map((panel, i) => {
+        const plot = makePlot({ x: panel.x, y: 330, w: 840, h: 390 }, dom);
+        const cx = panel.x + 420;
+        const op = P(t, 0.4 + i * 1.2, 1.4 + i * 1.2);
+        return (
+          <g key={i} opacity={op}>
+            <Label x={cx} y={268} text={panel.title} size={i === 0 ? 27 : 25} color={INK} weight={700} />
+            <PlotPanel plot={plot} labels={false} />
+            <VCloud plot={plot} X={data.X} opacity={0.32} />
+            <VChain plot={plot} M={panel.M} r={6} />
+            {i === 1 ? (
+              <g opacity={P(t, 7.0, 8.0)}>
+                <ellipse cx={plot.X(0.0)} cy={plot.Y(0.18)} rx={105} ry={88}
+                  fill="none" stroke={CORAL} strokeWidth={3.2} strokeDasharray="9 7" />
+                <Label x={plot.X(0.0) + 120} y={plot.Y(0.10)} text="fold" size={22} color={CORAL} weight={700} anchor="start" />
+              </g>
+            ) : null}
+            <Label x={cx} y={782} text={panel.note} size={23} color={i === 1 ? CORAL : DIM} weight={i === 1 ? 700 : 400} />
+          </g>
+        );
+      })}
+      <Label x={960} y={846} text="Same data and algorithm · a different random visit order can fold the chain." size={24} color={TEAL} weight={700} opacity={P(t, 9.0, 10.0)} />
+    </g>
+  );
+};
+
 export const SCENES: Record<string, SceneComp> = {
-  title: Title, model: Model, bmu: Bmu, update: Update, schedules: Schedules,
+  title: Title, intro: Intro, model: Model, bmu: Bmu, update: Update, schedules: Schedules,
   "v-data": VData, "v-setup": VSetup, "v-step": VStep, "v-training": VTraining, "v-result": VResult,
+  "v-compare": VCompare,
 };

@@ -28,7 +28,7 @@ export const VChain: React.FC<{
       return (
         <circle key={i} cx={plot.X(p[0])} cy={plot.Y(p[1])}
           r={isR ? r + 3 + pulse : isS ? r + 2 : r}
-          fill={isR ? ringColor : isS ? selectedColor : colorAt ? colorAt(i) : chainColor(i, M.length)}
+          fill={isR ? ringColor : isS ? selectedColor : colorAt ? (colorAt(i) || chainColor(i, M.length)) : chainColor(i, M.length)}
           stroke={INK} strokeWidth={1.5} opacity={nodeOpacity} />
       );
     })}
