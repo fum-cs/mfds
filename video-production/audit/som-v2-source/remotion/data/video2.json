@@ -1,0 +1,349 @@
+{
+ "key": "video2",
+ "comp": "SomVData",
+ "filename": "02-som-v-shaped-data",
+ "title_en": "How SOM Learns: V-Shaped Data",
+ "fps": 30,
+ "totalSeconds": 165,
+ "durationInFrames": 4950,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0,
+   "end": 7,
+   "from": 0,
+   "to": 210,
+   "slide": [
+    "How SOM Learns: V-Shaped Data",
+    "A 1-D chain of 20 prototypes adapting to 150 observations"
+   ]
+  },
+  {
+   "id": "data",
+   "start": 7,
+   "end": 27,
+   "from": 210,
+   "to": 810,
+   "slide": [
+    "The data",
+    "150 observations · two arms of a V · apex at the bottom, arms open upward"
+   ]
+  },
+  {
+   "id": "setup",
+   "start": 27,
+   "end": 52,
+   "from": 810,
+   "to": 1560,
+   "slide": [
+    "Map space vs feature space",
+    "1-D map: 20 nodes · initial weights: a straight vertical chain"
+   ]
+  },
+  {
+   "id": "step",
+   "start": 52,
+   "end": 86,
+   "from": 1560,
+   "to": 2580,
+   "slide": [
+    "One online update",
+    "Sample x → find the BMU → move it and its map neighbours toward x"
+   ]
+  },
+  {
+   "id": "training",
+   "start": 86,
+   "end": 134,
+   "from": 2580,
+   "to": 4020,
+   "slide": [
+    "Training: from a straight chain to the V",
+    "Local neighbourhood updates produce global organization"
+   ]
+  },
+  {
+   "id": "result",
+   "start": 134,
+   "end": 165,
+   "from": 4020,
+   "to": 4950,
+   "slide": [
+    "Result: initial · middle · final",
+    "Order is preserved; the chain bends, stretches and folds into the V"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 18,
+   "to": 114,
+   "start": 0.6,
+   "end": 3.8,
+   "file": "subs/video2/cue_01.png",
+   "text": "در این ویدیو یادگیری SOM را با یک مثال هندسی ساده دنبال می‌کنیم."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 120,
+   "to": 204,
+   "start": 4.0,
+   "end": 6.8,
+   "file": "subs/video2/cue_02.png",
+   "text": "داده‌ها ۱۵۰ نقطه در صفحه‌اند که دو بازوی یک شکل V را می‌سازند."
+  },
+  {
+   "id": "cue-03",
+   "scene": "data",
+   "from": 222,
+   "to": 390,
+   "start": 7.4,
+   "end": 13.0,
+   "file": "subs/video2/cue_03.png",
+   "text": "رأس V پایین است و دو بازو به سمت بالا باز می‌شوند؛ همان شکل درس به‌روز شده."
+  },
+  {
+   "id": "cue-04",
+   "scene": "data",
+   "from": 396,
+   "to": 582,
+   "start": 13.2,
+   "end": 19.4,
+   "file": "subs/video2/cue_04.png",
+   "text": "الگوریتم هیچ برچسبی ندارد و نمی‌داند کدام نقطه به کدام بازو تعلق دارد."
+  },
+  {
+   "id": "cue-05",
+   "scene": "data",
+   "from": 588,
+   "to": 792,
+   "start": 19.6,
+   "end": 26.4,
+   "file": "subs/video2/cue_05.png",
+   "text": "هر نقطه در فضای ویژگی دوبعدی است؛ محور افقی x1 و محور عمودی x2 است."
+  },
+  {
+   "id": "cue-06",
+   "scene": "setup",
+   "from": 822,
+   "to": 984,
+   "start": 27.4,
+   "end": 32.8,
+   "file": "subs/video2/cue_06.png",
+   "text": "نقشهٔ ما یک زنجیرهٔ یک‌بعدی از ۲۰ پیش‌نمونه است."
+  },
+  {
+   "id": "cue-07",
+   "scene": "setup",
+   "from": 990,
+   "to": 1182,
+   "start": 33.0,
+   "end": 39.4,
+   "file": "subs/video2/cue_07.png",
+   "text": "در فضای نقشه، این ۲۰ گره روی یک خط کنار هم قرار دارند و همسایگی آن‌ها ثابت است."
+  },
+  {
+   "id": "cue-08",
+   "scene": "setup",
+   "from": 1188,
+   "to": 1362,
+   "start": 39.6,
+   "end": 45.4,
+   "file": "subs/video2/cue_08.png",
+   "text": "در فضای ویژگی، بردارهای وزن اولیه یک خط عمودی مستقیم را می‌سازند."
+  },
+  {
+   "id": "cue-09",
+   "scene": "setup",
+   "from": 1368,
+   "to": 1542,
+   "start": 45.6,
+   "end": 51.4,
+   "file": "subs/video2/cue_09.png",
+   "text": "پس در شروع، زنجیره هنوز هیچ نشانی از شکل V ندارد."
+  },
+  {
+   "id": "cue-10",
+   "scene": "step",
+   "from": 1572,
+   "to": 1728,
+   "start": 52.4,
+   "end": 57.6,
+   "file": "subs/video2/cue_10.png",
+   "text": "در هر گام، یک نمونهٔ تصادفی x از داده‌ها انتخاب می‌شود."
+  },
+  {
+   "id": "cue-11",
+   "scene": "step",
+   "from": 1734,
+   "to": 1908,
+   "start": 57.8,
+   "end": 63.6,
+   "file": "subs/video2/cue_11.png",
+   "text": "نزدیک‌ترین گره زنجیره به x، برنده یا BMU است و با رنگ قرمز مشخص می‌شود."
+  },
+  {
+   "id": "cue-12",
+   "scene": "step",
+   "from": 1914,
+   "to": 2088,
+   "start": 63.8,
+   "end": 69.6,
+   "file": "subs/video2/cue_12.png",
+   "text": "شعاع همسایگی r نشان می‌دهد کدام گره‌های زنجیره همراه برنده حرکت کنند."
+  },
+  {
+   "id": "cue-13",
+   "scene": "step",
+   "from": 2094,
+   "to": 2292,
+   "start": 69.8,
+   "end": 76.4,
+   "file": "subs/video2/cue_13.png",
+   "text": "برنده و همسایه‌ها به‌اندازهٔ α به سمت x جابه‌جا می‌شوند؛ برنده بیشترین حرکت را دارد."
+  },
+  {
+   "id": "cue-14",
+   "scene": "step",
+   "from": 2298,
+   "to": 2454,
+   "start": 76.6,
+   "end": 81.8,
+   "file": "subs/video2/cue_14.png",
+   "text": "مقدار α و r در طول آموزش به‌تدریج کاهش می‌یابد."
+  },
+  {
+   "id": "cue-15",
+   "scene": "step",
+   "from": 2460,
+   "to": 2568,
+   "start": 82.0,
+   "end": 85.6,
+   "file": "subs/video2/cue_15.png",
+   "text": "این گام برای نمونه‌های بعدی تکرار می‌شود."
+  },
+  {
+   "id": "cue-16",
+   "scene": "training",
+   "from": 2592,
+   "to": 2760,
+   "start": 86.4,
+   "end": 92.0,
+   "file": "subs/video2/cue_16.png",
+   "text": "حالا آموزش را ادامه می‌دهیم. زنجیره کم‌کم به سمت ابر داده خم می‌شود."
+  },
+  {
+   "id": "cue-17",
+   "scene": "training",
+   "from": 2766,
+   "to": 2940,
+   "start": 92.2,
+   "end": 98.0,
+   "file": "subs/video2/cue_17.png",
+   "text": "در مراحل میانی، دو بازوی داده کم‌کم از هم جدا می‌شوند."
+  },
+  {
+   "id": "cue-18",
+   "scene": "training",
+   "from": 2946,
+   "to": 3138,
+   "start": 98.2,
+   "end": 104.6,
+   "file": "subs/video2/cue_18.png",
+   "text": "توجه کنید گره‌هایی که روی زنجیره همسایه‌اند، در فضای داده هم کنار هم می‌مانند."
+  },
+  {
+   "id": "cue-19",
+   "scene": "training",
+   "from": 3144,
+   "to": 3330,
+   "start": 104.8,
+   "end": 111.0,
+   "file": "subs/video2/cue_19.png",
+   "text": "پس نظم محلی روی نقشه، به نظم کلی در فضای داده تبدیل می‌شود."
+  },
+  {
+   "id": "cue-20",
+   "scene": "training",
+   "from": 3336,
+   "to": 3540,
+   "start": 111.2,
+   "end": 118.0,
+   "file": "subs/video2/cue_20.png",
+   "text": "با کم شدن شعاع، تغییرات از حالت کلی به تنظیم‌های محلی و ظریف می‌رسند."
+  },
+  {
+   "id": "cue-21",
+   "scene": "training",
+   "from": 3546,
+   "to": 3750,
+   "start": 118.2,
+   "end": 125.0,
+   "file": "subs/video2/cue_21.png",
+   "text": "در پایان، دو بخش پیوسته از زنجیره، دو بازوی V را پوشش می‌دهند."
+  },
+  {
+   "id": "cue-22",
+   "scene": "training",
+   "from": 3756,
+   "to": 4002,
+   "start": 125.2,
+   "end": 133.4,
+   "file": "subs/video2/cue_22.png",
+   "text": "بخشی از زنجیره هم بین دو بازو کشیده شده؛ SOM شکل هندسی و بدون تاخوردگی را تضمین نمی‌کند."
+  },
+  {
+   "id": "cue-23",
+   "scene": "result",
+   "from": 4032,
+   "to": 4212,
+   "start": 134.4,
+   "end": 140.4,
+   "file": "subs/video2/cue_23.png",
+   "text": "این مقایسهٔ شروع، میانه و پایان آموزش است."
+  },
+  {
+   "id": "cue-24",
+   "scene": "result",
+   "from": 4218,
+   "to": 4410,
+   "start": 140.6,
+   "end": 147.0,
+   "file": "subs/video2/cue_24.png",
+   "text": "زنجیره شکل کلی V را یاد گرفته است، بدون اینکه شکل داده به آن گفته شده باشد."
+  },
+  {
+   "id": "cue-25",
+   "scene": "result",
+   "from": 4416,
+   "to": 4602,
+   "start": 147.2,
+   "end": 153.4,
+   "file": "subs/video2/cue_25.png",
+   "text": "ترتیب گره‌ها حفظ شده است؛ گره‌های همسایه در زنجیره، در داده هم نزدیک مانده‌اند."
+  },
+  {
+   "id": "cue-26",
+   "scene": "result",
+   "from": 4608,
+   "to": 4812,
+   "start": 153.6,
+   "end": 160.4,
+   "file": "subs/video2/cue_26.png",
+   "text": "شبکه می‌تواند کشیده یا خم شود، اما همسایگی روی نقشه ثابت می‌ماند."
+  },
+  {
+   "id": "cue-27",
+   "scene": "result",
+   "from": 4818,
+   "to": 4944,
+   "start": 160.6,
+   "end": 164.8,
+   "file": "subs/video2/cue_27.png",
+   "text": "در ویدیوی بعدی همین ایده را با یک شبکهٔ دوبعدی و رنگ‌ها می‌بینیم."
+  }
+ ]
+}

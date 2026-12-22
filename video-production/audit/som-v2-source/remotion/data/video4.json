@@ -1,0 +1,452 @@
+{
+ "key": "video4",
+ "comp": "SomPython",
+ "filename": "04-som-python-implementation",
+ "title_en": "Understanding the Python Implementation",
+ "fps": 30,
+ "totalSeconds": 232,
+ "durationInFrames": 6960,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0,
+   "end": 7,
+   "from": 0,
+   "to": 210,
+   "slide": [
+    "Understanding the Python Implementation",
+    "From the SOM update rule to the som() function"
+   ]
+  },
+  {
+   "id": "setup",
+   "start": 7,
+   "end": 34,
+   "from": 210,
+   "to": 1020,
+   "slide": [
+    "Setup: data and map coordinates",
+    "Xv (150×2) · node_v (20×2) map coordinates · M0_v (20×2) weights"
+   ]
+  },
+  {
+   "id": "loops",
+   "start": 34,
+   "end": 60,
+   "from": 1020,
+   "to": 1800,
+   "slide": [
+    "Function header and loops",
+    "total = epochs × len(X) · outer loop epochs · inner loop samples"
+   ]
+  },
+  {
+   "id": "bmu",
+   "start": 60,
+   "end": 94,
+   "from": 1800,
+   "to": 2820,
+   "slide": [
+    "Pick a sample, find the BMU",
+    "distance² = (M − x)² summed over features · argmin selects the winner"
+   ]
+  },
+  {
+   "id": "neighbours",
+   "start": 94,
+   "end": 132,
+   "from": 2820,
+   "to": 3960,
+   "slide": [
+    "Schedules and the neighbourhood mask",
+    "α and r decrease linearly · neighbours have map distance ≤ r"
+   ]
+  },
+  {
+   "id": "update",
+   "start": 132,
+   "end": 162,
+   "from": 3960,
+   "to": 4860,
+   "slide": [
+    "Updating the selected weights",
+    "M[neighbours] += eps * (x - M[neighbours]) · then t += 1"
+   ]
+  },
+  {
+   "id": "loop_anim",
+   "start": 162,
+   "end": 190,
+   "from": 4860,
+   "to": 5700,
+   "slide": [
+    "Snapshots and the training loop",
+    "Repeat updates until the map is organized · return M"
+   ]
+  },
+  {
+   "id": "colour",
+   "start": 190,
+   "end": 218,
+   "from": 5700,
+   "to": 6540,
+   "slide": [
+    "The colour example and its visualization",
+    "C = som(colours, C0, epochs=30, R0=6.0, node=node_c) · imshow(M.reshape(Q, Q, 3))"
+   ]
+  },
+  {
+   "id": "wrap",
+   "start": 218,
+   "end": 232,
+   "from": 6540,
+   "to": 6960,
+   "slide": [
+    "Equation ↔ code",
+    "BMU → argmin · neighbourhood → node distances · update → M[neighbours]"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 18,
+   "to": 138,
+   "start": 0.6,
+   "end": 4.6,
+   "file": "subs/video4/cue_01.png",
+   "text": "در این ویدیو کد پایتون SOM را از درس بررسی می‌کنیم و هر خط را به عملیات ریاضی آن وصل می‌کنیم."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 144,
+   "to": 204,
+   "start": 4.8,
+   "end": 6.8,
+   "file": "subs/video4/cue_02.png",
+   "text": "کد همان تابع som است که در دو مثال قبلی اجرا شد."
+  },
+  {
+   "id": "cue-03",
+   "scene": "setup",
+   "from": 222,
+   "to": 408,
+   "start": 7.4,
+   "end": 13.6,
+   "file": "subs/video4/cue_03.png",
+   "text": "ابتدا دادهٔ Vشکل و نقشهٔ یک‌بعدی ساخته می‌شوند؛ تولید داده با seed=2 تکرارپذیر است."
+  },
+  {
+   "id": "cue-04",
+   "scene": "setup",
+   "from": 414,
+   "to": 600,
+   "start": 13.8,
+   "end": 20.0,
+   "file": "subs/video4/cue_04.png",
+   "text": "ماتریس node_v مختصات ثابت شبکه را نگه می‌دارد؛ اینجا یک زنجیرهٔ یک‌بعدی از ۲۰ گره."
+  },
+  {
+   "id": "cue-05",
+   "scene": "setup",
+   "from": 606,
+   "to": 786,
+   "start": 20.2,
+   "end": 26.2,
+   "file": "subs/video4/cue_05.png",
+   "text": "M0_v بردارهای وزن اولیه در فضای ویژگی است؛ یک خط عمودی مستقیم."
+  },
+  {
+   "id": "cue-06",
+   "scene": "setup",
+   "from": 792,
+   "to": 990,
+   "start": 26.4,
+   "end": 33.0,
+   "file": "subs/video4/cue_06.png",
+   "text": "node_v فضای نقشه را تعریف می‌کند و M0_v فضای ویژگی را؛ این دو را نباید یکی گرفت."
+  },
+  {
+   "id": "cue-07",
+   "scene": "loops",
+   "from": 1032,
+   "to": 1230,
+   "start": 34.4,
+   "end": 41.0,
+   "file": "subs/video4/cue_07.png",
+   "text": "تابع som وزن‌های اولیه، تعداد دوره‌ها، شعاع اولیه، seed و مختصات نقشه را می‌گیرد."
+  },
+  {
+   "id": "cue-08",
+   "scene": "loops",
+   "from": 1236,
+   "to": 1392,
+   "start": 41.2,
+   "end": 46.4,
+   "file": "subs/video4/cue_08.png",
+   "text": "خط M.copy() باعث می‌شود وزن‌های اصلی دست‌نخورده بمانند."
+  },
+  {
+   "id": "cue-09",
+   "scene": "loops",
+   "from": 1398,
+   "to": 1572,
+   "start": 46.6,
+   "end": 52.4,
+   "file": "subs/video4/cue_09.png",
+   "text": "total تعداد کل به‌روزرسانی‌هاست: تعداد دوره‌ها ضربدر تعداد نمونه‌ها."
+  },
+  {
+   "id": "cue-10",
+   "scene": "loops",
+   "from": 1578,
+   "to": 1782,
+   "start": 52.6,
+   "end": 59.4,
+   "file": "subs/video4/cue_10.png",
+   "text": "دو حلقهٔ تودرتو داریم: حلقهٔ بیرونی برای دوره‌ها و حلقهٔ درونی برای نمونه‌های هر دوره."
+  },
+  {
+   "id": "cue-11",
+   "scene": "bmu",
+   "from": 1812,
+   "to": 1980,
+   "start": 60.4,
+   "end": 66.0,
+   "file": "subs/video4/cue_11.png",
+   "text": "در هر تکرار، یک نمونه به‌صورت تصادفی از داده‌ها انتخاب می‌شود."
+  },
+  {
+   "id": "cue-12",
+   "scene": "bmu",
+   "from": 1986,
+   "to": 2172,
+   "start": 66.2,
+   "end": 72.4,
+   "file": "subs/video4/cue_12.png",
+   "text": "عبارت (M - x) ** 2 فاصلهٔ مربعی هر بردار وزن تا x را حساب می‌کند."
+  },
+  {
+   "id": "cue-13",
+   "scene": "bmu",
+   "from": 2178,
+   "to": 2382,
+   "start": 72.6,
+   "end": 79.4,
+   "file": "subs/video4/cue_13.png",
+   "text": "با sum(axis=1) مجموع مربع‌ها برای هر واحد به دست می‌آید و argmin کمترین را برمی‌گرداند."
+  },
+  {
+   "id": "cue-14",
+   "scene": "bmu",
+   "from": 2388,
+   "to": 2580,
+   "start": 79.6,
+   "end": 86.0,
+   "file": "subs/video4/cue_14.png",
+   "text": "پس j شمارهٔ واحد برنده یا همان BMU است؛ نزدیک‌ترین وزن به نمونه."
+  },
+  {
+   "id": "cue-15",
+   "scene": "bmu",
+   "from": 2586,
+   "to": 2802,
+   "start": 86.2,
+   "end": 93.4,
+   "file": "subs/video4/cue_15.png",
+   "text": "این همان رابطهٔ j* = argmin ||x - w_i|| در ویدیوی اول است."
+  },
+  {
+   "id": "cue-16",
+   "scene": "neighbours",
+   "from": 2832,
+   "to": 3018,
+   "start": 94.4,
+   "end": 100.6,
+   "file": "subs/video4/cue_16.png",
+   "text": "نرخ یادگیری eps به‌صورت خطی از یک به صفر کاهش می‌یابد."
+  },
+  {
+   "id": "cue-17",
+   "scene": "neighbours",
+   "from": 3024,
+   "to": 3222,
+   "start": 100.8,
+   "end": 107.4,
+   "file": "subs/video4/cue_17.png",
+   "text": "شعاع همسایگی r هم از R0 شروع می‌شود و تا رسیدن به پایان آموزش کم می‌شود."
+  },
+  {
+   "id": "cue-18",
+   "scene": "neighbours",
+   "from": 3228,
+   "to": 3420,
+   "start": 107.6,
+   "end": 114.0,
+   "file": "subs/video4/cue_18.png",
+   "text": "خط neighbours فاصلهٔ مربعی هر گره روی نقشه را از برنده حساب می‌کند."
+  },
+  {
+   "id": "cue-19",
+   "scene": "neighbours",
+   "from": 3426,
+   "to": 3630,
+   "start": 114.2,
+   "end": 121.0,
+   "file": "subs/video4/cue_19.png",
+   "text": "گره‌هایی که فاصله‌شان کمتر یا مساوی r است، True می‌شوند و در به‌روزرسانی شرکت می‌کنند."
+  },
+  {
+   "id": "cue-20",
+   "scene": "neighbours",
+   "from": 3636,
+   "to": 3882,
+   "start": 121.2,
+   "end": 129.4,
+   "file": "subs/video4/cue_20.png",
+   "text": "پس هرچه از برنده دورتر باشیم، شانس شرکت در این گام کمتر است؛ با کوچک شدن r فقط همسایه‌های نزدیک می‌مانند."
+  },
+  {
+   "id": "cue-21",
+   "scene": "update",
+   "from": 3972,
+   "to": 4158,
+   "start": 132.4,
+   "end": 138.6,
+   "file": "subs/video4/cue_21.png",
+   "text": "خط به‌روزرسانی، بردار وزن گره‌های انتخاب‌شده را به سمت x حرکت می‌دهد."
+  },
+  {
+   "id": "cue-22",
+   "scene": "update",
+   "from": 4164,
+   "to": 4362,
+   "start": 138.8,
+   "end": 145.4,
+   "file": "subs/video4/cue_22.png",
+   "text": "این همان رابطهٔ w + α(x − w) است که در ویدیوی اول دیدیم."
+  },
+  {
+   "id": "cue-23",
+   "scene": "update",
+   "from": 4368,
+   "to": 4560,
+   "start": 145.6,
+   "end": 152.0,
+   "file": "subs/video4/cue_23.png",
+   "text": "گره‌های بیرون از شعاع دست‌نخورده می‌مانند و فقط همسایه‌های برنده تغییر می‌کنند."
+  },
+  {
+   "id": "cue-24",
+   "scene": "update",
+   "from": 4566,
+   "to": 4740,
+   "start": 152.2,
+   "end": 158.0,
+   "file": "subs/video4/cue_24.png",
+   "text": "سپس شمارندهٔ t یک واحد زیاد می‌شود و نوبت نمونهٔ بعدی است."
+  },
+  {
+   "id": "cue-25",
+   "scene": "loop_anim",
+   "from": 4872,
+   "to": 5052,
+   "start": 162.4,
+   "end": 168.4,
+   "file": "subs/video4/cue_25.png",
+   "text": "در پایان هر دوره، اگر snapshots داده شده باشد، وضعیت وزن‌ها ذخیره می‌شود."
+  },
+  {
+   "id": "cue-26",
+   "scene": "loop_anim",
+   "from": 5058,
+   "to": 5232,
+   "start": 168.6,
+   "end": 174.4,
+   "file": "subs/video4/cue_26.png",
+   "text": "حلقه آن‌قدر تکرار می‌شود تا شبکه با شکل داده سازمان یابد."
+  },
+  {
+   "id": "cue-27",
+   "scene": "loop_anim",
+   "from": 5238,
+   "to": 5430,
+   "start": 174.6,
+   "end": 181.0,
+   "file": "subs/video4/cue_27.png",
+   "text": "خروجی نهایی M همان بردارهای وزن آموزش‌دیده است."
+  },
+  {
+   "id": "cue-28",
+   "scene": "loop_anim",
+   "from": 5436,
+   "to": 5682,
+   "start": 181.2,
+   "end": 189.4,
+   "file": "subs/video4/cue_28.png",
+   "text": "همان‌طور که می‌بینید، کد زنجیره را از یک خط مستقیم به یک منحنی Vشکل تبدیل می‌کند که همسایگی گره‌ها را حفظ کرده."
+  },
+  {
+   "id": "cue-29",
+   "scene": "colour",
+   "from": 5712,
+   "to": 5922,
+   "start": 190.4,
+   "end": 197.4,
+   "file": "subs/video4/cue_29.png",
+   "text": "مثال رنگ هم دقیقاً با همین تابع اجرا می‌شود؛ فقط شبکه دوبعدی ۱۲ در ۱۲ و داده سه‌بعدی است."
+  },
+  {
+   "id": "cue-30",
+   "scene": "colour",
+   "from": 5928,
+   "to": 6138,
+   "start": 197.6,
+   "end": 204.6,
+   "file": "subs/video4/cue_30.png",
+   "text": "دستور reshape، ۱۴۴ بردار وزن را به یک تصویر ۱۲ در ۱۲ در ۳ تبدیل می‌کند."
+  },
+  {
+   "id": "cue-31",
+   "scene": "colour",
+   "from": 6144,
+   "to": 6348,
+   "start": 204.8,
+   "end": 211.6,
+   "file": "subs/video4/cue_31.png",
+   "text": "گزینهٔ interpolation با مقدار nearest باعث می‌شود رنگ هر خانه دقیقاً همان بردار RGB آن خانه باشد."
+  },
+  {
+   "id": "cue-32",
+   "scene": "colour",
+   "from": 6354,
+   "to": 6528,
+   "start": 211.8,
+   "end": 217.6,
+   "file": "subs/video4/cue_32.png",
+   "text": "پس تصویر نهایی، خروجی واقعی مدل SOM است و هیچ تقریبی در آن نیست."
+  },
+  {
+   "id": "cue-33",
+   "scene": "wrap",
+   "from": 6552,
+   "to": 6738,
+   "start": 218.4,
+   "end": 224.6,
+   "file": "subs/video4/cue_33.png",
+   "text": "به این ترتیب، هر بخش معادلهٔ SOM یک خط مشخص در کد پایتون دارد."
+  },
+  {
+   "id": "cue-34",
+   "scene": "wrap",
+   "from": 6744,
+   "to": 6942,
+   "start": 224.8,
+   "end": 231.4,
+   "file": "subs/video4/cue_34.png",
+   "text": "انتخاب برنده با argmin، همسایگی با فاصلهٔ node و به‌روزرسانی با M[neighbours] انجام می‌شود."
+  }
+ ]
+}

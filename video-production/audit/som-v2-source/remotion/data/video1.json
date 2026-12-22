@@ -1,0 +1,401 @@
+{
+ "key": "video1",
+ "comp": "SomIntro",
+ "filename": "01-som-introduction",
+ "title_en": "Introduction to Self-Organizing Maps",
+ "fps": 30,
+ "totalSeconds": 188,
+ "durationInFrames": 5640,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0,
+   "end": 8,
+   "from": 0,
+   "to": 240,
+   "slide": [
+    "Self-Organizing Maps",
+    "Introduction: a fixed 2-D grid learns an ordered map of the data"
+   ]
+  },
+  {
+   "id": "problem",
+   "start": 8,
+   "end": 32,
+   "from": 240,
+   "to": 960,
+   "slide": [
+    "Two spaces",
+    "Data live in feature space · the map is a fixed low-dimensional grid"
+   ]
+  },
+  {
+   "id": "weights",
+   "start": 32,
+   "end": 56,
+   "from": 960,
+   "to": 1680,
+   "slide": [
+    "Each neuron has a weight vector",
+    "Cell i on the grid ↔ weight vector w_i in feature space"
+   ]
+  },
+  {
+   "id": "bmu",
+   "start": 56,
+   "end": 82,
+   "from": 1680,
+   "to": 2460,
+   "slide": [
+    "The Best Matching Unit (BMU)",
+    "The neuron whose weight vector is closest to the input x"
+   ]
+  },
+  {
+   "id": "update",
+   "start": 82,
+   "end": 118,
+   "from": 2460,
+   "to": 3540,
+   "slide": [
+    "Competitive learning with neighbourhood adaptation",
+    "The winner and its grid neighbours move toward x"
+   ]
+  },
+  {
+   "id": "schedules",
+   "start": 118,
+   "end": 140,
+   "from": 3540,
+   "to": 4200,
+   "slide": [
+    "Learning rate and neighbourhood radius",
+    "Broad cooperation first, local refinement later"
+   ]
+  },
+  {
+   "id": "repeat",
+   "start": 140,
+   "end": 170,
+   "from": 4200,
+   "to": 5100,
+   "slide": [
+    "Learning by repetition",
+    "Many small updates organize the whole grid"
+   ]
+  },
+  {
+   "id": "next",
+   "start": 170,
+   "end": 188,
+   "from": 5100,
+   "to": 5640,
+   "slide": [
+    "Next in this series",
+    "V-shaped data (1-D chain) · RGB colours (12×12 map) · Python implementation"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 18,
+   "to": 126,
+   "start": 0.6,
+   "end": 4.2,
+   "file": "subs/video1/cue_01.png",
+   "text": "به درس نقشه‌های خودسازمانده، یا SOM، خوش آمدید."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 132,
+   "to": 240,
+   "start": 4.4,
+   "end": 8.0,
+   "file": "subs/video1/cue_02.png",
+   "text": "در این ویدیو ایدهٔ اصلی SOM را می‌بینیم و سپس دو مثال را بررسی می‌کنیم."
+  },
+  {
+   "id": "cue-03",
+   "scene": "problem",
+   "from": 252,
+   "to": 396,
+   "start": 8.4,
+   "end": 13.2,
+   "file": "subs/video1/cue_03.png",
+   "text": "داده‌ها در فضای ویژگی قرار دارند؛ مثلاً هر داده یک نقطه در صفحه است."
+  },
+  {
+   "id": "cue-04",
+   "scene": "problem",
+   "from": 402,
+   "to": 546,
+   "start": 13.4,
+   "end": 18.2,
+   "file": "subs/video1/cue_04.png",
+   "text": "هدف SOM این است که داده‌ها را روی یک شبکهٔ کم‌بعد و ثابت سازمان دهد."
+  },
+  {
+   "id": "cue-05",
+   "scene": "problem",
+   "from": 552,
+   "to": 720,
+   "start": 18.4,
+   "end": 24.0,
+   "file": "subs/video1/cue_05.png",
+   "text": "شبکهٔ نقشه مختصات ثابت دارد و خانه‌های مجاور آن همیشه همسایه می‌مانند."
+  },
+  {
+   "id": "cue-06",
+   "scene": "problem",
+   "from": 726,
+   "to": 936,
+   "start": 24.2,
+   "end": 31.2,
+   "file": "subs/video1/cue_06.png",
+   "text": "پس دو فضا داریم: فضای نقشه برای جایگاه واحدها، و فضای ویژگی برای مقدار هر واحد."
+  },
+  {
+   "id": "cue-07",
+   "scene": "weights",
+   "from": 972,
+   "to": 1128,
+   "start": 32.4,
+   "end": 37.6,
+   "file": "subs/video1/cue_07.png",
+   "text": "به هر خانه از شبکه یک بردار وزن نسبت می‌دهیم که در فضای ویژگی قرار دارد."
+  },
+  {
+   "id": "cue-08",
+   "scene": "weights",
+   "from": 1134,
+   "to": 1290,
+   "start": 37.8,
+   "end": 43.0,
+   "file": "subs/video1/cue_08.png",
+   "text": "بردار وزن هر واحد مشخص می‌کند آن واحد چه بخشی از داده را نمایش می‌دهد."
+  },
+  {
+   "id": "cue-09",
+   "scene": "weights",
+   "from": 1296,
+   "to": 1470,
+   "start": 43.2,
+   "end": 49.0,
+   "file": "subs/video1/cue_09.png",
+   "text": "مختصات شبکه هرگز تغییر نمی‌کند؛ فقط بردارهای وزن جابه‌جا می‌شوند."
+  },
+  {
+   "id": "cue-10",
+   "scene": "weights",
+   "from": 1476,
+   "to": 1668,
+   "start": 49.2,
+   "end": 55.6,
+   "file": "subs/video1/cue_10.png",
+   "text": "نقشه مانند صفحه‌ای کشسان است که با آموزش با شکل داده سازگار می‌شود."
+  },
+  {
+   "id": "cue-11",
+   "scene": "bmu",
+   "from": 1692,
+   "to": 1848,
+   "start": 56.4,
+   "end": 61.6,
+   "file": "subs/video1/cue_11.png",
+   "text": "وقتی یک دادهٔ جدید x می‌رسد، نزدیک‌ترین بردار وزن به آن پیدا می‌شود."
+  },
+  {
+   "id": "cue-12",
+   "scene": "bmu",
+   "from": 1854,
+   "to": 2022,
+   "start": 61.8,
+   "end": 67.4,
+   "file": "subs/video1/cue_12.png",
+   "text": "این بردار را واحد برنده یا BMU می‌نامیم؛ یعنی بهترین تطبیق با داده."
+  },
+  {
+   "id": "cue-13",
+   "scene": "bmu",
+   "from": 2028,
+   "to": 2220,
+   "start": 67.6,
+   "end": 74.0,
+   "file": "subs/video1/cue_13.png",
+   "text": "فاصله در فضای ویژگی سنجیده می‌شود؛ برای هر واحد فاصلهٔ x تا w_i را حساب می‌کنیم."
+  },
+  {
+   "id": "cue-14",
+   "scene": "bmu",
+   "from": 2226,
+   "to": 2436,
+   "start": 74.2,
+   "end": 81.2,
+   "file": "subs/video1/cue_14.png",
+   "text": "فقط برنده تغییر نمی‌کند؛ همسایه‌های برنده روی شبکه هم در یادگیری شرکت دارند."
+  },
+  {
+   "id": "cue-15",
+   "scene": "update",
+   "from": 2472,
+   "to": 2652,
+   "start": 82.4,
+   "end": 88.4,
+   "file": "subs/video1/cue_15.png",
+   "text": "اکنون شبکهٔ همسایگی دور برنده را مشخص می‌کنیم؛ خانه‌های نزدیک‌تر تأثیر بیشتری دارند."
+  },
+  {
+   "id": "cue-16",
+   "scene": "update",
+   "from": 2658,
+   "to": 2808,
+   "start": 88.6,
+   "end": 93.6,
+   "file": "subs/video1/cue_16.png",
+   "text": "قاعدهٔ به‌روزرسانی می‌گوید هر واحد چقدر به سمت x حرکت کند."
+  },
+  {
+   "id": "cue-17",
+   "scene": "update",
+   "from": 2814,
+   "to": 3006,
+   "start": 93.8,
+   "end": 100.2,
+   "file": "subs/video1/cue_17.png",
+   "text": "ضریب α(t) نرخ یادگیری است و اندازهٔ گام حرکت را کنترل می‌کند."
+  },
+  {
+   "id": "cue-18",
+   "scene": "update",
+   "from": 3012,
+   "to": 3180,
+   "start": 100.4,
+   "end": 106.0,
+   "file": "subs/video1/cue_18.png",
+   "text": "ضریب h_ci(t) تأثیر همسایگی است؛ برای برنده بیشترین است و با دور شدن روی شبکه کم می‌شود."
+  },
+  {
+   "id": "cue-19",
+   "scene": "update",
+   "from": 3186,
+   "to": 3384,
+   "start": 106.2,
+   "end": 112.8,
+   "file": "subs/video1/cue_19.png",
+   "text": "عبارت x(t) - w_i(t) جهت حرکت از جای فعلی به سمت داده را نشان می‌دهد."
+  },
+  {
+   "id": "cue-20",
+   "scene": "update",
+   "from": 3390,
+   "to": 3534,
+   "start": 113.0,
+   "end": 117.8,
+   "file": "subs/video1/cue_20.png",
+   "text": "پس برنده بیشتر حرکت می‌کند و همسایه‌ها کمتر به سمت x می‌آیند."
+  },
+  {
+   "id": "cue-21",
+   "scene": "schedules",
+   "from": 3552,
+   "to": 3732,
+   "start": 118.4,
+   "end": 124.4,
+   "file": "subs/video1/cue_21.png",
+   "text": "در آغاز آموزش، شعاع همسایگی بزرگ است تا نظم کلی روی شبکه شکل بگیرد."
+  },
+  {
+   "id": "cue-22",
+   "scene": "schedules",
+   "from": 3738,
+   "to": 3942,
+   "start": 124.6,
+   "end": 131.4,
+   "file": "subs/video1/cue_22.png",
+   "text": "به‌تدریج نرخ یادگیری و شعاع همسایگی کم می‌شوند تا نقشه تنظیم نهایی و دقیق‌تری انجام دهد."
+  },
+  {
+   "id": "cue-23",
+   "scene": "schedules",
+   "from": 3948,
+   "to": 4182,
+   "start": 131.6,
+   "end": 139.4,
+   "file": "subs/video1/cue_23.png",
+   "text": "وقتی شعاع از فاصلهٔ خانه‌های شبکه کمتر شود، فقط واحد برنده به‌روزرسانی می‌شود."
+  },
+  {
+   "id": "cue-24",
+   "scene": "repeat",
+   "from": 4212,
+   "to": 4380,
+   "start": 140.4,
+   "end": 146.0,
+   "file": "subs/video1/cue_24.png",
+   "text": "حالا این مراحل را بارها تکرار می‌کنیم؛ هر بار یک داده پردازش می‌شود."
+  },
+  {
+   "id": "cue-25",
+   "scene": "repeat",
+   "from": 4386,
+   "to": 4584,
+   "start": 146.2,
+   "end": 152.8,
+   "file": "subs/video1/cue_25.png",
+   "text": "برنده و همسایه‌هایش به سمت داده حرکت می‌کنند و شبکه به‌تدریج روی داده باز می‌شود."
+  },
+  {
+   "id": "cue-26",
+   "scene": "repeat",
+   "from": 4590,
+   "to": 4800,
+   "start": 153.0,
+   "end": 160.0,
+   "file": "subs/video1/cue_26.png",
+   "text": "نظم شبکه از همین همکاری همسایه‌ها می‌آید، نه از دانستن شکل داده از قبل."
+  },
+  {
+   "id": "cue-27",
+   "scene": "repeat",
+   "from": 4806,
+   "to": 5082,
+   "start": 160.2,
+   "end": 169.4,
+   "file": "subs/video1/cue_27.png",
+   "text": "اگر دقت کنید، شبکه کشیده و خم می‌شود، ولی همسایگی خانه‌های مجاور حفظ می‌شود."
+  },
+  {
+   "id": "cue-28",
+   "scene": "next",
+   "from": 5112,
+   "to": 5316,
+   "start": 170.4,
+   "end": 177.2,
+   "file": "subs/video1/cue_28.png",
+   "text": "در ویدیوی بعدی می‌بینیم یک زنجیرهٔ یک‌بعدی چگونه با دادهٔ Vشکل سازگار می‌شود."
+  },
+  {
+   "id": "cue-29",
+   "scene": "next",
+   "from": 5322,
+   "to": 5442,
+   "start": 177.4,
+   "end": 181.4,
+   "file": "subs/video1/cue_29.png",
+   "text": "سپس یک شبکهٔ دوبعدی، نمونه‌های رنگ RGB را روی نقشه سازمان می‌دهد."
+  },
+  {
+   "id": "cue-30",
+   "scene": "next",
+   "from": 5448,
+   "to": 5622,
+   "start": 181.6,
+   "end": 187.4,
+   "file": "subs/video1/cue_30.png",
+   "text": "و در پایان کد پایتون همین روش را خط‌به‌خط بررسی می‌کنیم."
+  }
+ ]
+}
