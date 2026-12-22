@@ -6,7 +6,9 @@ This directory holds source materials and production guidance for MFDS instructi
 
 - `prompts/CHATGPT_SYSTEM_PROMPT.md`: persistent standards for ChatGPT-assisted instructional design, scripting, and quality control.
 - `agent-requests/`: task briefs and hand-off documents for the local production agent. Place completed reports and requested deliverables here under descriptive filenames.
+- `som/`: source, metadata, narration scripts, subtitles and thumbnails for the five-video SOM series (see `som/README.md`).
 - `som/scripts/`: version-controlled source scripts for the SOM clip pipeline.
+- `som/videos/<slug>/`: per-video English/Persian narration scripts, Persian SRT, publication metadata and thumbnail.
 
 ## Source-of-truth policy
 

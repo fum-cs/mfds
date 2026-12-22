@@ -22,60 +22,68 @@ PREAMBLE = r"""\documentclass[border=3pt]{standalone}
 """
 
 EQS: dict[str, str] = {
-    # ---- Video 1: BMU
-    "bmu_1": r"j^* = \phantom{\arg\min_i \; \lVert x - w_i \rVert}",
-    "bmu_2": r"j^* = \arg\min_i \; \lVert x - w_i \rVert",
-    "bmu_3": r"j^* = \arg\min_i \; \lVert x - w_i \rVert",
-    # ---- Video 1: standard SOM update, progressive build-up
+    # ---- BMU
+    "bmu_1": r"j^* = \phantom{\arg\min_k \; \lVert x - m_k \rVert}",
+    "bmu_2": r"j^* = \arg\min_k \; \lVert x - m_k \rVert",
+    # ---- general update, progressive build-up
     "update_1": (
-        r"w_i(t+1) = w_i(t)"
-        r"\phantom{{} + \alpha(t)\,h_{ci}(t)\,[\,x(t) - w_i(t)\,]}"
+        r"m_k(t+1) = m_k(t)"
+        r"\phantom{{} + \varepsilon(t)\,h(\lVert j^*-k \rVert_{\mathrm{map}})\,[\,x(t)-m_k(t)\,]}"
     ),
     "update_2": (
-        r"w_i(t+1) = w_i(t) + \textcolor{coral}{\alpha(t)}"
-        r"\phantom{\,h_{ci}(t)\,[\,x(t) - w_i(t)\,]}"
+        r"m_k(t+1) = m_k(t) + \textcolor{coral}{\varepsilon(t)}"
+        r"\phantom{\,h(\lVert j^*-k \rVert_{\mathrm{map}})\,[\,x(t)-m_k(t)\,]}"
     ),
     "update_3": (
-        r"w_i(t+1) = w_i(t) + \textcolor{coral}{\alpha(t)}\,\textcolor{teal}{h_{ci}(t)}"
-        r"\phantom{\,[\,x(t) - w_i(t)\,]}"
+        r"m_k(t+1) = m_k(t) + \textcolor{coral}{\varepsilon(t)}\,\textcolor{teal}{h(\lVert j^*-k \rVert_{\mathrm{map}})}"
+        r"\phantom{\,[\,x(t)-m_k(t)\,]}"
     ),
     "update_4": (
-        r"w_i(t+1) = w_i(t) + \textcolor{coral}{\alpha(t)}\,\textcolor{teal}{h_{ci}(t)}"
-        r"\,[\,x(t) - w_i(t)\,]"
+        r"m_k(t+1) = m_k(t) + \textcolor{coral}{\varepsilon(t)}\,\textcolor{teal}{h(\lVert j^*-k \rVert_{\mathrm{map}})}"
+        r"\,[\,\textcolor{ink}{x(t)}-m_k(t)\,]"
     ),
-    "update_5": (
-        r"w_i(t+1) = w_i(t) + \textcolor{coral}{\alpha(t)}\,\textcolor{teal}{h_{ci}(t)}"
-        r"\,[\,\textcolor{ink}{x(t)} - w_i(t)\,]"
-    ),
-    # ---- Video 1: schedules
-    "schedules": (
+    # ---- hard-radius update
+    "hard_update": (
         r"\begin{aligned}"
-        r"\textcolor{coral}{\alpha(t)} &: \; 1 \;\longrightarrow\; 0 \\[2pt]"
-        r"\textcolor{teal}{r(t)} &: \; R_0 \;\longrightarrow\; 0"
+        r"m_k &\leftarrow m_k + \varepsilon\,(x - m_k) \\[2pt]"
+        r"&\text{for all } k \text{ with } \lVert j^* - k \rVert_{\mathrm{map}} \le r"
         r"\end{aligned}"
     ),
-    # ---- Video 2: online update on the V example
-    "v_step_1": (
+    # ---- Gaussian neighbourhood function
+    "gaussian_h": r"h_{cj}(t) = \exp\!\left(-\frac{\lVert r_j - r_c \rVert^2}{2\,\sigma(t)^2}\right)",
+    # ---- schedules
+    "hard_sched": (
         r"\begin{aligned}"
-        r"j^* &= \arg\min_k \; \lVert x - w_k \rVert \\"
-        r"&\phantom{w_k \leftarrow w_k + \varepsilon\,(x - w_k), \quad \lVert k - j^* \rVert_{\mathrm{map}} \le r}"
+        r"\textcolor{coral}{\varepsilon(t)} &= 1 - \frac{t}{\text{total}} \\[3pt]"
+        r"\textcolor{teal}{r(t)} &= R_0\left(1 - \frac{t}{\text{total}-1}\right)"
         r"\end{aligned}"
     ),
-    "v_step_2": (
+    "gauss_sched": (
         r"\begin{aligned}"
-        r"j^* &= \arg\min_k \; \lVert x - w_k \rVert \\"
-        r"w_k &\leftarrow w_k + \varepsilon\,(x - w_k), \quad \lVert k - j^* \rVert_{\mathrm{map}} \le r"
+        r"\textcolor{coral}{\alpha(t)} &= \alpha_0 + (\alpha_1-\alpha_0)\,\frac{t}{\text{total}-1} \\[3pt]"
+        r"\textcolor{teal}{\sigma(t)} &= \sigma_0 + (\sigma_1-\sigma_0)\,\frac{t}{\text{total}-1}"
         r"\end{aligned}"
     ),
-    # ---- Video 3: RGB vectors
+    # ---- V data definition
+    "v_data": r"x = (\mathrm{side}\cdot u,\; u) + \text{noise}, \quad u\in[0,1],\;\; \mathrm{side}\in\{-1,+1\}",
+    # ---- mesh Gaussian update
+    "mesh_update": r"m_k \leftarrow m_k + \alpha\,h_{cj}(x - m_k)",
+    # ---- RGB vectors
     "rgb": r"x = (R, G, B) \in [0,1]^3, \qquad m_i \in [0,1]^3",
-    # ---- Video 4: code <-> maths
+    # ---- code <-> maths
     "code_bmu": r"j = \arg\min_i \lVert M_i - x \rVert^2",
-    "code_update": r"M_i \;\leftarrow\; M_i + \alpha\,(x - M_i), \qquad i \in N_{j}(r)",
-    "code_sched": (
-        r"\alpha(t) = 1 - \frac{t}{\text{total}}, \qquad "
+    "code_update_hard": r"M_i \leftarrow M_i + \varepsilon\,(x - M_i), \qquad i \in N_j(r)",
+    "code_update_gauss": r"M_i \leftarrow M_i + \alpha\,h_{ji}\,(x - M_i), \qquad h_{ji}=e^{-\lVert r_i-r_j\rVert^2/(2\sigma^2)}",
+    "code_sched_hard": (
+        r"\varepsilon(t) = 1 - \frac{t}{\text{total}}, \qquad "
         r"r(t) = R_0\left(1 - \frac{t}{\text{total}-1}\right)"
     ),
+    "code_sched_gauss": (
+        r"\alpha(t) = \alpha_0 + (\alpha_1-\alpha_0)\frac{t}{\text{total}-1}, \quad "
+        r"\sigma(t) = \sigma_0 + (\sigma_1-\sigma_0)\frac{t}{\text{total}-1}"
+    ),
+    "code_h": r"h = \exp\!\left(-\frac{\lVert \mathrm{node} - \mathrm{node}[j] \rVert^2}{2\sigma^2}\right)",
+    "code_reshape": r"C.\mathrm{reshape}(Q, Q, 3), \qquad Q = 12",
 }
 
 

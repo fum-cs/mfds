@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuild the complete SOM v2 video series from source.
-# Usage: bash scripts/render.sh            (all four videos)
+# Usage: bash scripts/render.sh            (all five videos)
 #        bash scripts/render.sh video1     (one video)
 set -euo pipefail
 
@@ -22,14 +22,15 @@ cd "$HERE"
 
 # 2. Render each Remotion composition, then strip the silent audio track
 declare -A COMPS=(
-  [video1]="SomIntro|01-som-introduction"
-  [video2]="SomVData|02-som-v-shaped-data"
-  [video3]="SomColor|03-som-color-organization"
-  [video4]="SomPython|04-som-python-implementation"
+  [video1]="SomFundamentalsV|01-som-fundamentals-v-example"
+  [video2]="SomPythonV|02-som-python-v-example"
+  [video3]="SomMesh|03-som-2d-gaussian-mesh"
+  [video4]="SomPythonMesh|04-som-python-2d-example"
+  [video5]="SomColour|05-som-colour-organization"
 )
 
 TARGETS=("$@")
-if [ ${#TARGETS[@]} -eq 0 ]; then TARGETS=(video1 video2 video3 video4); fi
+if [ ${#TARGETS[@]} -eq 0 ]; then TARGETS=(video1 video2 video3 video4 video5); fi
 
 mkdir -p "$EXPORTS"
 cd "$OM/remotion-composer"

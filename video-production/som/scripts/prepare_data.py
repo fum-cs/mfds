@@ -1,7 +1,9 @@
 """Generate all animation data from the updated MFDS course notebooks.
 
 Outputs JSON files into ../remotion/data/ and validation PNGs into
-../validation/. Numbers are produced by the exact course `som()` code.
+../validation/. Numbers are produced by the exact course code, and every
+instrumented run is checked against the plain course function with
+np.allclose before anything is written.
 """
 from __future__ import annotations
 import json
@@ -12,7 +14,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from common_som import som_course, som_instrumented
+from common_som import (
+    som_course, som_instrumented,
+    som_gaussian_course, som_gaussian_instrumented,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "remotion" / "data"
@@ -25,25 +30,44 @@ def rl(a, n=5):
     return np.round(np.asarray(a, float), n).tolist()
 
 
-def rll(seq, n=5):
-    return [[[rl(row, n) for row in mat] for mat in [m]] for m in seq] if False else [rl(s, n) for s in seq]
-
-
-def save_steps(steps, n=5):
+def save_steps(steps, n=5, extra=None):
     out = []
     for s in steps:
-        out.append({
+        d = {
             "t": s["t"], "epoch": s["epoch"],
             "x": rl(s["x"], n), "j": s["j"],
-            "neighbours": s["neighbours"],
             "eps": round(s["eps"], 5), "r": round(s["r"], 5),
             "M_before": rl(s["M_before"], n),
             "M_after": rl(s["M_after"], n),
-        })
+        }
+        if "neighbours" in s:
+            d["neighbours"] = s["neighbours"]
+        if "alpha" in s:
+            d["alpha"] = round(s["alpha"], 5)
+            d["sigma"] = round(s["sigma"], 5)
+            d["h"] = [round(float(v), 5) for v in s["h"]]
+        out.append(d)
+    return out
+
+
+def snaps_json(snaps):
+    out = []
+    for s in snaps:
+        d = {"t": s["t"], "epoch": s["epoch"], "M": rl(s["M"])}
+        if "alpha" in s:
+            d["alpha"] = round(s["alpha"], 5)
+            d["sigma"] = round(s["sigma"], 5)
+            d["eps"] = round(s["eps"], 5)
+            d["r"] = round(s["r"], 5)
+        else:
+            d["eps"] = round(s["eps"], 5)
+            d["r"] = round(s["r"], 5)
+        out.append(d)
     return out
 
 
 # ---------------------------------------------------------------- V-shaped data
+# Notebook cell f93d7256: upright V, horizontal initial chain.
 rng = np.random.default_rng(2)
 u = rng.uniform(0.0, 1.0, 150)
 side = rng.integers(0, 2, 150) * 2 - 1
@@ -51,28 +75,60 @@ Xv = np.c_[side * u, u] + rng.normal(0.0, 0.06, (150, 2))
 
 n_nodes = 20
 node_v = np.c_[np.arange(n_nodes), np.zeros(n_nodes)]
-M0_v = np.c_[np.full(n_nodes, 0.55), np.linspace(-0.6, 0.6, n_nodes)]
+M0_v = np.c_[np.linspace(0.0, 1.0, n_nodes), np.zeros(n_nodes)]
 
-# plain course call (reference)
-Mv_ref = som_course(Xv, M0_v, epochs=40, R0=2.0, seed=0, node=node_v)
-# instrumented call with windows: early, middle, late
+# Notebook cell som-v-run-code: seed=3.
+Mv_ref = som_course(Xv, M0_v, epochs=40, R0=2.0, seed=3, node=node_v)
 v_windows = set(range(0, 8)) | set(range(2995, 3003)) | set(range(5994, 6000))
 Mv, snaps_v, steps_v, total_v = som_instrumented(
-    Xv, M0_v, epochs=40, R0=2.0, seed=0, node=node_v,
-    snapshot_every=50, capture_t=v_windows,
+    Xv, M0_v, epochs=40, R0=2.0, seed=3, node=node_v,
+    snapshot_every=50, snapshot_epochs={0, 19, 39},
+    capture_t=v_windows,
 )
 assert np.allclose(Mv, Mv_ref), "V training mismatch"
 assert total_v == 40 * 150
 
 (DATA / "vdata.json").write_text(json.dumps({
     "X": rl(Xv), "M0": rl(M0_v), "node": rl(node_v),
-    "epochs": 40, "R0": 2.0, "total": total_v,
-    "snapshots": [{"t": s["t"], "epoch": s["epoch"], "eps": round(s["eps"], 5),
-                   "r": round(s["r"], 5), "M": rl(s["M"])} for s in snaps_v],
+    "epochs": 40, "R0": 2.0, "seed": 3, "total": total_v,
+    "snapshots": snaps_json(snaps_v),
     "steps": save_steps(steps_v),
     "final": rl(Mv),
 }))
 print(f"V data: {len(snaps_v)} snapshots, {len(steps_v)} steps, total={total_v}")
+
+# ---------------------------------------------------------------- 2-D Gaussian mesh
+# Notebook cell som-mesh-code.
+q = 5
+rng = np.random.default_rng(7)
+X_mesh = rng.uniform(0.0, 1.0, size=(220, 2))
+node_mesh = np.array([[i, j] for i in range(q) for j in range(q)], dtype=float)
+axis = np.linspace(0.2, 0.8, q)
+M0_mesh = np.array([[x, y] for y in axis for x in axis], dtype=float)
+
+Mmesh_ref = som_gaussian_course(
+    X_mesh, M0_mesh, node_mesh, epochs=35,
+    alpha0=0.35, alpha1=0.04, sigma0=2.5, sigma1=0.35, seed=0,
+)
+mesh_windows = set(range(0, 6)) | set(range(3800, 3806)) | set(range(7694, 7700))
+Mmesh, snaps_m, steps_m, total_m = som_gaussian_instrumented(
+    X_mesh, M0_mesh, node_mesh, epochs=35,
+    alpha0=0.35, alpha1=0.04, sigma0=2.5, sigma1=0.35, seed=0,
+    snapshot_every=55, snapshot_epochs={0, 17, 34},
+    capture_t=mesh_windows,
+)
+assert np.allclose(Mmesh, Mmesh_ref), "Mesh training mismatch"
+assert total_m == 35 * 220
+
+(DATA / "meshdata.json").write_text(json.dumps({
+    "q": q, "X": rl(X_mesh), "M0": rl(M0_mesh), "node": rl(node_mesh),
+    "epochs": 35, "alpha0": 0.35, "alpha1": 0.04,
+    "sigma0": 2.5, "sigma1": 0.35, "seed": 0, "total": total_m,
+    "snapshots": snaps_json(snaps_m),
+    "steps": save_steps(steps_m),
+    "final": rl(Mmesh),
+}))
+print(f"Mesh data: {len(snaps_m)} snapshots, {len(steps_m)} steps, total={total_m}")
 
 # ---------------------------------------------------------------- Colour example
 Q = 12
@@ -85,12 +141,12 @@ C_ref = som_course(colours, C0, epochs=30, R0=6.0, seed=0, node=node_c)
 c_windows = set(range(0, 5)) | set(range(3000, 3005)) | set(range(14995, 15000))
 C, snaps_c, steps_c, total_c = som_instrumented(
     colours, C0, epochs=30, R0=6.0, seed=0, node=node_c,
-    snapshot_every=100, capture_t=c_windows,
+    snapshot_every=100, snapshot_epochs={0, 14, 29},
+    capture_t=c_windows,
 )
 assert np.allclose(C, C_ref), "Colour training mismatch"
 assert total_c == 30 * 500
 
-# numerical validation sample cells (row-major reshape order, origin lower)
 sample_cells = [(0, 0), (3, 5), (6, 6), (9, 3), (11, 11)]
 cell_report = []
 for (r_, c_) in sample_cells:
@@ -103,39 +159,20 @@ for (r_, c_) in sample_cells:
 
 (DATA / "color.json").write_text(json.dumps({
     "Q": Q, "colours": rl(colours), "C0": rl(C0), "node": rl(node_c),
-    "epochs": 30, "R0": 6.0, "total": total_c,
-    "snapshots": [{"t": s["t"], "epoch": s["epoch"], "eps": round(s["eps"], 5),
-                   "r": round(s["r"], 5), "M": rl(s["M"])} for s in snaps_c],
+    "epochs": 30, "R0": 6.0, "seed": 0, "total": total_c,
+    "snapshots": snaps_json(snaps_c),
     "steps": save_steps(steps_c),
     "final": rl(C),
     "sample_cells": cell_report,
 }))
 print(f"Colour data: {len(snaps_c)} snapshots, {len(steps_c)} steps, total={total_c}")
 
-# ---------------------------------------------------------------- Intro illustration (5x5 grid, 2-D cloud)
-q = 5
-node_i = np.array([[i, j] for i in range(q) for j in range(q)], float)
-rng = np.random.default_rng(7)
-Xi = rng.uniform(0.0, 1.0, size=(220, 2))
-# regular initial sheet (illustrative 5x5 grid of weight vectors)
-xs = np.linspace(0.2, 0.8, q)
-M0_i = np.array([[xs[j], xs[i]] for i in range(q) for j in range(q)], float)
-i_windows = set(range(0, 6)) | set(range(2500, 2506)) | set(range(6500, 6506))
-M_i, snaps_i, steps_i, total_i = som_instrumented(
-    Xi, M0_i, epochs=35, R0=2.6, seed=0, node=node_i,
-    snapshot_every=70, capture_t=i_windows,
-)
-(DATA / "intro.json").write_text(json.dumps({
-    "q": q, "X": rl(Xi), "M0": rl(M0_i), "node": rl(node_i),
-    "epochs": 35, "R0": 2.6, "total": total_i,
-    "snapshots": [{"t": s["t"], "epoch": s["epoch"], "eps": round(s["eps"], 5),
-                   "r": round(s["r"], 5), "M": rl(s["M"])} for s in snaps_i],
-    "steps": save_steps(steps_i),
-    "final": rl(M_i),
-}))
-print(f"Intro data: {len(snaps_i)} snapshots, {len(steps_i)} steps, total={total_i}")
+# Remove stale intro data from the old four-video pipeline if present.
+stale = DATA / "intro.json"
+if stale.exists():
+    stale.unlink()
 
-# ---------------------------------------------------------------- Validation images from Python
+# ---------------------------------------------------------------- Validation images
 def save_grid_png(M, path, title):
     fig, ax = plt.subplots(figsize=(6, 6), dpi=100)
     fig.patch.set_facecolor("#F6F2EA")
@@ -152,13 +189,35 @@ save_grid_png(C, VAL / "color_final_python.png", "C.reshape(12,12,3) - final (co
 np.save(VAL / "C_final.npy", C)
 np.save(VAL / "C0.npy", C0)
 np.save(VAL / "Mv_final.npy", Mv)
+np.save(VAL / "Mmesh_final.npy", Mmesh)
 
-fig, ax = plt.subplots(figsize=(6, 5), dpi=100)
+fig, axes = plt.subplots(1, 3, figsize=(13, 4), dpi=100)
 fig.patch.set_facecolor("#F6F2EA")
-ax.scatter(Xv[:, 0], Xv[:, 1], s=14, c="#2F5F6B", alpha=0.7)
-ax.plot(Mv[:, 0], Mv[:, 1], "-o", c="#C0492F", ms=5, lw=1.8)
-ax.set_aspect("equal"); ax.set_title("V data + final chain (course code)")
+mid_v = snaps_v[[i for i, s in enumerate(snaps_v) if s["epoch"] == 20][0]]["M"]
+for ax, M, title in zip(axes, [M0_v, mid_v, Mv], ["initial horizontal chain", "after epoch 20", "after training"]):
+    ax.scatter(Xv[:, 0], Xv[:, 1], s=14, c="#2F5F6B", alpha=0.45)
+    ax.plot(M[:, 0], M[:, 1], "-o", c="#C0492F", ms=4, lw=1.8)
+    ax.set_title(title); ax.set_xlim(-1.15, 1.15); ax.set_ylim(-0.15, 1.15)
+    ax.set_aspect("equal"); ax.grid(alpha=0.2)
 fig.tight_layout(); fig.savefig(VAL / "v_final_python.png", dpi=100, facecolor="#F6F2EA")
+plt.close(fig)
+
+fig, axes = plt.subplots(1, 3, figsize=(13, 4), dpi=100)
+fig.patch.set_facecolor("#F6F2EA")
+mid_m = snaps_m[[i for i, s in enumerate(snaps_m) if s["epoch"] == 18][0]]["M"]
+for ax, M, title in zip(axes, [M0_mesh, mid_m, Mmesh], ["initial mesh", "after epoch 18", "after training"]):
+    ax.scatter(X_mesh[:, 0], X_mesh[:, 1], s=9, c="#2F5F6B", alpha=0.4)
+    for i in range(q):
+        for j in range(q):
+            k = i * q + j
+            if i + 1 < q:
+                ax.plot([M[k, 0], M[k + q, 0]], [M[k, 1], M[k + q, 1]], color="#C0492F", lw=1.5)
+            if j + 1 < q:
+                ax.plot([M[k, 0], M[k + 1, 0]], [M[k, 1], M[k + 1, 1]], color="#C0492F", lw=1.5)
+    ax.scatter(M[:, 0], M[:, 1], s=20, color="#C0492F", zorder=3)
+    ax.set_title(title); ax.set_xlim(-0.1, 1.1); ax.set_ylim(-0.1, 1.1)
+    ax.set_aspect("equal"); ax.grid(alpha=0.15)
+fig.tight_layout(); fig.savefig(VAL / "mesh_final_python.png", dpi=100, facecolor="#F6F2EA")
 plt.close(fig)
 
 (VAL / "color_sample_cells.json").write_text(json.dumps(cell_report, indent=2))

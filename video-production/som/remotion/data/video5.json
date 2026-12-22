@@ -1,0 +1,441 @@
+{
+ "key": "video5",
+ "comp": "SomColour",
+ "filename": "05-som-colour-organization",
+ "title_en": "Colour Organization with a Two-Dimensional SOM",
+ "fps": 30,
+ "totalSeconds": 199,
+ "durationInFrames": 5970,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0,
+   "end": 7,
+   "from": 0,
+   "to": 210,
+   "slide": [
+    "Colour Organization with a Two-Dimensional SOM",
+    "A 12×12 map of 144 RGB prototypes over 500 random RGB samples"
+   ]
+  },
+  {
+   "id": "rgb",
+   "start": 7,
+   "end": 35,
+   "from": 210,
+   "to": 1050,
+   "slide": [
+    "RGB data in 3-D feature space",
+    "500 samples · x = (R, G, B) in [0,1]³ · map is a 2-D 12×12 grid"
+   ]
+  },
+  {
+   "id": "initial",
+   "start": 35,
+   "end": 57,
+   "from": 1050,
+   "to": 1710,
+   "slide": [
+    "Initial map: random colours",
+    "Each cell holds one RGB prototype · initially no order"
+   ]
+  },
+  {
+   "id": "learning",
+   "start": 57,
+   "end": 87,
+   "from": 1710,
+   "to": 2610,
+   "slide": [
+    "Learning on the colour map",
+    "Hard-radius online update · winner and map neighbours move toward the sampled colour"
+   ]
+  },
+  {
+   "id": "evolution",
+   "start": 87,
+   "end": 121,
+   "from": 2610,
+   "to": 3630,
+   "slide": [
+    "Training evolution",
+    "From random colours to smooth neighbouring colour regions"
+   ]
+  },
+  {
+   "id": "final",
+   "start": 121,
+   "end": 151,
+   "from": 3630,
+   "to": 4530,
+   "slide": [
+    "Final map = actual Python output",
+    "Cell colour = prototype RGB vector of C.reshape(12, 12, 3)"
+   ]
+  },
+  {
+   "id": "python",
+   "start": 151,
+   "end": 187,
+   "from": 4530,
+   "to": 5610,
+   "slide": [
+    "Concise Python walkthrough",
+    "Same som() · Q=12 · 500 RGB samples · C.reshape(12, 12, 3)"
+   ]
+  },
+  {
+   "id": "wrap",
+   "start": 187,
+   "end": 199,
+   "from": 5610,
+   "to": 5970,
+   "slide": [
+    "Summary",
+    "Two-dimensional grid · three-dimensional feature space · neighbourhood organization"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 15,
+   "to": 102,
+   "start": 0.5,
+   "end": 3.4,
+   "file": "subs/video5/cue_01.png",
+   "text": "در این ویدیو یک SOM دوبعدی دوازده در دوازده را روی نمونه‌های رنگ RGB آموزش می‌دهیم."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 108,
+   "to": 204,
+   "start": 3.6,
+   "end": 6.8,
+   "file": "subs/video5/cue_02.png",
+   "text": "ورودی سه‌بعدی است، ولی نقشه دوبعدی است."
+  },
+  {
+   "id": "cue-03",
+   "scene": "rgb",
+   "from": 222,
+   "to": 402,
+   "start": 7.4,
+   "end": 13.4,
+   "file": "subs/video5/cue_03.png",
+   "text": "هر نمونه یک رنگ است و با سه عدد بین صفر و یک نمایش داده می‌شود: قرمز، سبز، آبی."
+  },
+  {
+   "id": "cue-04",
+   "scene": "rgb",
+   "from": 408,
+   "to": 582,
+   "start": 13.6,
+   "end": 19.4,
+   "file": "subs/video5/cue_04.png",
+   "text": "پس فضای ویژگی مکعب یکه است و هر رنگ یک نقطه در آن است."
+  },
+  {
+   "id": "cue-05",
+   "scene": "rgb",
+   "from": 588,
+   "to": 762,
+   "start": 19.6,
+   "end": 25.4,
+   "file": "subs/video5/cue_05.png",
+   "text": "در درس پانصد نمونهٔ تصادفی RGB با بذر چهار تولید می‌شود."
+  },
+  {
+   "id": "cue-06",
+   "scene": "rgb",
+   "from": 768,
+   "to": 1032,
+   "start": 25.6,
+   "end": 34.4,
+   "file": "subs/video5/cue_06.png",
+   "text": "نقشه دوازده در دوازده است: صد و چهل و چهار پیش‌نمونه که هر کدام یک بردار RGB سه‌بعدی است."
+  },
+  {
+   "id": "cue-07",
+   "scene": "initial",
+   "from": 1062,
+   "to": 1230,
+   "start": 35.4,
+   "end": 41.0,
+   "file": "subs/video5/cue_07.png",
+   "text": "در ابتدا رنگ صد و چهل و چهار خانه کاملاً تصادفی است و هیچ نظمی ندارند."
+  },
+  {
+   "id": "cue-08",
+   "scene": "initial",
+   "from": 1236,
+   "to": 1404,
+   "start": 41.2,
+   "end": 46.8,
+   "file": "subs/video5/cue_08.png",
+   "text": "رنگ خانه‌های مجاور لزوماً شبیه هم نیست."
+  },
+  {
+   "id": "cue-09",
+   "scene": "initial",
+   "from": 1410,
+   "to": 1572,
+   "start": 47.0,
+   "end": 52.4,
+   "file": "subs/video5/cue_09.png",
+   "text": "الگوریتم هیچ نام رنگ یا ترتیب ازپیش‌تعیین‌شده‌ای دریافت نمی‌کند."
+  },
+  {
+   "id": "cue-10",
+   "scene": "initial",
+   "from": 1578,
+   "to": 1692,
+   "start": 52.6,
+   "end": 56.4,
+   "file": "subs/video5/cue_10.png",
+   "text": "نقشه باید نظم را از فاصله‌های RGB یاد بگیرد."
+  },
+  {
+   "id": "cue-11",
+   "scene": "learning",
+   "from": 1722,
+   "to": 1902,
+   "start": 57.4,
+   "end": 63.4,
+   "file": "subs/video5/cue_11.png",
+   "text": "در هر گام یک رنگ تصادفی x انتخاب می‌شود و نزدیک‌ترین پیش‌نمونه در فضای RGB برنده می‌شود."
+  },
+  {
+   "id": "cue-12",
+   "scene": "learning",
+   "from": 1908,
+   "to": 2088,
+   "start": 63.6,
+   "end": 69.6,
+   "file": "subs/video5/cue_12.png",
+   "text": "سپس برنده و خانه‌های داخل شعاع همسایگی به سمت آن رنگ حرکت می‌کنند."
+  },
+  {
+   "id": "cue-13",
+   "scene": "learning",
+   "from": 2094,
+   "to": 2262,
+   "start": 69.8,
+   "end": 75.4,
+   "file": "subs/video5/cue_13.png",
+   "text": "اول که شعاع و نرخ یادگیری بزرگ‌اند، گروه‌های بزرگ خانه‌ها با هم تغییر می‌کنند."
+  },
+  {
+   "id": "cue-14",
+   "scene": "learning",
+   "from": 2268,
+   "to": 2442,
+   "start": 75.6,
+   "end": 81.4,
+   "file": "subs/video5/cue_14.png",
+   "text": "با کاهش آن‌ها، تغییرات محلی‌تر و ظریف‌تر می‌شوند."
+  },
+  {
+   "id": "cue-15",
+   "scene": "learning",
+   "from": 2448,
+   "to": 2592,
+   "start": 81.6,
+   "end": 86.4,
+   "file": "subs/video5/cue_15.png",
+   "text": "رنگ هر خانه عدد RGB بردار وزن همان خانه است؛ رنگ دستی ساخته نمی‌شود."
+  },
+  {
+   "id": "cue-16",
+   "scene": "evolution",
+   "from": 2622,
+   "to": 2802,
+   "start": 87.4,
+   "end": 93.4,
+   "file": "subs/video5/cue_16.png",
+   "text": "کل آموزش را ببینید؛ رنگ‌ها کم‌کم روی شبکه مرتب می‌شوند."
+  },
+  {
+   "id": "cue-17",
+   "scene": "evolution",
+   "from": 2808,
+   "to": 2988,
+   "start": 93.6,
+   "end": 99.6,
+   "file": "subs/video5/cue_17.png",
+   "text": "در مراحل اول نواحی رنگی درشت شکل می‌گیرند."
+  },
+  {
+   "id": "cue-18",
+   "scene": "evolution",
+   "from": 2994,
+   "to": 3174,
+   "start": 99.8,
+   "end": 105.8,
+   "file": "subs/video5/cue_18.png",
+   "text": "با کوچک شدن شعاع، مرزهای رنگی نرم‌تر و منظم‌تر می‌شوند."
+  },
+  {
+   "id": "cue-19",
+   "scene": "evolution",
+   "from": 3180,
+   "to": 3366,
+   "start": 106.0,
+   "end": 112.2,
+   "file": "subs/video5/cue_19.png",
+   "text": "رنگ‌های مشابه آرام‌آرام در خانه‌های مجاور قرار می‌گیرند."
+  },
+  {
+   "id": "cue-20",
+   "scene": "evolution",
+   "from": 3372,
+   "to": 3612,
+   "start": 112.4,
+   "end": 120.4,
+   "file": "subs/video5/cue_20.png",
+   "text": "این نظم از فاصله‌های RGB و به‌روزرسانی همسایگی پدید می‌آید، بدون ترتیب ازپیش‌تعیین‌شده."
+  },
+  {
+   "id": "cue-21",
+   "scene": "final",
+   "from": 3642,
+   "to": 3822,
+   "start": 121.4,
+   "end": 127.4,
+   "file": "subs/video5/cue_21.png",
+   "text": "این نقشهٔ نهایی، خروجی واقعی کد پایتون است."
+  },
+  {
+   "id": "cue-22",
+   "scene": "final",
+   "from": 3828,
+   "to": 4008,
+   "start": 127.6,
+   "end": 133.6,
+   "file": "subs/video5/cue_22.png",
+   "text": "رنگ هر خانه برابر بردار RGB پیش‌نمونهٔ همان خانه است؛ هیچ رنگی تقریبی نیست."
+  },
+  {
+   "id": "cue-23",
+   "scene": "final",
+   "from": 4014,
+   "to": 4188,
+   "start": 133.8,
+   "end": 139.6,
+   "file": "subs/video5/cue_23.png",
+   "text": "جدول چند خانه، مقادیر واقعی RGB را نشان می‌دهد."
+  },
+  {
+   "id": "cue-24",
+   "scene": "final",
+   "from": 4194,
+   "to": 4350,
+   "start": 139.8,
+   "end": 145.0,
+   "file": "subs/video5/cue_24.png",
+   "text": "در نقشهٔ نهایی، رنگ‌های مشابه در نواحی کنار هم قرار دارند."
+  },
+  {
+   "id": "cue-25",
+   "scene": "final",
+   "from": 4356,
+   "to": 4512,
+   "start": 145.2,
+   "end": 150.4,
+   "file": "subs/video5/cue_25.png",
+   "text": "ولی نقشهٔ دوبعدی نمی‌تواند همهٔ فاصله‌های مکعب سه‌بعدی RGB را دقیق حفظ کند."
+  },
+  {
+   "id": "cue-26",
+   "scene": "python",
+   "from": 4542,
+   "to": 4722,
+   "start": 151.4,
+   "end": 157.4,
+   "file": "subs/video5/cue_26.png",
+   "text": "Q برابر دوازده اندازهٔ نقشه را تعیین می‌کند."
+  },
+  {
+   "id": "cue-27",
+   "scene": "python",
+   "from": 4728,
+   "to": 4908,
+   "start": 157.6,
+   "end": 163.6,
+   "file": "subs/video5/cue_27.png",
+   "text": "مولد با بذر چهار پانصد رنگ و پیش‌نمونه‌های اولیهٔ تصادفی را می‌سازد."
+  },
+  {
+   "id": "cue-28",
+   "scene": "python",
+   "from": 4914,
+   "to": 5094,
+   "start": 163.8,
+   "end": 169.8,
+   "file": "subs/video5/cue_28.png",
+   "text": "فراخوانی som نقشه را با سی دوره و شعاع اولیهٔ شش آموزش می‌دهد."
+  },
+  {
+   "id": "cue-29",
+   "scene": "python",
+   "from": 5100,
+   "to": 5286,
+   "start": 170.0,
+   "end": 176.2,
+   "file": "subs/video5/cue_29.png",
+   "text": "reshape صد و چهل و چهار سطر وزن را به آرایهٔ دوازده در دوازده در سه تبدیل می‌کند."
+  },
+  {
+   "id": "cue-30",
+   "scene": "python",
+   "from": 5292,
+   "to": 5472,
+   "start": 176.4,
+   "end": 182.4,
+   "file": "subs/video5/cue_30.png",
+   "text": "imshow با درون‌یابی nearest رنگ دقیق هر خانه را بدون درهم‌آمیزی نشان می‌دهد."
+  },
+  {
+   "id": "cue-31",
+   "scene": "python",
+   "from": 5478,
+   "to": 5592,
+   "start": 182.6,
+   "end": 186.4,
+   "file": "subs/video5/cue_31.png",
+   "text": "پس تصویر نهایی خروجی واقعی مدل SOM است."
+  },
+  {
+   "id": "cue-32",
+   "scene": "wrap",
+   "from": 5622,
+   "to": 5736,
+   "start": 187.4,
+   "end": 191.2,
+   "file": "subs/video5/cue_32.png",
+   "text": "این مثال همان سازوکار SOM را در فضای ویژگی سه‌بعدی نشان داد."
+  },
+  {
+   "id": "cue-33",
+   "scene": "wrap",
+   "from": 5742,
+   "to": 5862,
+   "start": 191.4,
+   "end": 195.4,
+   "file": "subs/video5/cue_33.png",
+   "text": "شبکه دوبعدی است و پیش‌نمونه‌ها سه‌بعدی‌اند."
+  },
+  {
+   "id": "cue-34",
+   "scene": "wrap",
+   "from": 5868,
+   "to": 5964,
+   "start": 195.6,
+   "end": 198.8,
+   "file": "subs/video5/cue_34.png",
+   "text": "همکاری همسایگی سازمان‌دهی خوانای رنگ‌ها را می‌سازد، با اعوجاج ناگزیر."
+  }
+ ]
+}

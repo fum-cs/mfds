@@ -1,0 +1,421 @@
+{
+ "key": "video4",
+ "comp": "SomPythonMesh",
+ "filename": "04-som-python-2d-example",
+ "title_en": "Python Implementation of the Two-Dimensional SOM",
+ "fps": 30,
+ "totalSeconds": 191,
+ "durationInFrames": 5730,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0,
+   "end": 7,
+   "from": 0,
+   "to": 210,
+   "slide": [
+    "Python Implementation of the Two-Dimensional SOM",
+    "From the Gaussian neighbourhood equation to som_gaussian()"
+   ]
+  },
+  {
+   "id": "setup",
+   "start": 7,
+   "end": 37,
+   "from": 210,
+   "to": 1110,
+   "slide": [
+    "Data and initial mesh",
+    "220 points · seed 7 · 5×5 map · initial mesh 0.2 to 0.8"
+   ]
+  },
+  {
+   "id": "gaussian_func",
+   "start": 37,
+   "end": 67,
+   "from": 1110,
+   "to": 2010,
+   "slide": [
+    "The som_gaussian function",
+    "Defaults: epochs 35 · α 0.35→0.04 · σ 2.5→0.35 · total 7700"
+   ]
+  },
+  {
+   "id": "bmu_sched",
+   "start": 67,
+   "end": 97,
+   "from": 2010,
+   "to": 2910,
+   "slide": [
+    "BMU and the α, σ schedules",
+    "progress = t / (total − 1) · both interpolate linearly"
+   ]
+  },
+  {
+   "id": "gauss_h",
+   "start": 97,
+   "end": 129,
+   "from": 2910,
+   "to": 3870,
+   "slide": [
+    "Map distances and Gaussian weights",
+    "map_dist² = Σ(node − node[j])² · h = exp(−map_dist² / 2σ²)"
+   ]
+  },
+  {
+   "id": "update",
+   "start": 129,
+   "end": 155,
+   "from": 3870,
+   "to": 4650,
+   "slide": [
+    "Vectorised update",
+    "M += (alpha * h)[:, None] * (x - M) · every prototype moves"
+   ]
+  },
+  {
+   "id": "loop_snapshots",
+   "start": 155,
+   "end": 179,
+   "from": 4650,
+   "to": 5370,
+   "slide": [
+    "Snapshots and mesh drawing",
+    "Initial · after epoch 18 · final · actual verified run"
+   ]
+  },
+  {
+   "id": "wrap",
+   "start": 179,
+   "end": 191,
+   "from": 5370,
+   "to": 5730,
+   "slide": [
+    "Gaussian ↔ hard radius",
+    "Same BMU and loops · smooth exponential weights instead of a mask"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 15,
+   "to": 108,
+   "start": 0.5,
+   "end": 3.6,
+   "file": "subs/video4/cue_01.png",
+   "text": "در این ویدیو کد پایتون SOM دوبعدی با همسایگی گاوسی را خط‌به‌خط می‌خوانیم."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 114,
+   "to": 204,
+   "start": 3.8,
+   "end": 6.8,
+   "file": "subs/video4/cue_02.png",
+   "text": "ساختار شبیه نسخهٔ شعاعی است، ولی بخش همسایگی متفاوت است."
+  },
+  {
+   "id": "cue-03",
+   "scene": "setup",
+   "from": 222,
+   "to": 396,
+   "start": 7.4,
+   "end": 13.2,
+   "file": "subs/video4/cue_03.png",
+   "text": "داده دویست و بیست نقطهٔ یکنواخت در مربع واحد با بذر هفت است."
+  },
+  {
+   "id": "cue-04",
+   "scene": "setup",
+   "from": 402,
+   "to": 582,
+   "start": 13.4,
+   "end": 19.4,
+   "file": "subs/video4/cue_04.png",
+   "text": "node-mesh با دو حلقه روی شاخص سطر و ستون بیست و پنج مختصات ثابت می‌سازد."
+  },
+  {
+   "id": "cue-05",
+   "scene": "setup",
+   "from": 588,
+   "to": 768,
+   "start": 19.6,
+   "end": 25.6,
+   "file": "subs/video4/cue_05.png",
+   "text": "پیش‌نمونه‌های اولیه از پنج مقدار مساوی بین صفر و دو دهم تا صفر و هشت دهم ساخته می‌شوند."
+  },
+  {
+   "id": "cue-06",
+   "scene": "setup",
+   "from": 774,
+   "to": 948,
+   "start": 25.8,
+   "end": 31.6,
+   "file": "subs/video4/cue_06.png",
+   "text": "در ابتدا مش منظم است و هیچ اطلاعی از ابر داده ندارد."
+  },
+  {
+   "id": "cue-07",
+   "scene": "setup",
+   "from": 954,
+   "to": 1092,
+   "start": 31.8,
+   "end": 36.4,
+   "file": "subs/video4/cue_07.png",
+   "text": "این دو آرایه را نباید یکی گرفت: node مختصات نقشه و M وزن‌هاست."
+  },
+  {
+   "id": "cue-08",
+   "scene": "gaussian_func",
+   "from": 1122,
+   "to": 1302,
+   "start": 37.4,
+   "end": 43.4,
+   "file": "subs/video4/cue_08.png",
+   "text": "تابع وزن‌ها، مختصات نقشه، دوره‌ها، آلفا و سیگما، بذر و snapshots را می‌گیرد."
+  },
+  {
+   "id": "cue-09",
+   "scene": "gaussian_func",
+   "from": 1308,
+   "to": 1482,
+   "start": 43.6,
+   "end": 49.4,
+   "file": "subs/video4/cue_09.png",
+   "text": "M.copy باعث می‌شود آرایهٔ اولیه دست‌نخورده بماند."
+  },
+  {
+   "id": "cue-10",
+   "scene": "gaussian_func",
+   "from": 1488,
+   "to": 1662,
+   "start": 49.6,
+   "end": 55.4,
+   "file": "subs/video4/cue_10.png",
+   "text": "total برابر سی و پنج ضربدر دویست و بیست، یعنی هفت هزار و هفتصد به‌روزرسانی است."
+  },
+  {
+   "id": "cue-11",
+   "scene": "gaussian_func",
+   "from": 1668,
+   "to": 1848,
+   "start": 55.6,
+   "end": 61.6,
+   "file": "subs/video4/cue_11.png",
+   "text": "دو حلقهٔ تو‌در‌تو دوره‌ها و نمونه‌های هر دوره را طی می‌کنند."
+  },
+  {
+   "id": "cue-12",
+   "scene": "gaussian_func",
+   "from": 1854,
+   "to": 1992,
+   "start": 61.8,
+   "end": 66.4,
+   "file": "subs/video4/cue_12.png",
+   "text": "همهٔ مقادیر پیش‌فرض همان مقادیر مثال مش در دفترچه‌اند."
+  },
+  {
+   "id": "cue-13",
+   "scene": "bmu_sched",
+   "from": 2022,
+   "to": 2202,
+   "start": 67.4,
+   "end": 73.4,
+   "file": "subs/video4/cue_13.png",
+   "text": "یک نمونهٔ تصادفی انتخاب می‌شود و BMU با argmin فاصلهٔ مربعی پیدا می‌شود."
+  },
+  {
+   "id": "cue-14",
+   "scene": "bmu_sched",
+   "from": 2208,
+   "to": 2388,
+   "start": 73.6,
+   "end": 79.6,
+   "file": "subs/video4/cue_14.png",
+   "text": "پیشرفت برابر t تقسیم بر بیشینهٔ total منهای یک و یک است."
+  },
+  {
+   "id": "cue-15",
+   "scene": "bmu_sched",
+   "from": 2394,
+   "to": 2574,
+   "start": 79.8,
+   "end": 85.8,
+   "file": "subs/video4/cue_15.png",
+   "text": "آلفا بین آلفای شروع و پایان با همین پیشرفت خطی تغییر می‌کند."
+  },
+  {
+   "id": "cue-16",
+   "scene": "bmu_sched",
+   "from": 2580,
+   "to": 2742,
+   "start": 86.0,
+   "end": 91.4,
+   "file": "subs/video4/cue_16.png",
+   "text": "سیگما هم بین سیگمای شروع و پایان خطی کم می‌شود."
+  },
+  {
+   "id": "cue-17",
+   "scene": "bmu_sched",
+   "from": 2748,
+   "to": 2892,
+   "start": 91.6,
+   "end": 96.4,
+   "file": "subs/video4/cue_17.png",
+   "text": "در آخرین به‌روزرسانی پیشرفت یک است و به مقادیر پایانی می‌رسیم."
+  },
+  {
+   "id": "cue-18",
+   "scene": "gauss_h",
+   "from": 2922,
+   "to": 3102,
+   "start": 97.4,
+   "end": 103.4,
+   "file": "subs/video4/cue_18.png",
+   "text": "کد مختصات برنده را از همهٔ سطرهای node کم می‌کند و مربع می‌شود."
+  },
+  {
+   "id": "cue-19",
+   "scene": "gauss_h",
+   "from": 3108,
+   "to": 3282,
+   "start": 103.6,
+   "end": 109.4,
+   "file": "subs/video4/cue_19.png",
+   "text": "sum در محور یک، مربع فاصلهٔ نقشهٔ هر خانه تا برنده را می‌سازد."
+  },
+  {
+   "id": "cue-20",
+   "scene": "gauss_h",
+   "from": 3288,
+   "to": 3474,
+   "start": 109.6,
+   "end": 115.8,
+   "file": "subs/video4/cue_20.png",
+   "text": "خط h با تابع نمایی، وزن گاوسی را برای همهٔ خانه‌ها یک‌جا حساب می‌کند."
+  },
+  {
+   "id": "cue-21",
+   "scene": "gauss_h",
+   "from": 3480,
+   "to": 3660,
+   "start": 116.0,
+   "end": 122.0,
+   "file": "subs/video4/cue_21.png",
+   "text": "برنده بیشترین وزن را دارد و با فاصلهٔ نقشه وزن نرم کم می‌شود."
+  },
+  {
+   "id": "cue-22",
+   "scene": "gauss_h",
+   "from": 3666,
+   "to": 3858,
+   "start": 122.2,
+   "end": 128.6,
+   "file": "subs/video4/cue_22.png",
+   "text": "هیچ ماسک سختی نیست؛ حتی خانه‌های دور وزن مثبت کوچک می‌گیرند."
+  },
+  {
+   "id": "cue-23",
+   "scene": "update",
+   "from": 3882,
+   "to": 4068,
+   "start": 129.4,
+   "end": 135.6,
+   "file": "subs/video4/cue_23.png",
+   "text": "خط به‌روزرسانی از پخش برداری برای همهٔ پیش‌نمونه‌ها استفاده می‌کند."
+  },
+  {
+   "id": "cue-24",
+   "scene": "update",
+   "from": 4074,
+   "to": 4254,
+   "start": 135.8,
+   "end": 141.8,
+   "file": "subs/video4/cue_24.png",
+   "text": "آلفا ضربدر h یک مقدار برای هر پیش‌نمونه است و در اختلاف x منهای M ضرب می‌شود."
+  },
+  {
+   "id": "cue-25",
+   "scene": "update",
+   "from": 4260,
+   "to": 4434,
+   "start": 142.0,
+   "end": 147.8,
+   "file": "subs/video4/cue_25.png",
+   "text": "پس همهٔ خانه‌ها حرکت می‌کنند، ولی هر کدام به نسبت وزن گاوسی خودش."
+  },
+  {
+   "id": "cue-26",
+   "scene": "update",
+   "from": 4440,
+   "to": 4632,
+   "start": 148.0,
+   "end": 154.4,
+   "file": "subs/video4/cue_26.png",
+   "text": "آلفا اندازهٔ گام کلی و سیگما پهنای همسایگی را کنترل می‌کند."
+  },
+  {
+   "id": "cue-27",
+   "scene": "loop_snapshots",
+   "from": 4662,
+   "to": 4842,
+   "start": 155.4,
+   "end": 161.4,
+   "file": "subs/video4/cue_27.png",
+   "text": "شمارندهٔ t بعد از هر مشاهده زیاد می‌شود و حلقه ادامه می‌یابد."
+  },
+  {
+   "id": "cue-28",
+   "scene": "loop_snapshots",
+   "from": 4848,
+   "to": 5028,
+   "start": 161.6,
+   "end": 167.6,
+   "file": "subs/video4/cue_28.png",
+   "text": "در پایان هر دوره، کد یک کپی از M را در snapshots ذخیره می‌کند."
+  },
+  {
+   "id": "cue-29",
+   "scene": "loop_snapshots",
+   "from": 5034,
+   "to": 5190,
+   "start": 167.8,
+   "end": 173.0,
+   "file": "subs/video4/cue_29.png",
+   "text": "نمودار لبه‌های مش را فقط بین همسایه‌های سطری و ستونی می‌کشد."
+  },
+  {
+   "id": "cue-30",
+   "scene": "loop_snapshots",
+   "from": 5196,
+   "to": 5352,
+   "start": 173.2,
+   "end": 178.4,
+   "file": "subs/video4/cue_30.png",
+   "text": "سه تصویر مش اولیه، میانی و نهایی اجرای تأییدشده را نشان می‌دهند."
+  },
+  {
+   "id": "cue-31",
+   "scene": "wrap",
+   "from": 5382,
+   "to": 5544,
+   "start": 179.4,
+   "end": 184.8,
+   "file": "subs/video4/cue_31.png",
+   "text": "نسخهٔ گاوسی فقط در بخش همسایگی با نسخهٔ شعاعی تفاوت دارد."
+  },
+  {
+   "id": "cue-32",
+   "scene": "wrap",
+   "from": 5550,
+   "to": 5712,
+   "start": 185.0,
+   "end": 190.4,
+   "file": "subs/video4/cue_32.png",
+   "text": "BMU، حلقه‌ها، برنامه‌های کاهش و snapshots همان الگوی قبلی را دارند."
+  }
+ ]
+}

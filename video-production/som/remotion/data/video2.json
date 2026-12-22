@@ -1,0 +1,452 @@
+{
+ "key": "video2",
+ "comp": "SomPythonV",
+ "filename": "02-som-python-v-example",
+ "title_en": "Python Implementation of the V-Shaped SOM",
+ "fps": 30,
+ "totalSeconds": 215,
+ "durationInFrames": 6450,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0,
+   "end": 7,
+   "from": 0,
+   "to": 210,
+   "slide": [
+    "Python Implementation of the V-Shaped SOM",
+    "From the SOM update rule to the course som() function"
+   ]
+  },
+  {
+   "id": "setup",
+   "start": 7,
+   "end": 39,
+   "from": 210,
+   "to": 1170,
+   "slide": [
+    "Data generation",
+    "Seed 2 · upright V · horizontal initial chain"
+   ]
+  },
+  {
+   "id": "initial",
+   "start": 39,
+   "end": 65,
+   "from": 1170,
+   "to": 1950,
+   "slide": [
+    "Map coordinates and weights",
+    "node_v is fixed · M0_v moves during training"
+   ]
+  },
+  {
+   "id": "function",
+   "start": 65,
+   "end": 93,
+   "from": 1950,
+   "to": 2790,
+   "slide": [
+    "Function header and training loops",
+    "total = epochs × len(X) = 40 × 150 = 6000 updates"
+   ]
+  },
+  {
+   "id": "bmu",
+   "start": 93,
+   "end": 119,
+   "from": 2790,
+   "to": 3570,
+   "slide": [
+    "Pick a sample, find the BMU",
+    "distance² = (M − x)² summed over features · argmin selects the winner"
+   ]
+  },
+  {
+   "id": "schedules_mask",
+   "start": 119,
+   "end": 153,
+   "from": 3570,
+   "to": 4590,
+   "slide": [
+    "Schedules and the neighbourhood mask",
+    "ε and r decrease linearly · mask = map distance squared ≤ r squared"
+   ]
+  },
+  {
+   "id": "update",
+   "start": 153,
+   "end": 181,
+   "from": 4590,
+   "to": 5430,
+   "slide": [
+    "Updating the selected weights",
+    "M[neighbours] += eps * (x - M[neighbours]) · then t += 1"
+   ]
+  },
+  {
+   "id": "train_result",
+   "start": 181,
+   "end": 205,
+   "from": 5430,
+   "to": 6150,
+   "slide": [
+    "Snapshots and the trained chain",
+    "Initial · after epoch 20 · final · actual verified run"
+   ]
+  },
+  {
+   "id": "wrap",
+   "start": 205,
+   "end": 215,
+   "from": 6150,
+   "to": 6450,
+   "slide": [
+    "Equation ↔ code",
+    "BMU → argmin · neighbourhood → node distance mask · update → M[neighbours]"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 15,
+   "to": 108,
+   "start": 0.5,
+   "end": 3.6,
+   "file": "subs/video2/cue_01.png",
+   "text": "در این ویدیو کد پایتون SOM را با دادهٔ V‌شکل درس خط‌به‌خط بررسی می‌کنیم."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 114,
+   "to": 204,
+   "start": 3.8,
+   "end": 6.8,
+   "file": "subs/video2/cue_02.png",
+   "text": "هر خط کد را به معادلهٔ ریاضی همان عملیات وصل می‌کنیم."
+  },
+  {
+   "id": "cue-03",
+   "scene": "setup",
+   "from": 222,
+   "to": 390,
+   "start": 7.4,
+   "end": 13.0,
+   "file": "subs/video2/cue_03.png",
+   "text": "داده با مولد تصادفی و بذر دو تولید می‌شود؛ پس اجرای کد تکرارپذیر است."
+  },
+  {
+   "id": "cue-04",
+   "scene": "setup",
+   "from": 396,
+   "to": 558,
+   "start": 13.2,
+   "end": 18.6,
+   "file": "subs/video2/cue_04.png",
+   "text": "u ارتفاع روی بازو است و side بازوی چپ یا راست را مشخص می‌کند."
+  },
+  {
+   "id": "cue-05",
+   "scene": "setup",
+   "from": 564,
+   "to": 720,
+   "start": 18.8,
+   "end": 24.0,
+   "file": "subs/video2/cue_05.png",
+   "text": "X-v از کنار هم گذاشتن side ضربدر u و u، به‌اضافهٔ نویز، ساخته می‌شود."
+  },
+  {
+   "id": "cue-06",
+   "scene": "setup",
+   "from": 726,
+   "to": 900,
+   "start": 24.2,
+   "end": 30.0,
+   "file": "subs/video2/cue_06.png",
+   "text": "بیست گره نقشه روی یک زنجیره و بیست وزن اولیه به‌صورت افقی تعریف می‌شوند."
+  },
+  {
+   "id": "cue-07",
+   "scene": "setup",
+   "from": 906,
+   "to": 1152,
+   "start": 30.2,
+   "end": 38.4,
+   "file": "subs/video2/cue_07.png",
+   "text": "در آموزش از بذر سه استفاده می‌شود؛ این همان تنظیم دفترچهٔ درس است."
+  },
+  {
+   "id": "cue-08",
+   "scene": "initial",
+   "from": 1182,
+   "to": 1350,
+   "start": 39.4,
+   "end": 45.0,
+   "file": "subs/video2/cue_08.png",
+   "text": "node-v مختصات ثابت نقشه را نگه می‌دارد و در طول آموزش تغییر نمی‌کند."
+  },
+  {
+   "id": "cue-09",
+   "scene": "initial",
+   "from": 1356,
+   "to": 1530,
+   "start": 45.2,
+   "end": 51.0,
+   "file": "subs/video2/cue_09.png",
+   "text": "M-صفر-v بردارهای پیش‌نمونهٔ اولیه در فضای ویژگی است."
+  },
+  {
+   "id": "cue-10",
+   "scene": "initial",
+   "from": 1536,
+   "to": 1710,
+   "start": 51.2,
+   "end": 57.0,
+   "file": "subs/video2/cue_10.png",
+   "text": "در نمودار، نقطه‌های سبز داده و نقطه‌های نارنجی زنجیرهٔ افقی اولیه‌اند."
+  },
+  {
+   "id": "cue-11",
+   "scene": "initial",
+   "from": 1716,
+   "to": 1932,
+   "start": 57.2,
+   "end": 64.4,
+   "file": "subs/video2/cue_11.png",
+   "text": "تابع آموزش روی کپی M کار می‌کند تا آرایهٔ اصلی دست‌نخورده بماند."
+  },
+  {
+   "id": "cue-12",
+   "scene": "function",
+   "from": 1962,
+   "to": 2142,
+   "start": 65.4,
+   "end": 71.4,
+   "file": "subs/video2/cue_12.png",
+   "text": "تابع som وزن‌ها، تعداد دوره‌ها، شعاع اولیه، بذر، مختصات نقشه و snapshots را می‌گیرد."
+  },
+  {
+   "id": "cue-13",
+   "scene": "function",
+   "from": 2148,
+   "to": 2322,
+   "start": 71.6,
+   "end": 77.4,
+   "file": "subs/video2/cue_13.png",
+   "text": "خط M.copy باعث می‌شود وزن‌های اصلی دست‌نخورده بمانند."
+  },
+  {
+   "id": "cue-14",
+   "scene": "function",
+   "from": 2328,
+   "to": 2502,
+   "start": 77.6,
+   "end": 83.4,
+   "file": "subs/video2/cue_14.png",
+   "text": "total برابر تعداد دوره‌ها ضربدر تعداد نمونه‌هاست: چهل ضربدر صد و پنجاه، یعنی شش هزار."
+  },
+  {
+   "id": "cue-15",
+   "scene": "function",
+   "from": 2508,
+   "to": 2772,
+   "start": 83.6,
+   "end": 92.4,
+   "file": "subs/video2/cue_15.png",
+   "text": "دو حلقهٔ تو‌در‌تو داریم: حلقهٔ بیرونی برای دوره‌ها و حلقهٔ درونی برای نمونه‌ها."
+  },
+  {
+   "id": "cue-16",
+   "scene": "bmu",
+   "from": 2802,
+   "to": 2970,
+   "start": 93.4,
+   "end": 99.0,
+   "file": "subs/video2/cue_16.png",
+   "text": "در هر تکرار یک نمونهٔ تصادفی x از داده‌ها انتخاب می‌شود."
+  },
+  {
+   "id": "cue-17",
+   "scene": "bmu",
+   "from": 2976,
+   "to": 3162,
+   "start": 99.2,
+   "end": 105.4,
+   "file": "subs/video2/cue_17.png",
+   "text": "عبارت M منهای x مربع، اختلاف مربعی هر پیش‌نمونه تا x را می‌سازد."
+  },
+  {
+   "id": "cue-18",
+   "scene": "bmu",
+   "from": 3168,
+   "to": 3342,
+   "start": 105.6,
+   "end": 111.4,
+   "file": "subs/video2/cue_18.png",
+   "text": "sum در محور یک، فاصلهٔ مربعی هر گره را به یک عدد تبدیل می‌کند."
+  },
+  {
+   "id": "cue-19",
+   "scene": "bmu",
+   "from": 3348,
+   "to": 3552,
+   "start": 111.6,
+   "end": 118.4,
+   "file": "subs/video2/cue_19.png",
+   "text": "argmin شاخص j را برمی‌گرداند؛ همان j ستاره یا واحد برنده در فضای ویژگی."
+  },
+  {
+   "id": "cue-20",
+   "scene": "schedules_mask",
+   "from": 3582,
+   "to": 3750,
+   "start": 119.4,
+   "end": 125.0,
+   "file": "subs/video2/cue_20.png",
+   "text": "اپسیلون برابر یک منهای t تقسیم بر total است و خطی از یک به صفر می‌رسد."
+  },
+  {
+   "id": "cue-21",
+   "scene": "schedules_mask",
+   "from": 3756,
+   "to": 3942,
+   "start": 125.2,
+   "end": 131.4,
+   "file": "subs/video2/cue_21.png",
+   "text": "شعاع از R-صفر شروع می‌شود و مخرج آن total منهای یک است تا در پایان صفر شود."
+  },
+  {
+   "id": "cue-22",
+   "scene": "schedules_mask",
+   "from": 3948,
+   "to": 4140,
+   "start": 131.6,
+   "end": 138.0,
+   "file": "subs/video2/cue_22.png",
+   "text": "خط همسایگی، فاصلهٔ مربعی هر گره روی نقشه تا برنده را حساب می‌کند."
+  },
+  {
+   "id": "cue-23",
+   "scene": "schedules_mask",
+   "from": 4146,
+   "to": 4326,
+   "start": 138.2,
+   "end": 144.2,
+   "file": "subs/video2/cue_23.png",
+   "text": "گره‌هایی که فاصله‌شان کمتر یا مساوی r است True می‌شوند و به‌روزرسانی می‌شوند."
+  },
+  {
+   "id": "cue-24",
+   "scene": "schedules_mask",
+   "from": 4332,
+   "to": 4572,
+   "start": 144.4,
+   "end": 152.4,
+   "file": "subs/video2/cue_24.png",
+   "text": "چون r خطی کم می‌شود، در پایان فقط گره‌های بسیار نزدیک به برنده شریک می‌مانند."
+  },
+  {
+   "id": "cue-25",
+   "scene": "update",
+   "from": 4602,
+   "to": 4782,
+   "start": 153.4,
+   "end": 159.4,
+   "file": "subs/video2/cue_25.png",
+   "text": "خط به‌روزرسانی فقط سطرهایی را تغییر می‌دهد که همسایگی‌شان True شده است."
+  },
+  {
+   "id": "cue-26",
+   "scene": "update",
+   "from": 4788,
+   "to": 4968,
+   "start": 159.6,
+   "end": 165.6,
+   "file": "subs/video2/cue_26.png",
+   "text": "اپسیلون ضربدر x منهای وزن قبلی، همان رابطهٔ w به‌علاوهٔ اپسیلون ضربدر x منهای w است."
+  },
+  {
+   "id": "cue-27",
+   "scene": "update",
+   "from": 4974,
+   "to": 5160,
+   "start": 165.8,
+   "end": 172.0,
+   "file": "subs/video2/cue_27.png",
+   "text": "گره‌های بیرون ماسک وزن خود را نگه می‌دارند و حرکت نمی‌کنند."
+  },
+  {
+   "id": "cue-28",
+   "scene": "update",
+   "from": 5166,
+   "to": 5418,
+   "start": 172.2,
+   "end": 180.6,
+   "file": "subs/video2/cue_28.png",
+   "text": "سپس t یک واحد زیاد می‌شود و نمونهٔ تصادفی بعدی وارد حلقه می‌شود."
+  },
+  {
+   "id": "cue-29",
+   "scene": "train_result",
+   "from": 5442,
+   "to": 5622,
+   "start": 181.4,
+   "end": 187.4,
+   "file": "subs/video2/cue_29.png",
+   "text": "در پایان هر دوره می‌توان یک کپی از وزن‌ها را در snapshots ذخیره کرد."
+  },
+  {
+   "id": "cue-30",
+   "scene": "train_result",
+   "from": 5628,
+   "to": 5808,
+   "start": 187.6,
+   "end": 193.6,
+   "file": "subs/video2/cue_30.png",
+   "text": "زنجیره با حفظ ترتیب گره‌ها به شکل V خم شده است."
+  },
+  {
+   "id": "cue-31",
+   "scene": "train_result",
+   "from": 5814,
+   "to": 5982,
+   "start": 193.8,
+   "end": 199.4,
+   "file": "subs/video2/cue_31.png",
+   "text": "نتیجهٔ خام هنوز یک بخش کوتاه تاخورده نزدیک رأس دارد."
+  },
+  {
+   "id": "cue-32",
+   "scene": "train_result",
+   "from": 5988,
+   "to": 6132,
+   "start": 199.6,
+   "end": 204.4,
+   "file": "subs/video2/cue_32.png",
+   "text": "این خروجی واقعی الگوریتم است و دستی تغییر داده نشده است."
+  },
+  {
+   "id": "cue-33",
+   "scene": "wrap",
+   "from": 6162,
+   "to": 6312,
+   "start": 205.4,
+   "end": 210.4,
+   "file": "subs/video2/cue_33.png",
+   "text": "هر نماد معادلهٔ SOM یک خط مشخص در کد پایتون دارد."
+  },
+  {
+   "id": "cue-34",
+   "scene": "wrap",
+   "from": 6318,
+   "to": 6438,
+   "start": 210.6,
+   "end": 214.6,
+   "file": "subs/video2/cue_34.png",
+   "text": "انتخاب برنده، همسایگی و به‌روزرسانی همین سه بخش کد هستند."
+  }
+ ]
+}
