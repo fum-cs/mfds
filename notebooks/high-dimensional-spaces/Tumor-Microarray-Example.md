@@ -142,24 +142,24 @@ labels, for reasons unknown".
 
 ## What k-means cannot give here
 
-Two limits of the method show up sharply in this application:
+Two limitations of k-means are visible in this example:
 
-1. **No order inside a cluster.** K-means returns sets. The members of cluster 1
-   can only be listed alphabetically, which says nothing about which of them are
-   most alike; a reader who wants "these nine samples form a subgroup" gets no
-   help.
-2. **No nesting across $K$.** The solution for $K = 4$ need not refine the
-   solution for $K = 3$: clusters can be split, merged and reshuffled when $K$
-   changes. A table built for one $K$ cannot be extended when the number of
-   groups is revised, so every change of $K$ costs a new interpretation.
+1. **It does not order observations within a cluster.** Its output records cluster
+   membership, but it does not reveal whether a cluster contains smaller
+   subgroups or which members are most similar to one another.
+2. **Solutions for different values of $K$ are not nested.** The solution for
+   $K=4$ need not be obtained by splitting one cluster from the solution for
+   $K=3$; several clusters may be rearranged. Changing $K$ therefore usually
+   requires a fresh interpretation.
 
-Both are cured by the same change of report: **hierarchical clustering** returns
-a dendrogram, which orders the samples along a line and gives a nested family of
-partitions — one picture from which any number of clusters can be read off after
-seeing the structure. For a study like this one, where the number of groups is
-unknown and the ordering within a group is meaningful, the dendrogram is the more
-informative object; k-means is the cheaper summary. See
-[hierarchical clustering](Hierarchical-Clustering.ipynb).
+Hierarchical clustering provides a complementary view. It returns a dendrogram
+and a nested family of partitions, so several possible values of $K$ can be
+examined within one structure rather than treated as unrelated solutions. The
+left-to-right order of leaves is not unique, but the nested merge structure can
+reveal subgroups that a single k-means partition hides. The
+[hierarchical clustering page](Hierarchical-Clustering.ipynb) is therefore a
+useful companion, not an automatic cure: its conclusions still depend on the
+dissimilarity and linkage rule.
 
 ## Limits of the conclusion
 
