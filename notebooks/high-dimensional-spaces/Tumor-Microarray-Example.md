@@ -16,9 +16,12 @@ never sees the diagnosis — should be able to recover it**. That is the claim
 this example tests, and it is a stronger claim than "the samples form groups":
 it says the diagnosis is *contained in the measurements*.
 
-The experiment is small enough to follow by hand, and it is a good first case
-study because the algorithm is ordinary k-means; all the judgement is in how the
-output is read.
+This case study follows the introduction to hierarchical clustering and provides
+a contrasting example based on a single partition from k-means. The emphasis is
+not on a new algorithm, but on how the distance, the choice of $K$, and the
+interpretation of the resulting clusters shape the scientific conclusion. The
+next [proximity and dissimilarity page](Proximity-Matrices-and-Dissimilarity.ipynb)
+will generalise the distance choices introduced here.
 
 ## The data
 
@@ -40,21 +43,35 @@ sharp in a statistical sense.
 
 ## Deciding what "similar" means
 
-K-means needs a distance before it needs anything else, and on expression data
-the choice does more work than the algorithm:
+The meaning of "similar" must be specified before interpreting any cluster.
+For expression profiles, several choices are possible, but they are not
+interchangeable:
 
-* **Euclidean distance on raw values** is dominated by the genes with the largest
-  variance and by the overall brightness of the array.
-* **Correlation distance** ($1 - \rho$ between two profiles) compares *shape*
-  instead of level, and is the usual default for expression data, because a
-  sample can be brighter overall without being a different tissue.
-* **Standardizing each gene** (subtracting its mean, dividing by its standard
-  deviation across samples) puts all 6830 genes on the same footing and is what
-  makes "many small agreements" count as much as "one large one".
+* **Euclidean distance on raw values** responds to absolute expression levels
+  and can be dominated by genes with large variability or by overall array
+  intensity.
+* **Correlation dissimilarity** ($1-\rho$ between two profiles) compares the
+  shape of expression patterns rather than their overall level. It can be useful
+  when two samples may have different intensity levels but similar relative
+  expression patterns.
+* **Gene-wise standardisation** (subtracting each gene's mean across samples and
+  dividing by its standard deviation) changes the contribution of each gene.
+  It is a modelling choice, not a neutral correction: it gives low-variance genes
+  more relative influence and can amplify measurement noise.
 
-Whatever is chosen must be reported: two analyses of the same matrix with
-different distances are two different experiments, and they can disagree
-completely about which samples are neighbours.
+There is an important algorithmic distinction here. **Ordinary k-means minimises
+a squared-Euclidean objective**; it does not directly accept an arbitrary
+correlation-dissimilarity matrix. Correlation-based clustering can instead be
+performed with a method that accepts pairwise dissimilarities, such as
+hierarchical clustering or k-medoids, or with a suitable normalised
+representation and a spherical k-means variant. The k-means result discussed
+below should therefore be interpreted as a Euclidean-centroid partition, not
+as the result of optimising $1-\rho$.
+
+The preprocessing and dissimilarity must be reported because they define the
+geometry in which "nearby samples" are identified. The following page,
+[Proximity Matrices and Dissimilarity](Proximity-Matrices-and-Dissimilarity.ipynb),
+develops these choices more generally.
 
 ## Running k-means
 
@@ -160,8 +177,9 @@ informative object; k-means is the cheaper summary. See
 
 ## Summary
 
-* Clustering on expression profiles recovers tissue of origin well enough to be
-  useful, using no labels at all.
+* Clustering on expression profiles can reveal tissue-associated structure
+  without using the pathology labels, but three clusters do not reconstruct all
+  eleven diagnostic categories.
 * The interesting part of the result is the contingency table, not the clusters
   themselves: it exposes both the clean groups and the mixed ones.
 * A cluster that disagrees with a label is a hypothesis about the label, to be
