@@ -1,0 +1,637 @@
+{
+ "key": "video1",
+ "comp": "HcFundamentals",
+ "filename": "01-hierarchical-clustering",
+ "title_en": "Hierarchical Clustering",
+ "fps": 30,
+ "totalSeconds": 290.6,
+ "durationInFrames": 8718,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0.0,
+   "end": 15.22,
+   "from": 0,
+   "to": 457,
+   "slide": [
+    "Hierarchical Clustering",
+    "Nested partitions and dendrograms"
+   ]
+  },
+  {
+   "id": "motivation",
+   "start": 15.22,
+   "end": 36.8,
+   "from": 457,
+   "to": 1104,
+   "slide": [
+    "Why hierarchy?",
+    "One partition can hide structure; a dendrogram shows a family"
+   ]
+  },
+  {
+   "id": "agglomerative",
+   "start": 36.8,
+   "end": 55.62,
+   "from": 1104,
+   "to": 1669,
+   "slide": [
+    "Agglomerative (bottom-up)",
+    "N singletons -> N-1 merges -> one cluster"
+   ]
+  },
+  {
+   "id": "divisive",
+   "start": 55.62,
+   "end": 76.12,
+   "from": 1669,
+   "to": 2284,
+   "slide": [
+    "Divisive (top-down)",
+    "One cluster -> repeated splits"
+   ]
+  },
+  {
+   "id": "dendrogram",
+   "start": 76.12,
+   "end": 99.9,
+   "from": 2284,
+   "to": 2997,
+   "slide": [
+    "Reading a dendrogram",
+    "Leaves, merges, heights, horizontal cuts"
+   ]
+  },
+  {
+   "id": "linkage",
+   "start": 99.9,
+   "end": 131.6,
+   "from": 2997,
+   "to": 3948,
+   "slide": [
+    "Linkage criteria",
+    "Single, complete, group average"
+   ]
+  },
+  {
+   "id": "bridge",
+   "start": 131.6,
+   "end": 152.34,
+   "from": 3948,
+   "to": 4570,
+   "slide": [
+    "Compare linkages on one data set",
+    "Three groups plus a bridge"
+   ]
+  },
+  {
+   "id": "invariance",
+   "start": 152.34,
+   "end": 168.88,
+   "from": 4570,
+   "to": 5066,
+   "slide": [
+    "Scale invariance",
+    "Single and complete: yes; group average: not always"
+   ]
+  },
+  {
+   "id": "macnaughton",
+   "start": 168.88,
+   "end": 193.98,
+   "from": 5066,
+   "to": 5819,
+   "slide": [
+    "Macnaughton-Smith divisive",
+    "A nested top-down split"
+   ]
+  },
+  {
+   "id": "images_intro",
+   "start": 193.98,
+   "end": 201.8,
+   "from": 5819,
+   "to": 6054,
+   "slide": [
+    "Applied example: images",
+    "Nine photographs, no labels"
+   ]
+  },
+  {
+   "id": "images_features",
+   "start": 201.8,
+   "end": 217.54,
+   "from": 6054,
+   "to": 6526,
+   "slide": [
+    "Feature representation",
+    "Mean CIELAB colour per image"
+   ]
+  },
+  {
+   "id": "images_ward",
+   "start": 217.54,
+   "end": 241.12,
+   "from": 6526,
+   "to": 7234,
+   "slide": [
+    "Ward dendrogram of images",
+    "Cut at three clusters recovers the series"
+   ]
+  },
+  {
+   "id": "tumor",
+   "start": 241.12,
+   "end": 263.3,
+   "from": 7234,
+   "to": 7899,
+   "slide": [
+    "Tumour microarray connection",
+    "Nested family when K is uncertain"
+   ]
+  },
+  {
+   "id": "summary",
+   "start": 263.3,
+   "end": 290.6,
+   "from": 7899,
+   "to": 8718,
+   "slide": [
+    "Summary",
+    "N-1 merges; dendrogram; cuts choose K"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 28,
+   "to": 228,
+   "start": 0.95,
+   "end": 7.61,
+   "file": "subs/video1/cue_01.png",
+   "text": "خوشه‌بندی سلسله‌مراتبی یک دنبالهٔ تو در تو از افرازها می‌سازد."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 240,
+   "to": 434,
+   "start": 7.99,
+   "end": 14.46,
+   "file": "subs/video1/cue_02.png",
+   "text": "و آن را به‌صورت دندروگرام نمایش می‌دهد."
+  },
+  {
+   "id": "cue-03",
+   "scene": "motivation",
+   "from": 463,
+   "to": 586,
+   "start": 15.44,
+   "end": 19.54,
+   "file": "subs/video1/cue_03.png",
+   "text": "وقتی تعداد گروه‌ها از پیش مشخص نیست، یک افراز واحد می‌تواند ساختار را پنهان کند."
+  },
+  {
+   "id": "cue-04",
+   "scene": "motivation",
+   "from": 589,
+   "to": 748,
+   "start": 19.64,
+   "end": 24.93,
+   "file": "subs/video1/cue_04.png",
+   "text": "خوشه‌بندی سلسله‌مراتبی یک خانوادهٔ تو در تو از افرازها می‌سازد."
+  },
+  {
+   "id": "cue-05",
+   "scene": "motivation",
+   "from": 751,
+   "to": 910,
+   "start": 25.04,
+   "end": 30.33,
+   "file": "subs/video1/cue_05.png",
+   "text": "پس تحلیل‌گر چند مقدار مختلف K را بدون اجرای دوباره بررسی می‌کند."
+  },
+  {
+   "id": "cue-06",
+   "scene": "motivation",
+   "from": 913,
+   "to": 1097,
+   "start": 30.43,
+   "end": 36.58,
+   "file": "subs/video1/cue_06.png",
+   "text": "دندروگرام کل این خانواده را یک‌جا نشان می‌دهد."
+  },
+  {
+   "id": "cue-07",
+   "scene": "agglomerative",
+   "from": 1109,
+   "to": 1229,
+   "start": 36.97,
+   "end": 40.98,
+   "file": "subs/video1/cue_07.png",
+   "text": "خوشه‌بندی تجمعی یک روش پایین به بالا است."
+  },
+  {
+   "id": "cue-08",
+   "scene": "agglomerative",
+   "from": 1232,
+   "to": 1355,
+   "start": 41.07,
+   "end": 45.16,
+   "file": "subs/video1/cue_08.png",
+   "text": "با N خوشهٔ تک‌عضوی شروع می‌کند."
+  },
+  {
+   "id": "cue-09",
+   "scene": "agglomerative",
+   "from": 1358,
+   "to": 1480,
+   "start": 45.25,
+   "end": 49.35,
+   "file": "subs/video1/cue_09.png",
+   "text": "در هر مرحله دو خوشهٔ نزدیک‌ترین را ادغام می‌کند."
+  },
+  {
+   "id": "cue-10",
+   "scene": "agglomerative",
+   "from": 1483,
+   "to": 1664,
+   "start": 49.43,
+   "end": 55.45,
+   "file": "subs/video1/cue_10.png",
+   "text": "پس از N منهای یک ادغام همهٔ مشاهده‌ها در یک خوشه‌اند."
+  },
+  {
+   "id": "cue-11",
+   "scene": "divisive",
+   "from": 1677,
+   "to": 1874,
+   "start": 55.89,
+   "end": 62.45,
+   "file": "subs/video1/cue_11.png",
+   "text": "خوشه‌بندی تقسیمی برعکس کار می‌کند: بالا به پایین."
+  },
+  {
+   "id": "cue-12",
+   "scene": "divisive",
+   "from": 1878,
+   "to": 2079,
+   "start": 62.59,
+   "end": 69.29,
+   "file": "subs/video1/cue_12.png",
+   "text": "با یک خوشهٔ حاوی همهٔ مشاهده‌ها شروع می‌کند."
+  },
+  {
+   "id": "cue-13",
+   "scene": "divisive",
+   "from": 2083,
+   "to": 2276,
+   "start": 69.42,
+   "end": 75.85,
+   "file": "subs/video1/cue_13.png",
+   "text": "در هر مرحله یک خوشه را به دو خوشه تقسیم می‌کند."
+  },
+  {
+   "id": "cue-14",
+   "scene": "dendrogram",
+   "from": 2291,
+   "to": 2462,
+   "start": 76.36,
+   "end": 82.06,
+   "file": "subs/video1/cue_14.png",
+   "text": "در دندروگرام، برگ‌ها مشاهده‌ها و گره‌های داخلی ادغام‌ها هستند."
+  },
+  {
+   "id": "cue-15",
+   "scene": "dendrogram",
+   "from": 2465,
+   "to": 2640,
+   "start": 82.18,
+   "end": 88.01,
+   "file": "subs/video1/cue_15.png",
+   "text": "ارتفاع یک گره ناهمسانی ادغام دو فرزندش است."
+  },
+  {
+   "id": "cue-16",
+   "scene": "dendrogram",
+   "from": 2644,
+   "to": 2819,
+   "start": 88.13,
+   "end": 93.96,
+   "file": "subs/video1/cue_16.png",
+   "text": "یک برش افقی یک افراز می‌دهد."
+  },
+  {
+   "id": "cue-17",
+   "scene": "dendrogram",
+   "from": 2822,
+   "to": 2990,
+   "start": 94.07,
+   "end": 99.66,
+   "file": "subs/video1/cue_17.png",
+   "text": "برش پایین‌تر خوشه‌های بیشتر و کوچک‌تر می‌دهد."
+  },
+  {
+   "id": "cue-18",
+   "scene": "linkage",
+   "from": 3004,
+   "to": 3187,
+   "start": 100.15,
+   "end": 106.24,
+   "file": "subs/video1/cue_18.png",
+   "text": "پیوند تک از کمترین ناهمسانی بین‌خوشه‌ای استفاده می‌کند."
+  },
+  {
+   "id": "cue-19",
+   "scene": "linkage",
+   "from": 3191,
+   "to": 3377,
+   "start": 106.37,
+   "end": 112.58,
+   "file": "subs/video1/cue_19.png",
+   "text": "پیوند کامل از بیشترین ناهمسانی استفاده می‌کند."
+  },
+  {
+   "id": "cue-20",
+   "scene": "linkage",
+   "from": 3381,
+   "to": 3568,
+   "start": 112.71,
+   "end": 118.92,
+   "file": "subs/video1/cue_20.png",
+   "text": "پیوند میانگین گروهی میانگین همهٔ ناهمسانی‌ها را می‌گیرد."
+  },
+  {
+   "id": "cue-21",
+   "scene": "linkage",
+   "from": 3572,
+   "to": 3758,
+   "start": 119.05,
+   "end": 125.26,
+   "file": "subs/video1/cue_21.png",
+   "text": "پیوند تک می‌تواند گروه‌ها را زنجیر کند."
+  },
+  {
+   "id": "cue-22",
+   "scene": "linkage",
+   "from": 3762,
+   "to": 3940,
+   "start": 125.39,
+   "end": 131.35,
+   "file": "subs/video1/cue_22.png",
+   "text": "پیوند کامل خوشه‌های فشرده را ترجیح می‌دهد."
+  },
+  {
+   "id": "cue-23",
+   "scene": "bridge",
+   "from": 3953,
+   "to": 4086,
+   "start": 131.78,
+   "end": 136.21,
+   "file": "subs/video1/cue_23.png",
+   "text": "همان داده برای هر سه پیوند: سه گروه فشرده به‌علاوهٔ یک پل."
+  },
+  {
+   "id": "cue-24",
+   "scene": "bridge",
+   "from": 4089,
+   "to": 4225,
+   "start": 136.3,
+   "end": 140.82,
+   "file": "subs/video1/cue_24.png",
+   "text": "پیوند تک پل را زود ادغام می‌کند."
+  },
+  {
+   "id": "cue-25",
+   "scene": "bridge",
+   "from": 4227,
+   "to": 4363,
+   "start": 140.91,
+   "end": 145.43,
+   "file": "subs/video1/cue_25.png",
+   "text": "پیوند کامل و میانگین گروهی در برابر زنجیره‌سازی مقاوم‌اند."
+  },
+  {
+   "id": "cue-26",
+   "scene": "bridge",
+   "from": 4366,
+   "to": 4565,
+   "start": 145.52,
+   "end": 152.16,
+   "file": "subs/video1/cue_26.png",
+   "text": "گروه‌های فشرده را جدا نگه می‌دارند."
+  },
+  {
+   "id": "cue-27",
+   "scene": "invariance",
+   "from": 4578,
+   "to": 4769,
+   "start": 152.6,
+   "end": 158.96,
+   "file": "subs/video1/cue_27.png",
+   "text": "پیوند تک و کامل فقط به ترتیب ناهمسانی‌ها وابسته‌اند."
+  },
+  {
+   "id": "cue-28",
+   "scene": "invariance",
+   "from": 4773,
+   "to": 4967,
+   "start": 159.09,
+   "end": 165.57,
+   "file": "subs/video1/cue_28.png",
+   "text": "یک تبدیل یکنواخت اکید ترتیب ادغام آن‌ها را حفظ می‌کند."
+  },
+  {
+   "id": "cue-29",
+   "scene": "invariance",
+   "from": 4971,
+   "to": 5059,
+   "start": 165.7,
+   "end": 168.62,
+   "file": "subs/video1/cue_29.png",
+   "text": "میانگین گروهی این ویژگی را ندارد."
+  },
+  {
+   "id": "cue-30",
+   "scene": "macnaughton",
+   "from": 5076,
+   "to": 5318,
+   "start": 169.21,
+   "end": 177.25,
+   "file": "subs/video1/cue_30.png",
+   "text": "الگوریتم تقسیمی مک‌ناتن–اسمیت وابستگی به مقداردهی اولیه را حذف می‌کند."
+  },
+  {
+   "id": "cue-31",
+   "scene": "macnaughton",
+   "from": 5322,
+   "to": 5568,
+   "start": 177.41,
+   "end": 185.61,
+   "file": "subs/video1/cue_31.png",
+   "text": "دورترین مشاهده را انتخاب و گروه جدید را با آن شروع می‌کند."
+  },
+  {
+   "id": "cue-32",
+   "scene": "macnaughton",
+   "from": 5573,
+   "to": 5810,
+   "start": 185.78,
+   "end": 193.65,
+   "file": "subs/video1/cue_32.png",
+   "text": "نتیجه به‌ساختار تو در تو است."
+  },
+  {
+   "id": "cue-33",
+   "scene": "images_intro",
+   "from": 5824,
+   "to": 5937,
+   "start": 194.14,
+   "end": 197.89,
+   "file": "subs/video1/cue_33.png",
+   "text": "حالا یک کاربرد: نه عکس، سه گل، سه اقیانوس، سه ببر."
+  },
+  {
+   "id": "cue-34",
+   "scene": "images_intro",
+   "from": 5939,
+   "to": 6049,
+   "start": 197.97,
+   "end": 201.64,
+   "file": "subs/video1/cue_34.png",
+   "text": "هدف بازیابی سه گروه فقط از روی پیکسل‌ها، بدون برچسب."
+  },
+  {
+   "id": "cue-35",
+   "scene": "images_features",
+   "from": 6060,
+   "to": 6212,
+   "start": 202.01,
+   "end": 207.05,
+   "file": "subs/video1/cue_35.png",
+   "text": "هر عکس به یک بردار ویژگی تبدیل می‌شود."
+  },
+  {
+   "id": "cue-36",
+   "scene": "images_features",
+   "from": 6214,
+   "to": 6369,
+   "start": 207.15,
+   "end": 212.29,
+   "file": "subs/video1/cue_36.png",
+   "text": "عکس به CIELAB تبدیل می‌شود و بردار میانگین رنگ استفاده می‌شود."
+  },
+  {
+   "id": "cue-37",
+   "scene": "images_features",
+   "from": 6372,
+   "to": 6520,
+   "start": 212.4,
+   "end": 217.33,
+   "file": "subs/video1/cue_37.png",
+   "text": "نام فایل‌ها هرگز به‌عنوان ویژگی استفاده نمی‌شوند."
+  },
+  {
+   "id": "cue-38",
+   "scene": "images_ward",
+   "from": 6533,
+   "to": 6703,
+   "start": 217.78,
+   "end": 223.44,
+   "file": "subs/video1/cue_38.png",
+   "text": "پیوند وارد بر این نه بردار ویژگی اعمال می‌شود."
+  },
+  {
+   "id": "cue-39",
+   "scene": "images_ward",
+   "from": 6706,
+   "to": 6880,
+   "start": 223.55,
+   "end": 229.33,
+   "file": "subs/video1/cue_39.png",
+   "text": "خوشه‌ها را بر اساس کمترین افزایش در مجموع مربعات درون‌خوشه‌ای ادغام می‌کند."
+  },
+  {
+   "id": "cue-40",
+   "scene": "images_ward",
+   "from": 6884,
+   "to": 7057,
+   "start": 229.45,
+   "end": 235.22,
+   "file": "subs/video1/cue_40.png",
+   "text": "دندروگرام تاریخچهٔ ادغام‌ها را نشان می‌دهد."
+  },
+  {
+   "id": "cue-41",
+   "scene": "images_ward",
+   "from": 7060,
+   "to": 7226,
+   "start": 235.34,
+   "end": 240.88,
+   "file": "subs/video1/cue_41.png",
+   "text": "برش در سه خوشه هر سه دسته را دقیقاً بازیابی می‌کند."
+  },
+  {
+   "id": "cue-42",
+   "scene": "tumor",
+   "from": 7244,
+   "to": 7500,
+   "start": 241.47,
+   "end": 249.99,
+   "file": "subs/video1/cue_42.png",
+   "text": "در دادهٔ ریزآرایهٔ تومور، تعداد گروه‌ها اغلب نامشخص است."
+  },
+  {
+   "id": "cue-43",
+   "scene": "tumor",
+   "from": 7505,
+   "to": 7766,
+   "start": 250.17,
+   "end": 258.86,
+   "file": "subs/video1/cue_43.png",
+   "text": "K-means با Kهای مختلف یک خانوادهٔ تو در تو نمی‌دهد."
+  },
+  {
+   "id": "cue-44",
+   "scene": "tumor",
+   "from": 7771,
+   "to": 7888,
+   "start": 259.04,
+   "end": 262.95,
+   "file": "subs/video1/cue_44.png",
+   "text": "دندروگرام یک خانوادهٔ تو در تو فراهم می‌کند."
+  },
+  {
+   "id": "cue-45",
+   "scene": "summary",
+   "from": 7910,
+   "to": 8172,
+   "start": 263.66,
+   "end": 272.4,
+   "file": "subs/video1/cue_45.png",
+   "text": "خوشه‌بندی تجمعی N منهای یک ادغام انجام می‌دهد."
+  },
+  {
+   "id": "cue-46",
+   "scene": "summary",
+   "from": 8177,
+   "to": 8445,
+   "start": 272.58,
+   "end": 281.5,
+   "file": "subs/video1/cue_46.png",
+   "text": "دندروگرام به‌خاطر یکنواختی ارتفاع‌های ادغام خوانا است."
+  },
+  {
+   "id": "cue-47",
+   "scene": "summary",
+   "from": 8450,
+   "to": 8707,
+   "start": 281.68,
+   "end": 290.24,
+   "file": "subs/video1/cue_47.png",
+   "text": "خوشه‌بندی سلسله‌مراتبی یک خانوادهٔ تو در تو می‌دهد."
+  }
+ ]
+}
