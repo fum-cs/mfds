@@ -1,0 +1,385 @@
+{
+ "key": "video1",
+ "comp": "SpFundamentals",
+ "filename": "01-spectral-clustering-fa",
+ "title_en": "Spectral Clustering: From Graphs to Eigenvectors",
+ "fps": 30,
+ "totalSeconds": 362.09,
+ "durationInFrames": 10863,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0.0,
+   "end": 24.26,
+   "from": 0,
+   "to": 728,
+   "slide": [
+    "Spectral Clustering: From Graphs to Eigenvectors",
+    "خوشه‌بندی طیفی: از گراف تا بردارهای ویژه"
+   ]
+  },
+  {
+   "id": "motivation",
+   "start": 24.26,
+   "end": 53.16,
+   "from": 728,
+   "to": 1595,
+   "slide": [
+    "Motivation: K-means fails on rings",
+    "انگیزه: شکست K-means روی حلقه‌ها"
+   ]
+  },
+  {
+   "id": "graph",
+   "start": 53.16,
+   "end": 82.22,
+   "from": 1595,
+   "to": 2467,
+   "slide": [
+    "Similarity graph construction",
+    "ساخت گراف شباهت"
+   ]
+  },
+  {
+   "id": "laplacian",
+   "start": 82.22,
+   "end": 112.32,
+   "from": 2467,
+   "to": 3370,
+   "slide": [
+    "Adjacency, degree, Laplacian",
+    "ماتریس‌های مجاورت، درجه، لاپلاسین"
+   ]
+  },
+  {
+   "id": "eigenvectors",
+   "start": 112.32,
+   "end": 140.62,
+   "from": 3370,
+   "to": 4219,
+   "slide": [
+    "Eigenvectors and components",
+    "بردارهای ویژه و مؤلفه‌ها"
+   ]
+  },
+  {
+   "id": "cuts",
+   "start": 140.62,
+   "end": 167.8,
+   "from": 4219,
+   "to": 5034,
+   "slide": [
+    "Graph cuts and normalization",
+    "برش گراف و نرمال‌سازی"
+   ]
+  },
+  {
+   "id": "relaxation",
+   "start": 167.8,
+   "end": 209.3,
+   "from": 5034,
+   "to": 6279,
+   "slide": [
+    "From cuts to eigenproblem",
+    "از برش به مسئلهٔ ویژه"
+   ]
+  },
+  {
+   "id": "algorithm",
+   "start": 209.3,
+   "end": 240.8,
+   "from": 6279,
+   "to": 7224,
+   "slide": [
+    "The NJW algorithm",
+    "الگوریتم Ng–Jordan–Weiss"
+   ]
+  },
+  {
+   "id": "rings",
+   "start": 240.8,
+   "end": 271.38,
+   "from": 7224,
+   "to": 8141,
+   "slide": [
+    "Three concentric rings experiment",
+    "آزمایش سه حلقهٔ هم‌مرکز"
+   ]
+  },
+  {
+   "id": "sensitivity",
+   "start": 271.38,
+   "end": 299.04,
+   "from": 8141,
+   "to": 8971,
+   "slide": [
+    "Sensitivity to graph construction",
+    "حساسیت به ساخت گراف"
+   ]
+  },
+  {
+   "id": "image",
+   "start": 299.04,
+   "end": 333.51,
+   "from": 8971,
+   "to": 10005,
+   "slide": [
+    "Application: image segmentation",
+    "کاربرد: قطعه‌بندی تصویر"
+   ]
+  },
+  {
+   "id": "summary",
+   "start": 333.51,
+   "end": 362.09,
+   "from": 10005,
+   "to": 10863,
+   "slide": [
+    "Summary",
+    "خلاصه"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 36,
+   "to": 328,
+   "start": 1.21,
+   "end": 10.92,
+   "file": "subs/video1/cue_01.png",
+   "text": "خوشه‌بندی طیفی روابط محلی را به گراف وزن‌دار تبدیل می‌کند."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 346,
+   "to": 655,
+   "start": 11.52,
+   "end": 21.83,
+   "file": "subs/video1/cue_02.png",
+   "text": "ایده را از ابتدا می‌سازیم."
+  },
+  {
+   "id": "cue-03",
+   "scene": "motivation",
+   "from": 749,
+   "to": 1075,
+   "start": 24.98,
+   "end": 35.82,
+   "file": "subs/video1/cue_03.png",
+   "text": "K-means سلول‌های محدب می‌سازد و حلقه را نمی‌یابد."
+  },
+  {
+   "id": "cue-04",
+   "scene": "motivation",
+   "from": 1096,
+   "to": 1508,
+   "start": 36.54,
+   "end": 50.27,
+   "file": "subs/video1/cue_04.png",
+   "text": "نمایش را پیش از خوشه‌بندی تغییر می‌دهیم."
+  },
+  {
+   "id": "cue-05",
+   "scene": "graph",
+   "from": 1617,
+   "to": 1987,
+   "start": 53.89,
+   "end": 66.24,
+   "file": "subs/video1/cue_05.png",
+   "text": "هر مشاهده یک رأس است و یال‌ها شباهت را نشان می‌دهند."
+  },
+  {
+   "id": "cue-06",
+   "scene": "graph",
+   "from": 2009,
+   "to": 2379,
+   "start": 66.96,
+   "end": 79.31,
+   "file": "subs/video1/cue_06.png",
+   "text": "گراف kNN متقارن با قاعدهٔ اجتماع."
+  },
+  {
+   "id": "cue-07",
+   "scene": "laplacian",
+   "from": 2489,
+   "to": 2873,
+   "start": 82.97,
+   "end": 95.77,
+   "file": "subs/video1/cue_07.png",
+   "text": "L = G - W و هویت فرم درجه‌دوم."
+  },
+  {
+   "id": "cue-08",
+   "scene": "laplacian",
+   "from": 2896,
+   "to": 3279,
+   "start": 96.52,
+   "end": 109.31,
+   "file": "subs/video1/cue_08.png",
+   "text": "رأس‌های متصل باید مقادیر نزدیک بگیرند."
+  },
+  {
+   "id": "cue-09",
+   "scene": "eigenvectors",
+   "from": 3391,
+   "to": 3752,
+   "start": 113.03,
+   "end": 125.05,
+   "file": "subs/video1/cue_09.png",
+   "text": "تعداد مقدارهای ویژهٔ صفر برابر مؤلفه‌هاست."
+  },
+  {
+   "id": "cue-10",
+   "scene": "eigenvectors",
+   "from": 3773,
+   "to": 4134,
+   "start": 125.76,
+   "end": 137.79,
+   "file": "subs/video1/cue_10.png",
+   "text": "بردار ویژهٔ دوم کم‌نوسان‌ترین جهت است."
+  },
+  {
+   "id": "cue-11",
+   "scene": "cuts",
+   "from": 4239,
+   "to": 4586,
+   "start": 141.3,
+   "end": 152.85,
+   "file": "subs/video1/cue_11.png",
+   "text": "mincut حالت تهی دارد و یک outlier را جدا می‌کند."
+  },
+  {
+   "id": "cue-12",
+   "scene": "cuts",
+   "from": 4606,
+   "to": 4952,
+   "start": 153.53,
+   "end": 165.08,
+   "file": "subs/video1/cue_12.png",
+   "text": "Ncut با حجم نرمال می‌کند."
+  },
+  {
+   "id": "cue-13",
+   "scene": "relaxation",
+   "from": 5065,
+   "to": 5594,
+   "start": 168.84,
+   "end": 186.48,
+   "file": "subs/video1/cue_13.png",
+   "text": "کدگذاری افراز و آرام‌سازی به مسئلهٔ ویژه."
+  },
+  {
+   "id": "cue-14",
+   "scene": "relaxation",
+   "from": 5625,
+   "to": 6154,
+   "start": 187.51,
+   "end": 205.15,
+   "file": "subs/video1/cue_14.png",
+   "text": "L f = λ G f و لاپلاسین متقارن نرمال‌شده."
+  },
+  {
+   "id": "cue-15",
+   "scene": "algorithm",
+   "from": 6303,
+   "to": 6704,
+   "start": 210.09,
+   "end": 223.48,
+   "file": "subs/video1/cue_15.png",
+   "text": "گراف، درجه، لاپلاسین، بردارهای ویژه، Y."
+  },
+  {
+   "id": "cue-16",
+   "scene": "algorithm",
+   "from": 6728,
+   "to": 7130,
+   "start": 224.26,
+   "end": 237.65,
+   "file": "subs/video1/cue_16.png",
+   "text": "نرمال‌سازی سطرها و K-means روی تعبیه."
+  },
+  {
+   "id": "cue-17",
+   "scene": "rings",
+   "from": 7247,
+   "to": 7637,
+   "start": 241.56,
+   "end": 254.56,
+   "file": "subs/video1/cue_17.png",
+   "text": "۴۵۰ نقطه، سه حلقه، k=10."
+  },
+  {
+   "id": "cue-18",
+   "scene": "rings",
+   "from": 7660,
+   "to": 8050,
+   "start": 255.33,
+   "end": 268.32,
+   "file": "subs/video1/cue_18.png",
+   "text": "با سه مختصات ARI برابر ۱٫۰۰ می‌شود."
+  },
+  {
+   "id": "cue-19",
+   "scene": "sensitivity",
+   "from": 8162,
+   "to": 8515,
+   "start": 272.07,
+   "end": 283.83,
+   "file": "subs/video1/cue_19.png",
+   "text": "k کوچک جزایر می‌سازد؛ k بزرگ محلی‌بودن را می‌کشد."
+  },
+  {
+   "id": "cue-20",
+   "scene": "sensitivity",
+   "from": 8536,
+   "to": 8888,
+   "start": 284.52,
+   "end": 296.27,
+   "file": "subs/video1/cue_20.png",
+   "text": "بازهٔ مفید k به c بستگی دارد."
+  },
+  {
+   "id": "cue-21",
+   "scene": "image",
+   "from": 8997,
+   "to": 9436,
+   "start": 299.9,
+   "end": 314.55,
+   "file": "subs/video1/cue_21.png",
+   "text": "هر پیکسل یک رأس؛ ویژگی مکان و رنگ."
+  },
+  {
+   "id": "cue-22",
+   "scene": "image",
+   "from": 9462,
+   "to": 9902,
+   "start": 315.41,
+   "end": 330.06,
+   "file": "subs/video1/cue_22.png",
+   "text": "خوشه‌بندی طیفی بافت را از استروما جدا می‌کند."
+  },
+  {
+   "id": "cue-23",
+   "scene": "summary",
+   "from": 10027,
+   "to": 10391,
+   "start": 334.22,
+   "end": 346.37,
+   "file": "subs/video1/cue_23.png",
+   "text": "خط لوله: داده به گراف به لاپلاسین به بردارهای ویژه به تعبیه به K-means."
+  },
+  {
+   "id": "cue-24",
+   "scene": "summary",
+   "from": 10413,
+   "to": 10777,
+   "start": 347.09,
+   "end": 359.23,
+   "file": "subs/video1/cue_24.png",
+   "text": "سه درس کلیدی."
+  }
+ ]
+}
