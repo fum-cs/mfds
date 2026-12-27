@@ -1,0 +1,383 @@
+{
+ "key": "video1",
+ "comp": "DbFundamentals",
+ "filename": "01-dbscan-density-based-clustering-fa",
+ "title_en": "DBSCAN: Density-Based Clustering with Noise Detection",
+ "fps": 30,
+ "totalSeconds": 263.1,
+ "durationInFrames": 7893,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0.0,
+   "end": 16.58,
+   "from": 0,
+   "to": 497,
+   "slide": [
+    "DBSCAN: Density-Based Clustering with Noise Detection",
+    "Density-based clustering with noise detection"
+   ]
+  },
+  {
+   "id": "motivation",
+   "start": 16.58,
+   "end": 35.48,
+   "from": 497,
+   "to": 1064,
+   "slide": [
+    "Motivation: non-convex clusters",
+    "Why K-means fails and DBSCAN succeeds"
+   ]
+  },
+  {
+   "id": "neighborhood",
+   "start": 35.48,
+   "end": 61.22,
+   "from": 1064,
+   "to": 1837,
+   "slide": [
+    "Density and point types",
+    "eps, min_samples, core / border / noise"
+   ]
+  },
+  {
+   "id": "reachability",
+   "start": 61.22,
+   "end": 99.29,
+   "from": 1837,
+   "to": 2979,
+   "slide": [
+    "Density-based definitions",
+    "Directly, reachable, connected"
+   ]
+  },
+  {
+   "id": "algorithm",
+   "start": 99.29,
+   "end": 136.04,
+   "from": 2979,
+   "to": 4081,
+   "slide": [
+    "The DBSCAN algorithm",
+    "A single sweep with BFS expansion"
+   ]
+  },
+  {
+   "id": "parameters",
+   "start": 136.04,
+   "end": 167.3,
+   "from": 4081,
+   "to": 5019,
+   "slide": [
+    "Parameter selection",
+    "eps, min_samples, k-distance plot"
+   ]
+  },
+  {
+   "id": "variable_density",
+   "start": 167.3,
+   "end": 196.48,
+   "from": 5019,
+   "to": 5894,
+   "slide": [
+    "The different-density limitation",
+    "One global threshold is not enough"
+   ]
+  },
+  {
+   "id": "optics",
+   "start": 196.48,
+   "end": 215.62,
+   "from": 5894,
+   "to": 6469,
+   "slide": [
+    "OPTICS",
+    "Ordering and reachability across densities"
+   ]
+  },
+  {
+   "id": "hdbscan",
+   "start": 215.62,
+   "end": 237.0,
+   "from": 6469,
+   "to": 7110,
+   "slide": [
+    "HDBSCAN",
+    "Hierarchical density and cluster stability"
+   ]
+  },
+  {
+   "id": "summary",
+   "start": 237.0,
+   "end": 263.1,
+   "from": 7110,
+   "to": 7893,
+   "slide": [
+    "Summary",
+    "DBSCAN, OPTICS, and HDBSCAN compared"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 25,
+   "to": 224,
+   "start": 0.83,
+   "end": 7.46,
+   "file": "subs/video1/cue_01.png",
+   "text": "DBSCAN خوشه‌بندی چگالی‌مبنا با تشخیص نویز را معرفی می‌کند."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 236,
+   "to": 472,
+   "start": 7.88,
+   "end": 15.75,
+   "file": "subs/video1/cue_02.png",
+   "text": "تعاریف، الگوریتم، پارامترها و محدودیت‌ها را می‌آموزیم."
+  },
+  {
+   "id": "cue-03",
+   "scene": "motivation",
+   "from": 509,
+   "to": 634,
+   "start": 16.96,
+   "end": 21.12,
+   "file": "subs/video1/cue_03.png",
+   "text": "K-means با مراکز کار می‌کند و نمی‌تواند هلال را دنبال کند."
+  },
+  {
+   "id": "cue-04",
+   "scene": "motivation",
+   "from": 639,
+   "to": 792,
+   "start": 21.3,
+   "end": 26.41,
+   "file": "subs/video1/cue_04.png",
+   "text": "DBSCAN فقط همسایگی کافی را بررسی می‌کند."
+  },
+  {
+   "id": "cue-05",
+   "scene": "motivation",
+   "from": 798,
+   "to": 1042,
+   "start": 26.6,
+   "end": 34.72,
+   "file": "subs/video1/cue_05.png",
+   "text": "روی دو هلال، هر دو خوشه بازیابی می‌شوند."
+  },
+  {
+   "id": "cue-06",
+   "scene": "neighborhood",
+   "from": 1077,
+   "to": 1296,
+   "start": 35.91,
+   "end": 43.2,
+   "file": "subs/video1/cue_06.png",
+   "text": "eps شعاع همسایگی و min_samples حداقل تعداد نقاط است."
+  },
+  {
+   "id": "cue-07",
+   "scene": "neighborhood",
+   "from": 1303,
+   "to": 1553,
+   "start": 43.42,
+   "end": 51.78,
+   "file": "subs/video1/cue_07.png",
+   "text": "نقطهٔ هسته‌ای حداقل min_samples همسایه در گوی eps دارد."
+  },
+  {
+   "id": "cue-08",
+   "scene": "neighborhood",
+   "from": 1560,
+   "to": 1811,
+   "start": 52.0,
+   "end": 60.36,
+   "file": "subs/video1/cue_08.png",
+   "text": "نقطهٔ مرزی به خوشه می‌پیوندد ولی گسترش نمی‌دهد."
+  },
+  {
+   "id": "cue-09",
+   "scene": "reachability",
+   "from": 1856,
+   "to": 2217,
+   "start": 61.85,
+   "end": 73.91,
+   "file": "subs/video1/cue_09.png",
+   "text": "دسترس‌پذیری مستقیم یک گام از نقطهٔ هسته‌ای است."
+  },
+  {
+   "id": "cue-10",
+   "scene": "reachability",
+   "from": 2227,
+   "to": 2598,
+   "start": 74.23,
+   "end": 86.6,
+   "file": "subs/video1/cue_10.png",
+   "text": "دسترس‌پذیری بستار تراگذری این گام‌هاست."
+  },
+  {
+   "id": "cue-11",
+   "scene": "reachability",
+   "from": 2608,
+   "to": 2941,
+   "start": 86.92,
+   "end": 98.02,
+   "file": "subs/video1/cue_11.png",
+   "text": "خوشه مجموعهٔ بیشینهٔ نقاط همبند است."
+  },
+  {
+   "id": "cue-12",
+   "scene": "algorithm",
+   "from": 2995,
+   "to": 3325,
+   "start": 99.82,
+   "end": 110.84,
+   "file": "subs/video1/cue_12.png",
+   "text": "DBSCAN یک بار نقاط را جارو می‌کند."
+  },
+  {
+   "id": "cue-13",
+   "scene": "algorithm",
+   "from": 3333,
+   "to": 3735,
+   "start": 111.1,
+   "end": 124.49,
+   "file": "subs/video1/cue_13.png",
+   "text": "نقطهٔ هسته‌ای خوشهٔ جدید و صف همسایه‌ها را آغاز می‌کند."
+  },
+  {
+   "id": "cue-14",
+   "scene": "algorithm",
+   "from": 3742,
+   "to": 4050,
+   "start": 124.75,
+   "end": 134.99,
+   "file": "subs/video1/cue_14.png",
+   "text": "فقط نقاط هسته‌ای صف را گسترش می‌دهند."
+  },
+  {
+   "id": "cue-15",
+   "scene": "parameters",
+   "from": 4095,
+   "to": 4376,
+   "start": 136.49,
+   "end": 145.86,
+   "file": "subs/video1/cue_15.png",
+   "text": "eps کوچک تکه‌تکه می‌کند و eps بزرگ ادغام می‌کند."
+  },
+  {
+   "id": "cue-16",
+   "scene": "parameters",
+   "from": 4383,
+   "to": 4684,
+   "start": 146.09,
+   "end": 156.14,
+   "file": "subs/video1/cue_16.png",
+   "text": "min_samples بزرگ آستانهٔ چگالی را بالا می‌برد."
+  },
+  {
+   "id": "cue-17",
+   "scene": "parameters",
+   "from": 4691,
+   "to": 4992,
+   "start": 156.36,
+   "end": 166.41,
+   "file": "subs/video1/cue_17.png",
+   "text": "نمودار k-فاصله زانو را به‌عنوان اکتشافی نشان می‌دهد."
+  },
+  {
+   "id": "cue-18",
+   "scene": "variable_density",
+   "from": 5034,
+   "to": 5340,
+   "start": 167.79,
+   "end": 178.0,
+   "file": "subs/video1/cue_18.png",
+   "text": "یک eps سراسری خوشه‌های چگالی متفاوت را نمی‌برازد."
+  },
+  {
+   "id": "cue-19",
+   "scene": "variable_density",
+   "from": 5347,
+   "to": 5632,
+   "start": 178.24,
+   "end": 187.73,
+   "file": "subs/video1/cue_19.png",
+   "text": "eps کوچک ابر پراکنده را نویز می‌نامد."
+  },
+  {
+   "id": "cue-20",
+   "scene": "variable_density",
+   "from": 5639,
+   "to": 5865,
+   "start": 187.97,
+   "end": 195.51,
+   "file": "subs/video1/cue_20.png",
+   "text": "eps بزرگ ساختارهای چگال را ادغام می‌کند."
+  },
+  {
+   "id": "cue-21",
+   "scene": "optics",
+   "from": 5906,
+   "to": 6147,
+   "start": 196.86,
+   "end": 204.9,
+   "file": "subs/video1/cue_21.png",
+   "text": "OPTICS به یک eps واحد متعهد نمی‌شود."
+  },
+  {
+   "id": "cue-22",
+   "scene": "optics",
+   "from": 6153,
+   "to": 6446,
+   "start": 205.09,
+   "end": 214.85,
+   "file": "subs/video1/cue_22.png",
+   "text": "دره‌های نمودار دسترس‌پذیری خوشه‌ها را آشکار می‌کنند."
+  },
+  {
+   "id": "cue-23",
+   "scene": "hdbscan",
+   "from": 6482,
+   "to": 6751,
+   "start": 216.05,
+   "end": 225.03,
+   "file": "subs/video1/cue_23.png",
+   "text": "HDBSCAN سلسله‌مراتب چگالی را می‌سازد."
+  },
+  {
+   "id": "cue-24",
+   "scene": "hdbscan",
+   "from": 6757,
+   "to": 7084,
+   "start": 225.24,
+   "end": 236.14,
+   "file": "subs/video1/cue_24.png",
+   "text": "خوشه‌ها را بر اساس پایداری انتخاب می‌کند."
+  },
+  {
+   "id": "cue-25",
+   "scene": "summary",
+   "from": 7130,
+   "to": 7540,
+   "start": 237.65,
+   "end": 251.35,
+   "file": "subs/video1/cue_25.png",
+   "text": "DBSCAN با یک آستانهٔ سراسری خوشه‌ها را می‌یابد."
+  },
+  {
+   "id": "cue-26",
+   "scene": "summary",
+   "from": 7550,
+   "to": 7854,
+   "start": 251.68,
+   "end": 261.8,
+   "file": "subs/video1/cue_26.png",
+   "text": "OPTICS و HDBSCAN چگالی متغیر را بهتر بررسی می‌کنند."
+  }
+ ]
+}
