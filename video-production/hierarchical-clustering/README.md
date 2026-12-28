@@ -11,6 +11,8 @@ English voice-over instructional video for the Hierarchical Clustering section o
 Rendered outputs live in the local production workspace:
 `/data/git/openmontage-video-migration/hierarchical-clustering-videos/hc-v2/`.
 
+Set `OPENMONTAGE_HOME` if OpenMontage is installed elsewhere. The default is `/home/m.amintoosi@SAD.UM.AC.IR/Documents/OpenMontage`.
+
 ```bash
 cd /data/git/openmontage-video-migration/hierarchical-clustering-videos/hc-v2
 bash scripts/render.sh

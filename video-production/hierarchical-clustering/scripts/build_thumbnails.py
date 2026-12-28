@@ -1,12 +1,14 @@
 """Extract one representative frame from each rendered video as its thumbnail."""
 from __future__ import annotations
+import os
 import subprocess
 from pathlib import Path
 
 from content_data import VIDEOS
 
 ROOT = Path(__file__).resolve().parents[1]
-FF = ROOT.parents[1] / ".local" / "bin" / "ffmpeg"
+OM = Path(os.environ.get("OPENMONTAGE_HOME", "/home/m.amintoosi@SAD.UM.AC.IR/Documents/OpenMontage"))
+FF = OM / ".local" / "bin" / "ffmpeg"
 EXPORTS = ROOT / "exports"
 DELIV = ROOT / "deliverables"
 

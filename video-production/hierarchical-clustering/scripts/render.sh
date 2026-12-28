@@ -2,10 +2,10 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OM="/home/m.amintoosi@SAD.UM.AC.IR/Documents/OpenMontage"
-PY="$OM/.venv/bin/python"
-FF="$OM/.local/bin/ffmpeg"
-FP="$OM/.local/bin/ffprobe"
+OM="${OPENMONTAGE_HOME:-/home/m.amintoosi@SAD.UM.AC.IR/Documents/OpenMontage}"
+PY="${PYTHON:-$OM/.venv/bin/python}"
+FF="${FFMPEG:-$OM/.local/bin/ffmpeg}"
+FP="${FFPROBE:-$OM/.local/bin/ffprobe}"
 ENTRY="$HERE/remotion/index.tsx"
 PUB="$HERE/public"
 EXPORTS="$HERE/exports"
