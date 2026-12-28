@@ -1,0 +1,323 @@
+{
+ "key": "video1",
+ "comp": "KernelMethods",
+ "filename": "01-kernel-methods-en",
+ "title_en": "Kernel Methods: Feature Maps and the Kernel Trick",
+ "fps": 30,
+ "totalSeconds": 215.08,
+ "durationInFrames": 6452,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0.0,
+   "end": 17.92,
+   "from": 0,
+   "to": 538,
+   "slide": [
+    "Kernel Methods: Feature Maps and the Kernel Trick",
+    "Feature maps and the kernel trick"
+   ]
+  },
+  {
+   "id": "motivation",
+   "start": 17.92,
+   "end": 39.35,
+   "from": 538,
+   "to": 1180,
+   "slide": [
+    "Motivation: limitations of linear models",
+    "Why linear models fail"
+   ]
+  },
+  {
+   "id": "featuremap",
+   "start": 39.35,
+   "end": 59.75,
+   "from": 1180,
+   "to": 1792,
+   "slide": [
+    "Feature maps",
+    "Mapping to feature space"
+   ]
+  },
+  {
+   "id": "kerneltrick",
+   "start": 59.75,
+   "end": 84.16,
+   "from": 1792,
+   "to": 2525,
+   "slide": [
+    "The Kernel Trick",
+    "Implicit computation"
+   ]
+  },
+  {
+   "id": "kernels",
+   "start": 84.16,
+   "end": 107.99,
+   "from": 2525,
+   "to": 3240,
+   "slide": [
+    "Common kernel functions",
+    "Linear, polynomial, RBF"
+   ]
+  },
+  {
+   "id": "gram",
+   "start": 107.99,
+   "end": 132.11,
+   "from": 3240,
+   "to": 3963,
+   "slide": [
+    "Gram matrix",
+    "Similarity matrix"
+   ]
+  },
+  {
+   "id": "mercer",
+   "start": 132.11,
+   "end": 155.54,
+   "from": 3963,
+   "to": 4666,
+   "slide": [
+    "Mercer's theorem",
+    "Validity of kernels"
+   ]
+  },
+  {
+   "id": "operations",
+   "start": 155.54,
+   "end": 176.54,
+   "from": 4666,
+   "to": 5296,
+   "slide": [
+    "Operations in feature space",
+    "Distances and norms"
+   ]
+  },
+  {
+   "id": "kernelization",
+   "start": 176.54,
+   "end": 195.88,
+   "from": 5296,
+   "to": 5876,
+   "slide": [
+    "Kernelization of algorithms",
+    "Principle"
+   ]
+  },
+  {
+   "id": "summary",
+   "start": 195.88,
+   "end": 215.08,
+   "from": 5876,
+   "to": 6452,
+   "slide": [
+    "Summary",
+    "Key idea"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 54,
+   "to": 269,
+   "start": 1.79,
+   "end": 8.96,
+   "file": "subs/video1/cue_01.png",
+   "text": "Kernel methods let linear algorithms work on nonlinear data."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 296,
+   "to": 511,
+   "start": 9.85,
+   "end": 17.02,
+   "file": "subs/video1/cue_02.png",
+   "text": "We build the idea from motivation to Mercer's theorem."
+  },
+  {
+   "id": "cue-03",
+   "scene": "motivation",
+   "from": 563,
+   "to": 846,
+   "start": 18.78,
+   "end": 28.21,
+   "file": "subs/video1/cue_03.png",
+   "text": "Linear models find a hyperplane boundary."
+  },
+  {
+   "id": "cue-04",
+   "scene": "motivation",
+   "from": 872,
+   "to": 1155,
+   "start": 29.07,
+   "end": 38.5,
+   "file": "subs/video1/cue_04.png",
+   "text": "Nonlinear structures need a different representation."
+  },
+  {
+   "id": "cue-05",
+   "scene": "featuremap",
+   "from": 1205,
+   "to": 1474,
+   "start": 40.17,
+   "end": 49.14,
+   "file": "subs/video1/cue_05.png",
+   "text": "A feature map sends X to a feature space F."
+  },
+  {
+   "id": "cue-06",
+   "scene": "featuremap",
+   "from": 1499,
+   "to": 1768,
+   "start": 49.96,
+   "end": 58.93,
+   "file": "subs/video1/cue_06.png",
+   "text": "Nonlinear relations can become linear there."
+  },
+  {
+   "id": "cue-07",
+   "scene": "kerneltrick",
+   "from": 1822,
+   "to": 2144,
+   "start": 60.73,
+   "end": 71.46,
+   "file": "subs/video1/cue_07.png",
+   "text": "Algorithms need inner products, not vectors."
+  },
+  {
+   "id": "cue-08",
+   "scene": "kerneltrick",
+   "from": 2173,
+   "to": 2495,
+   "start": 72.44,
+   "end": 83.18,
+   "file": "subs/video1/cue_08.png",
+   "text": "K computes the inner product directly."
+  },
+  {
+   "id": "cue-09",
+   "scene": "kernels",
+   "from": 2553,
+   "to": 2868,
+   "start": 85.11,
+   "end": 95.6,
+   "file": "subs/video1/cue_09.png",
+   "text": "Linear, polynomial, and Gaussian RBF kernels."
+  },
+  {
+   "id": "cue-10",
+   "scene": "kernels",
+   "from": 2896,
+   "to": 3211,
+   "start": 96.55,
+   "end": 107.03,
+   "file": "subs/video1/cue_10.png",
+   "text": "Parameters control similarity and flexibility."
+  },
+  {
+   "id": "cue-11",
+   "scene": "gram",
+   "from": 3268,
+   "to": 3587,
+   "start": 108.95,
+   "end": 119.57,
+   "file": "subs/video1/cue_11.png",
+   "text": "K sub i j equals K of x i and x j."
+  },
+  {
+   "id": "cue-12",
+   "scene": "gram",
+   "from": 3616,
+   "to": 3934,
+   "start": 120.53,
+   "end": 131.14,
+   "file": "subs/video1/cue_12.png",
+   "text": "Positive semidefiniteness is required."
+  },
+  {
+   "id": "cue-13",
+   "scene": "mercer",
+   "from": 3992,
+   "to": 4301,
+   "start": 133.05,
+   "end": 143.36,
+   "file": "subs/video1/cue_13.png",
+   "text": "Mercer characterizes valid kernels."
+  },
+  {
+   "id": "cue-14",
+   "scene": "mercer",
+   "from": 4329,
+   "to": 4638,
+   "start": 144.29,
+   "end": 154.6,
+   "file": "subs/video1/cue_14.png",
+   "text": "Finite criterion versus classical theorem."
+  },
+  {
+   "id": "cue-15",
+   "scene": "operations",
+   "from": 4691,
+   "to": 4969,
+   "start": 156.38,
+   "end": 165.62,
+   "file": "subs/video1/cue_15.png",
+   "text": "Distance formula using only kernels."
+  },
+  {
+   "id": "cue-16",
+   "scene": "operations",
+   "from": 4994,
+   "to": 5271,
+   "start": 166.46,
+   "end": 175.7,
+   "file": "subs/video1/cue_16.png",
+   "text": "Mean and centering via kernels."
+  },
+  {
+   "id": "cue-17",
+   "scene": "kernelization",
+   "from": 5319,
+   "to": 5575,
+   "start": 177.31,
+   "end": 185.83,
+   "file": "subs/video1/cue_17.png",
+   "text": "Kernelize when computations use inner products."
+  },
+  {
+   "id": "cue-18",
+   "scene": "kernelization",
+   "from": 5598,
+   "to": 5853,
+   "start": 186.6,
+   "end": 195.11,
+   "file": "subs/video1/cue_18.png",
+   "text": "Examples: KPCA, KRR, K-means."
+  },
+  {
+   "id": "cue-19",
+   "scene": "summary",
+   "from": 5900,
+   "to": 6153,
+   "start": 196.65,
+   "end": 205.1,
+   "file": "subs/video1/cue_19.png",
+   "text": "Kernels mimic high-dimensional features."
+  },
+  {
+   "id": "cue-20",
+   "scene": "summary",
+   "from": 6176,
+   "to": 6430,
+   "start": 205.87,
+   "end": 214.32,
+   "file": "subs/video1/cue_20.png",
+   "text": "Validity via positive semidefiniteness."
+  }
+ ]
+}

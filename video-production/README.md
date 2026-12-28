@@ -4,6 +4,8 @@ This directory holds source materials and production guidance for MFDS instructi
 
 ## Structure
 
+- `kernel-methods/`, `kernel-kmeans/`, `kernel-regression/`: three English instructional videos on Kernel Methods (feature maps and the kernel trick, Kernel K-means, Kernel Ridge Regression). Source scripts and Remotion composition; rendered MP4s live in the local production workspace.
+
 - `prompts/CHATGPT_SYSTEM_PROMPT.md`: persistent standards for ChatGPT-assisted instructional design, scripting, and quality control.
 - `agent-requests/`: task briefs and hand-off documents for the local production agent. Place completed reports and requested deliverables here under descriptive filenames.
 - `som/`: source, metadata, narration scripts, subtitles and thumbnails for the five-video SOM series (see `som/README.md`).

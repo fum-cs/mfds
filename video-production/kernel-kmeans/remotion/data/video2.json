@@ -1,0 +1,323 @@
+{
+ "key": "video2",
+ "comp": "KernelKmeans",
+ "filename": "02-kernel-kmeans-en",
+ "title_en": "Kernel K-means Clustering",
+ "fps": 30,
+ "totalSeconds": 196.34,
+ "durationInFrames": 5890,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0.0,
+   "end": 14.21,
+   "from": 0,
+   "to": 426,
+   "slide": [
+    "Kernel K-means Clustering",
+    "Clustering in feature space"
+   ]
+  },
+  {
+   "id": "motivation",
+   "start": 14.21,
+   "end": 34.4,
+   "from": 426,
+   "to": 1032,
+   "slide": [
+    "Motivation",
+    "Ordinary K-means fails"
+   ]
+  },
+  {
+   "id": "kmeansreview",
+   "start": 34.4,
+   "end": 54.66,
+   "from": 1032,
+   "to": 1640,
+   "slide": [
+    "Review of K-means",
+    "Objective and steps"
+   ]
+  },
+  {
+   "id": "kernelidea",
+   "start": 54.66,
+   "end": 73.16,
+   "from": 1640,
+   "to": 2195,
+   "slide": [
+    "Central idea",
+    "Feature-space centroid"
+   ]
+  },
+  {
+   "id": "derivation",
+   "start": 73.16,
+   "end": 107.1,
+   "from": 2195,
+   "to": 3213,
+   "slide": [
+    "Derivation",
+    "Distance formula"
+   ]
+  },
+  {
+   "id": "objective",
+   "start": 107.1,
+   "end": 119.88,
+   "from": 3213,
+   "to": 3596,
+   "slide": [
+    "Objective",
+    "Within-cluster compactness"
+   ]
+  },
+  {
+   "id": "algorithm",
+   "start": 119.88,
+   "end": 145.0,
+   "from": 3596,
+   "to": 4350,
+   "slide": [
+    "Algorithm",
+    "Step by step"
+   ]
+  },
+  {
+   "id": "experiment",
+   "start": 145.0,
+   "end": 161.87,
+   "from": 4350,
+   "to": 4856,
+   "slide": [
+    "Experiment",
+    "Concentric circles"
+   ]
+  },
+  {
+   "id": "practical",
+   "start": 161.87,
+   "end": 181.98,
+   "from": 4856,
+   "to": 5459,
+   "slide": [
+    "Practical considerations",
+    "Parameters and cost"
+   ]
+  },
+  {
+   "id": "summary",
+   "start": 181.98,
+   "end": 196.34,
+   "from": 5459,
+   "to": 5890,
+   "slide": [
+    "Summary",
+    "Key idea"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 43,
+   "to": 213,
+   "start": 1.42,
+   "end": 7.11,
+   "file": "subs/video2/cue_01.png",
+   "text": "Kernel K-means extends K-means to feature space."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 235,
+   "to": 405,
+   "start": 7.82,
+   "end": 13.5,
+   "file": "subs/video2/cue_02.png",
+   "text": "It finds nonlinear cluster boundaries."
+  },
+  {
+   "id": "cue-03",
+   "scene": "motivation",
+   "from": 451,
+   "to": 717,
+   "start": 15.02,
+   "end": 23.9,
+   "file": "subs/video2/cue_03.png",
+   "text": "K-means partitions into convex regions."
+  },
+  {
+   "id": "cue-04",
+   "scene": "motivation",
+   "from": 741,
+   "to": 1008,
+   "start": 24.71,
+   "end": 33.59,
+   "file": "subs/video2/cue_04.png",
+   "text": "It fails on concentric circles."
+  },
+  {
+   "id": "cue-05",
+   "scene": "kmeansreview",
+   "from": 1056,
+   "to": 1324,
+   "start": 35.21,
+   "end": 44.13,
+   "file": "subs/video2/cue_05.png",
+   "text": "Minimize sum of squared distances."
+  },
+  {
+   "id": "cue-06",
+   "scene": "kmeansreview",
+   "from": 1348,
+   "to": 1616,
+   "start": 44.94,
+   "end": 53.85,
+   "file": "subs/video2/cue_06.png",
+   "text": "Assign and update until stable."
+  },
+  {
+   "id": "cue-07",
+   "scene": "kernelidea",
+   "from": 1662,
+   "to": 1906,
+   "start": 55.4,
+   "end": 63.54,
+   "file": "subs/video2/cue_07.png",
+   "text": "Cluster in feature space."
+  },
+  {
+   "id": "cue-08",
+   "scene": "kernelidea",
+   "from": 1928,
+   "to": 2173,
+   "start": 64.28,
+   "end": 72.42,
+   "file": "subs/video2/cue_08.png",
+   "text": "Centroid need not be constructed."
+  },
+  {
+   "id": "cue-09",
+   "scene": "derivation",
+   "from": 2229,
+   "to": 2636,
+   "start": 74.29,
+   "end": 87.87,
+   "file": "subs/video2/cue_09.png",
+   "text": "Expand the squared norm."
+  },
+  {
+   "id": "cue-10",
+   "scene": "derivation",
+   "from": 2670,
+   "to": 3179,
+   "start": 89.0,
+   "end": 105.97,
+   "file": "subs/video2/cue_10.png",
+   "text": "Express all terms with the kernel."
+  },
+  {
+   "id": "cue-11",
+   "scene": "objective",
+   "from": 3228,
+   "to": 3397,
+   "start": 107.61,
+   "end": 113.24,
+   "file": "subs/video2/cue_11.png",
+   "text": "Sum of squared distances in feature space."
+  },
+  {
+   "id": "cue-12",
+   "scene": "objective",
+   "from": 3412,
+   "to": 3581,
+   "start": 113.75,
+   "end": 119.37,
+   "file": "subs/video2/cue_12.png",
+   "text": "Compactness in implicit space."
+  },
+  {
+   "id": "cue-13",
+   "scene": "algorithm",
+   "from": 3622,
+   "to": 3923,
+   "start": 120.72,
+   "end": 130.77,
+   "file": "subs/video2/cue_13.png",
+   "text": "Initialize, compute, assign, update."
+  },
+  {
+   "id": "cue-14",
+   "scene": "algorithm",
+   "from": 3948,
+   "to": 4325,
+   "start": 131.6,
+   "end": 144.16,
+   "file": "subs/video2/cue_14.png",
+   "text": "Handle empty clusters and stopping."
+  },
+  {
+   "id": "cue-15",
+   "scene": "experiment",
+   "from": 4367,
+   "to": 4569,
+   "start": 145.56,
+   "end": 152.31,
+   "file": "subs/video2/cue_15.png",
+   "text": "K-means fails; kernel K-means recovers rings."
+  },
+  {
+   "id": "cue-16",
+   "scene": "experiment",
+   "from": 4586,
+   "to": 4839,
+   "start": 152.87,
+   "end": 161.31,
+   "file": "subs/video2/cue_16.png",
+   "text": "RBF gamma affects the result."
+  },
+  {
+   "id": "cue-17",
+   "scene": "practical",
+   "from": 4876,
+   "to": 5117,
+   "start": 162.54,
+   "end": 170.58,
+   "file": "subs/video2/cue_17.png",
+   "text": "Kernel and gamma selection."
+  },
+  {
+   "id": "cue-18",
+   "scene": "practical",
+   "from": 5138,
+   "to": 5439,
+   "start": 171.26,
+   "end": 181.31,
+   "file": "subs/video2/cue_18.png",
+   "text": "Memory and computational cost."
+  },
+  {
+   "id": "cue-19",
+   "scene": "summary",
+   "from": 5476,
+   "to": 5666,
+   "start": 182.55,
+   "end": 188.87,
+   "file": "subs/video2/cue_19.png",
+   "text": "Clustering in implicit feature space."
+  },
+  {
+   "id": "cue-20",
+   "scene": "summary",
+   "from": 5684,
+   "to": 5873,
+   "start": 189.45,
+   "end": 195.77,
+   "file": "subs/video2/cue_20.png",
+   "text": "Kernel evaluations replace transformations."
+  }
+ ]
+}

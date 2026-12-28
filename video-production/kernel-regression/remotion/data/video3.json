@@ -1,0 +1,354 @@
+{
+ "key": "video3",
+ "comp": "KernelRegression",
+ "filename": "03-kernel-regression-en",
+ "title_en": "Kernel Regression: Kernel Ridge Regression",
+ "fps": 30,
+ "totalSeconds": 185.56,
+ "durationInFrames": 5567,
+ "scenes": [
+  {
+   "id": "title",
+   "start": 0.0,
+   "end": 13.31,
+   "from": 0,
+   "to": 399,
+   "slide": [
+    "Kernel Regression: Kernel Ridge Regression",
+    "Regularized regression in feature space"
+   ]
+  },
+  {
+   "id": "motivation",
+   "start": 13.31,
+   "end": 29.68,
+   "from": 399,
+   "to": 890,
+   "slide": [
+    "Motivation",
+    "Nonlinear regression"
+   ]
+  },
+  {
+   "id": "featuremodel",
+   "start": 29.68,
+   "end": 47.16,
+   "from": 890,
+   "to": 1415,
+   "slide": [
+    "Feature-space model",
+    "f(x)=w^T phi(x)"
+   ]
+  },
+  {
+   "id": "dual",
+   "start": 47.16,
+   "end": 67.65,
+   "from": 1415,
+   "to": 2030,
+   "slide": [
+    "Dual representation",
+    "Weights as combination"
+   ]
+  },
+  {
+   "id": "kernelmatrix",
+   "start": 67.65,
+   "end": 82.73,
+   "from": 2030,
+   "to": 2482,
+   "slide": [
+    "Kernel matrix",
+    "K alpha = y-hat"
+   ]
+  },
+  {
+   "id": "unregularized",
+   "start": 82.73,
+   "end": 103.26,
+   "from": 2482,
+   "to": 3098,
+   "slide": [
+    "Unregularized solution",
+    "alpha = K^{-1} y"
+   ]
+  },
+  {
+   "id": "krr",
+   "start": 103.26,
+   "end": 124.83,
+   "from": 3098,
+   "to": 3745,
+   "slide": [
+    "Kernel Ridge Regression",
+    "alpha = (K+lambda I)^-1 y"
+   ]
+  },
+  {
+   "id": "prediction",
+   "start": 124.83,
+   "end": 140.43,
+   "from": 3745,
+   "to": 4213,
+   "slide": [
+    "Prediction",
+    "k_star^T alpha"
+   ]
+  },
+  {
+   "id": "experiment",
+   "start": 140.43,
+   "end": 156.06,
+   "from": 4213,
+   "to": 4682,
+   "slide": [
+    "Experiment",
+    "Sine with noise"
+   ]
+  },
+  {
+   "id": "computational",
+   "start": 156.06,
+   "end": 172.65,
+   "from": 4682,
+   "to": 5180,
+   "slide": [
+    "Computational considerations",
+    "Cost and memory"
+   ]
+  },
+  {
+   "id": "summary",
+   "start": 172.65,
+   "end": 185.56,
+   "from": 5180,
+   "to": 5567,
+   "slide": [
+    "Summary",
+    "Key idea"
+   ]
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-01",
+   "scene": "title",
+   "from": 40,
+   "to": 200,
+   "start": 1.33,
+   "end": 6.65,
+   "file": "subs/video3/cue_01.png",
+   "text": "Kernel Ridge Regression in feature space."
+  },
+  {
+   "id": "cue-02",
+   "scene": "title",
+   "from": 220,
+   "to": 379,
+   "start": 7.32,
+   "end": 12.64,
+   "file": "subs/video3/cue_02.png",
+   "text": "Derivation and regularization."
+  },
+  {
+   "id": "cue-03",
+   "scene": "motivation",
+   "from": 419,
+   "to": 635,
+   "start": 13.96,
+   "end": 21.17,
+   "file": "subs/video3/cue_03.png",
+   "text": "Linear models cannot capture nonlinear patterns."
+  },
+  {
+   "id": "cue-04",
+   "scene": "motivation",
+   "from": 655,
+   "to": 871,
+   "start": 21.82,
+   "end": 29.03,
+   "file": "subs/video3/cue_04.png",
+   "text": "Map to a feature space."
+  },
+  {
+   "id": "cue-05",
+   "scene": "featuremodel",
+   "from": 911,
+   "to": 1142,
+   "start": 30.38,
+   "end": 38.07,
+   "file": "subs/video3/cue_05.png",
+   "text": "Linear in feature space."
+  },
+  {
+   "id": "cue-06",
+   "scene": "featuremodel",
+   "from": 1163,
+   "to": 1394,
+   "start": 38.77,
+   "end": 46.46,
+   "file": "subs/video3/cue_06.png",
+   "text": "Primal needs explicit phi."
+  },
+  {
+   "id": "cue-07",
+   "scene": "dual",
+   "from": 1439,
+   "to": 1710,
+   "start": 47.98,
+   "end": 57.0,
+   "file": "subs/video3/cue_07.png",
+   "text": "w is a combination of training points."
+  },
+  {
+   "id": "cue-08",
+   "scene": "dual",
+   "from": 1735,
+   "to": 2005,
+   "start": 57.82,
+   "end": 66.83,
+   "file": "subs/video3/cue_08.png",
+   "text": "Prediction uses kernel evaluations."
+  },
+  {
+   "id": "cue-09",
+   "scene": "kernelmatrix",
+   "from": 2048,
+   "to": 2247,
+   "start": 68.25,
+   "end": 74.89,
+   "file": "subs/video3/cue_09.png",
+   "text": "K entries are kernel evaluations."
+  },
+  {
+   "id": "cue-10",
+   "scene": "kernelmatrix",
+   "from": 2265,
+   "to": 2464,
+   "start": 75.49,
+   "end": 82.13,
+   "file": "subs/video3/cue_10.png",
+   "text": "Training predictions are K alpha."
+  },
+  {
+   "id": "cue-11",
+   "scene": "unregularized",
+   "from": 2502,
+   "to": 2749,
+   "start": 83.41,
+   "end": 91.63,
+   "file": "subs/video3/cue_11.png",
+   "text": "Least squares gives alpha = K inverse y."
+  },
+  {
+   "id": "cue-12",
+   "scene": "unregularized",
+   "from": 2769,
+   "to": 3077,
+   "start": 92.31,
+   "end": 102.57,
+   "file": "subs/video3/cue_12.png",
+   "text": "Exact interpolation under invertibility."
+  },
+  {
+   "id": "cue-13",
+   "scene": "krr",
+   "from": 3119,
+   "to": 3378,
+   "start": 103.98,
+   "end": 112.61,
+   "file": "subs/video3/cue_13.png",
+   "text": "Regularized objective."
+  },
+  {
+   "id": "cue-14",
+   "scene": "krr",
+   "from": 3400,
+   "to": 3723,
+   "start": 113.33,
+   "end": 124.11,
+   "file": "subs/video3/cue_14.png",
+   "text": "Lambda controls smoothness."
+  },
+  {
+   "id": "cue-15",
+   "scene": "prediction",
+   "from": 3764,
+   "to": 3970,
+   "start": 125.45,
+   "end": 132.32,
+   "file": "subs/video3/cue_15.png",
+   "text": "For new point x star."
+  },
+  {
+   "id": "cue-16",
+   "scene": "prediction",
+   "from": 3988,
+   "to": 4194,
+   "start": 132.94,
+   "end": 139.8,
+   "file": "subs/video3/cue_16.png",
+   "text": "Only kernel evaluations."
+  },
+  {
+   "id": "cue-17",
+   "scene": "experiment",
+   "from": 4228,
+   "to": 4416,
+   "start": 140.95,
+   "end": 147.2,
+   "file": "subs/video3/cue_17.png",
+   "text": "Fit and vary lambda and gamma."
+  },
+  {
+   "id": "cue-18",
+   "scene": "experiment",
+   "from": 4432,
+   "to": 4666,
+   "start": 147.72,
+   "end": 155.54,
+   "file": "subs/video3/cue_18.png",
+   "text": "Plot fitted curve and error."
+  },
+  {
+   "id": "cue-19",
+   "scene": "computational",
+   "from": 4702,
+   "to": 4921,
+   "start": 156.72,
+   "end": 164.02,
+   "file": "subs/video3/cue_19.png",
+   "text": "O(n^2) memory, O(n^3) solve."
+  },
+  {
+   "id": "cue-20",
+   "scene": "computational",
+   "from": 4941,
+   "to": 5160,
+   "start": 164.69,
+   "end": 171.99,
+   "file": "subs/video3/cue_20.png",
+   "text": "Dual versus primal."
+  },
+  {
+   "id": "cue-21",
+   "scene": "summary",
+   "from": 5195,
+   "to": 5366,
+   "start": 173.17,
+   "end": 178.85,
+   "file": "subs/video3/cue_21.png",
+   "text": "Regularized regression in implicit space."
+  },
+  {
+   "id": "cue-22",
+   "scene": "summary",
+   "from": 5381,
+   "to": 5552,
+   "start": 179.36,
+   "end": 185.05,
+   "file": "subs/video3/cue_22.png",
+   "text": "Kernels avoid explicit features."
+  }
+ ]
+}
