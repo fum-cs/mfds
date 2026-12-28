@@ -4,7 +4,7 @@ English voice-over instructional video for the Hierarchical Clustering section o
 
 - Source of truth: `notebooks/high-dimensional-spaces/Hierarchical-Clustering.ipynb`.
 - Format: 1920x1080, 30 fps, H.264. Narrated version has AAC English audio; silent version has no audio stream.
-- Duration: determined by TTS retime (approx. 5-6 minutes).
+- Duration: determined by TTS retime (approx. 6 minutes).
 
 ## Build
 
@@ -15,14 +15,36 @@ Set `OPENMONTAGE_HOME` if OpenMontage is installed elsewhere. The default is `/h
 
 ```bash
 cd /data/git/openmontage-video-migration/hierarchical-clustering-videos/hc-v2
-bash scripts/render.sh
-python3 scripts/tts_generate.py
-python3 scripts/retime_scenes.py
-python3 scripts/build_subs.py
-python3 scripts/concat_audio.py
+export OPENMONTAGE_HOME=/home/m.amintoosi@SAD.UM.AC.IR/Documents/OpenMontage
+export PYTHON=$OPENMONTAGE_HOME/.venv/bin/python
+export FFMPEG=$OPENMONTAGE_HOME/.local/bin/ffmpeg
+export FFPROBE=$OPENMONTAGE_HOME/.local/bin/ffprobe
+
+# 1. Generate TTS audio and durations
+$PYTHON scripts/tts_generate.py
+
+# 2. Retime scenes from actual audio durations
+$PYTHON scripts/retime_scenes.py
+
+# 3. Build subtitles, timing props, and narration scripts
+$PYTHON scripts/build_subs.py
+
+# 4. Concatenate scene audio into one narration track
+$PYTHON scripts/concat_audio.py
+
+# 5. Render silent video and mux narration
 bash scripts/render.sh
 ```
+
+`scripts/render.sh` also runs diagram generation and thumbnail extraction.
 
 ## Outputs
 - `exports/01-hierarchical-clustering-silent.mp4`
 - `exports/01-hierarchical-clustering-en.mp4`
+
+## Environment variables
+- `OPENMONTAGE_HOME`: OpenMontage installation directory.
+- `PYTHON`: Python interpreter with the required packages.
+- `FFMPEG`, `FFPROBE`: ffmpeg/ffprobe binaries.
+- `PIPER_MODEL`: Piper English voice model path.
+<!-- build 0 -->

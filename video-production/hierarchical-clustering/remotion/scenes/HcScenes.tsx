@@ -45,9 +45,7 @@ const makeScene = (id: string) => {
   return Comp;
 };
 
-const ids = Object.keys(DIAGRAMS);
-ids.forEach((id) => { SCENES[id] = makeScene(id); });
-SCENES["title"] = () => null;
+Object.keys(DIAGRAMS).forEach((id) => { SCENES[id] = makeScene(id); });
 
 /* ---------------- helpers ---------------- */
 
@@ -59,33 +57,38 @@ const bridgeColorForRep = (rep: number) => {
   return "#777777";
 };
 
-function convexHull(pts: { x: number; y: number }[]) {
-  if (pts.length < 3) return pts.slice();
-  const p = pts.slice().sort((a, b) => a.x - b.x || a.y - b.y);
-  const cross = (o: any, a: any, b: any) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
-  const lower: any[] = [];
-  for (const pt of p) {
-    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], pt) <= 0) lower.pop();
-    lower.push(pt);
-  }
-  const upper: any[] = [];
-  for (const pt of p.slice().reverse()) {
-    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], pt) <= 0) upper.pop();
-    upper.push(pt);
-  }
-  return lower.concat(upper.slice(1, -1));
-}
-
 function stageIndex(local: number, duration: number, nStages: number, intro = 0.5) {
   const t0 = Math.max(0, local - intro);
   const segDur = Math.max(0.1, (duration - intro - 0.4) / nStages);
   let idx = Math.floor(t0 / segDur);
   if (idx < 0) idx = 0;
   if (idx > nStages - 1) idx = nStages - 1;
-  const segLocal = t0 - idx * segDur;
-  const fade = smooth(clamp01(segLocal / 0.35));
-  return { idx, fade };
+  return { idx };
 }
+
+/* ---------------- Title card scene ---------------- */
+
+const TitleCardScene: React.FC<{ t: number; data: any; scene: any; index: number }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame / fps;
+  const op = smooth(clamp01(local / 0.6));
+  const title = scene.slide[0] || "";
+  const sub = scene.slide[1] || "";
+  return (
+    <g opacity={op}>
+      <rect x={W / 2 - 420} y={CONTENT_TOP + 120} width={840} height={300} rx={24} fill={PANEL} fillOpacity={0.9} stroke={TEAL} strokeOpacity={0.3} strokeWidth={2} />
+      <text x={W / 2} y={CONTENT_TOP + 250} textAnchor="middle" fontFamily={SANS} fontSize={52} fontWeight={700} fill={INK}>{title}</text>
+      <text x={W / 2} y={CONTENT_TOP + 310} textAnchor="middle" fontFamily={SANS} fontSize={28} fill={TEAL}>{sub}</text>
+      <line x1={W / 2 - 160} y1={CONTENT_TOP + 340} x2={W / 2 + 160} y2={CONTENT_TOP + 340} stroke={CORAL} strokeWidth={3} />
+    </g>
+  );
+};
+
+SCENES["title"] = () => null;
+SCENES["section_agglomerative"] = TitleCardScene;
+SCENES["section_divisive"] = TitleCardScene;
+SCENES["sixobs_title_complete"] = TitleCardScene;
 
 /* ---------------- Bridge scene ---------------- */
 
@@ -97,33 +100,28 @@ const BridgeScene: React.FC<{ t: number; data: any; scene: any; index: number }>
   const stages = BD.stages as number[];
   const nStages = stages.length;
   const { idx: stageIdx } = stageIndex(local, duration, nStages, 0.5);
-  const fade = 1;
 
-  const box = { x: 0, y: 0, w: 0, h: 0 };
-  // three panels
-  const panelW = 560;
-  const panelH = 620;
-  const gap = 40;
-  const totalW = panelW * 3 + gap * 2;
+  const panelW = 820;
+  const panelH = 680;
+  const gap = 60;
+  const totalW = panelW * 2 + gap;
   const startX = (W - totalW) / 2;
   const topY = CONTENT_TOP + 10;
 
-  const methods = ["single", "complete", "average"];
-  const titles = ["Single linkage", "Complete linkage", "Group average"];
+  const methods = ["single", "complete"];
+  const titles = ["Single linkage", "Complete linkage"];
 
   return (
     <g>
       {methods.map((method, mi) => {
         const px = startX + mi * (panelW + gap);
         const py = topY;
-        const plot = makePlot({ x: px + 20, y: py + 40, w: panelW - 40, h: panelH - 80 }, { xmin: -5, xmax: 5, ymin: -1.2, ymax: 6.2 });
+        const plot = makePlot({ x: px + 30, y: py + 50, w: panelW - 60, h: panelH - 110 }, { xmin: -5, xmax: 5, ymin: -1.2, ymax: 6.2 });
         const labels = BD.methods[method].labels[stageIdx] as number[];
-        // cluster rep map
         const repMap: Record<number, number> = {};
         labels.forEach((lab, pi) => {
           if (repMap[lab] === undefined || pi < repMap[lab]) repMap[lab] = pi;
         });
-        // group points by cluster
         const clusters: Record<number, number[]> = {};
         labels.forEach((lab, pi) => {
           if (!clusters[lab]) clusters[lab] = [];
@@ -133,161 +131,143 @@ const BridgeScene: React.FC<{ t: number; data: any; scene: any; index: number }>
         const remaining = BD.points.length - mergesDone;
         return (
           <g key={method}>
-            <text x={px + panelW / 2} y={py + 26} textAnchor="middle" fontFamily={SANS} fontSize={26} fontWeight={700} fill={INK}>{titles[mi]}</text>
+            <text x={px + panelW / 2} y={py + 34} textAnchor="middle" fontFamily={SANS} fontSize={30} fontWeight={700} fill={INK}>{titles[mi]}</text>
             <PlotPanel plot={plot} labels={true} axisNames={["x", "y"]} />
-            {/* boundaries */}
-            {Object.keys(clusters).map((ck) => {
-              const ci = Number(ck);
-              const ptsIdx = clusters[ci];
-              if (ptsIdx.length < 2) return null;
-              const pts = ptsIdx.map((i) => ({ x: plot.X(BD.points[i][0]), y: plot.Y(BD.points[i][1]) }));
-              const rep = repMap[ci];
-              const color = bridgeColorForRep(rep);
-              if (ptsIdx.length === 2) {
-                const x1 = pts[0].x, y1 = pts[0].y, x2 = pts[1].x, y2 = pts[1].y;
-                const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
-                const dist = Math.hypot(x2 - x1, y2 - y1);
-                const ang = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
-                return (
-                  <g key={ci} opacity={0.85}>
-                    <ellipse cx={cx} cy={cy} rx={Math.max(dist / 2 + 14, 18)} ry={16} fill={color} fillOpacity={0.10} stroke={color} strokeOpacity={0.55} strokeWidth={2} transform={`rotate(${ang} ${cx} ${cy})`} />
-                  </g>
-                );
-              }
-              const h = convexHull(pts);
-              const cx = h.reduce((s, p) => s + p.x, 0) / h.length;
-              const cy = h.reduce((s, p) => s + p.y, 0) / h.length;
-              const scaled = h.map((p) => ({ x: cx + (p.x - cx) * 1.12, y: cy + (p.y - cy) * 1.12 }));
-              const d = scaled.map((p, i) => (i === 0 ? "M" : "L") + p.x + "," + p.y).join(" ") + " Z";
-              return (
-                <path key={ci} d={d} fill={color} fillOpacity={0.10} stroke={color} strokeOpacity={0.6} strokeWidth={2} />
-              );
-            })}
-            {/* points */}
+            {/* points colored by current cluster membership */}
             {BD.points.map((pt: number[], i: number) => {
               const lab = labels[i];
               const rep = repMap[lab];
               const color = bridgeColorForRep(rep);
               return (
-                <circle key={i} cx={plot.X(pt[0])} cy={plot.Y(pt[1])} r={5} fill={color} stroke={INK} strokeWidth={1.2} opacity={0.95} />
+                <circle key={i} cx={plot.X(pt[0])} cy={plot.Y(pt[1])} r={7} fill={color} stroke={INK} strokeWidth={1.4} opacity={0.95} />
               );
             })}
-            <text x={px + panelW / 2} y={py + panelH + 4} textAnchor="middle" fontFamily={MONO} fontSize={18} fill={DIM}>
+            <text x={px + panelW / 2} y={py + panelH + 4} textAnchor="middle" fontFamily={MONO} fontSize={20} fill={DIM}>
               {mergesDone} merges · {remaining} clusters
             </text>
           </g>
         );
       })}
-      <text x={W / 2} y={CONTENT_BOTTOM - 10} textAnchor="middle" fontFamily={SANS} fontSize={20} fill={DIM}>
-        Same data and merge count in every panel; only the linkage rule differs.
+      {/* legend */}
+      <g>
+        <rect x={W / 2 - 230} y={CONTENT_BOTTOM - 46} width={460} height={40} rx={10} fill={PANEL} fillOpacity={0.9} stroke={INK} strokeOpacity={0.12} strokeWidth={1.2} />
+        <text x={W / 2} y={CONTENT_BOTTOM - 20} textAnchor="middle" fontFamily={SANS} fontSize={20} fontWeight={700} fill={INK}>
+          Same color = same current cluster
+        </text>
+      </g>
+      <text x={W / 2} y={CONTENT_BOTTOM - 70} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+        Both panels use the same data and merge count; only the linkage rule differs.
+      </text>
+      {/* annotations */}
+      <text x={startX + panelW / 2} y={topY - 4} textAnchor="middle" fontFamily={SANS} fontSize={17} fill={TEAL}>
+        minimum cross-cluster distance
+      </text>
+      <text x={startX + panelW + gap + panelW / 2} y={topY - 4} textAnchor="middle" fontFamily={SANS} fontSize={17} fill={CORAL}>
+        maximum cross-cluster distance
       </text>
     </g>
   );
 };
 
-/* ---------------- Six obs scene ---------------- */
+SCENES["bridge"] = BridgeScene;
 
-const SixColors = [TEAL, CORAL, GOLD, BLUE, "#2ca02c", "#777777"];
+/* ---------------- Six observations: single linkage ---------------- */
 
-const SixObsScene: React.FC<{ t: number; data: any; scene: any; index: number }> = ({ scene }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const local = frame / fps;
-  const duration = scene.end - scene.start;
-  const nStages = 6;
-  const { idx: stageIdx } = stageIndex(local, duration, nStages, 0.5);
+function makeSixObsScene(method: string, title: string) {
+  const Comp: React.FC<{ t: number; data: any; scene: any; index: number }> = ({ scene }) => {
+    const frame = useCurrentFrame();
+    const { fps } = useVideoConfig();
+    const local = frame / fps;
+    const duration = scene.end - scene.start;
+    const nStages = 6;
+    const { idx: stageIdx } = stageIndex(local, duration, nStages, 0.5);
 
-  const points = SD.points as number[];
-  const names = SD.names as string[];
-  // panel rows
-  const rowH = 230;
-  const topY = CONTENT_TOP + 20;
-  const methods = ["single", "complete", "average"];
-  const titles = ["Single linkage", "Complete linkage", "Group average"];
+    const points = SD.points as number[];
+    const names = SD.names as string[];
+    const labels = SD.methods[method].labels[stageIdx] as number[];
+    const heights = SD.methods[method].heights as number[];
+    const merges = SD.methods[method].merges as number[][];
+    const repMap: Record<number, number> = {};
+    labels.forEach((lab, pi) => {
+      if (repMap[lab] === undefined || pi < repMap[lab]) repMap[lab] = pi;
+    });
+    const clusters: Record<number, number[]> = {};
+    labels.forEach((lab, pi) => {
+      if (!clusters[lab]) clusters[lab] = [];
+      clusters[lab].push(pi);
+    });
+    const mergeIdx = stageIdx - 1;
+    const height = mergeIdx >= 0 ? heights[stageIdx] : 0;
+    const mergeInfo = mergeIdx >= 0 && mergeIdx < merges.length ? merges[mergeIdx] : null;
 
-  const xPix = (c: number) => 180 + ((c + 1) / 17) * (W - 360);
+    const xPix = (c: number) => 260 + ((c + 1) / 17) * (W - 520);
+    const lineY = 500;
 
-  return (
-    <g>
-      {methods.map((method, mi) => {
-        const baseY = topY + mi * rowH;
-        const labels = SD.methods[method].labels[stageIdx] as number[];
-        // cluster rep map (min point index)
-        const repMap: Record<number, number> = {};
-        labels.forEach((lab, pi) => {
-          if (repMap[lab] === undefined || pi < repMap[lab]) repMap[lab] = pi;
-        });
-        const clusters: Record<number, number[]> = {};
-        labels.forEach((lab, pi) => {
-          if (!clusters[lab]) clusters[lab] = [];
-          clusters[lab].push(pi);
-        });
-        const mergeIdx = stageIdx - 1;
-        const height = mergeIdx >= 0 ? (SD.methods[method].heights[stageIdx] as number) : 0;
-        const mergeInfo = mergeIdx >= 0 ? SD.methods[method].merges[mergeIdx] : null;
-        const lineY = baseY + 95;
-        return (
-          <g key={method}>
-            <text x={120} y={baseY + 30} fontFamily={SANS} fontSize={24} fontWeight={700} fill={INK}>{titles[mi]}</text>
-            {/* number line */}
-            <line x1={180} y1={lineY} x2={W - 180} y2={lineY} stroke={INK} strokeOpacity={0.35} strokeWidth={1.6} />
-            {Array.from({ length: 17 }).map((_, i) => {
-              const v = i - 1;
-              if (v < 0 || v > 16) return null;
-              const x = xPix(v);
-              return <line key={i} x1={x} y1={lineY - 6} x2={x} y2={lineY + 6} stroke={DIM} strokeOpacity={0.5} strokeWidth={1} />;
-            })}
-            {[0, 3, 8, 15].map((v) => (
-              <text key={v} x={xPix(v)} y={lineY + 26} textAnchor="middle" fontFamily={MONO} fontSize={16} fill={DIM}>{v}</text>
-            ))}
-            {/* cluster spans */}
-            {Object.keys(clusters).map((ck) => {
-              const ci = Number(ck);
-              const idxs = clusters[ci];
-              const xs = idxs.map((i) => points[i]);
-              const minC = Math.min(...xs);
-              const maxC = Math.max(...xs);
-              const x1 = xPix(minC) - 12;
-              const x2 = xPix(maxC) + 12;
-              const rep = repMap[ci];
-              const color = SixColors[rep % SixColors.length];
-              const isNew = mergeIdx >= 0 && mergeInfo && (
-                // highlight cluster that contains the newly merged points: cluster with min index equal to min of merged? heuristic: largest cluster? We'll highlight if size>1 and contains both merged endpoints? Instead highlight if cluster rep matches min of merge endpoints? Use size check.
-                idxs.length === (mergeInfo[2] as number)
-              );
-              return (
-                <rect key={ci} x={x1} y={lineY - 34} width={x2 - x1} height={68} rx={14}
-                  fill={color} fillOpacity={isNew ? 0.22 : 0.12} stroke={color} strokeOpacity={isNew ? 0.9 : 0.5} strokeWidth={isNew ? 3 : 1.6} />
-              );
-            })}
-            {/* points */}
-            {points.map((c, i) => {
-              const lab = labels[i];
-              const rep = repMap[lab];
-              const color = SixColors[rep % SixColors.length];
-              return (
-                <g key={i}>
-                  <circle cx={xPix(c)} cy={lineY} r={9} fill={color} stroke={INK} strokeWidth={1.5} />
-                  <text x={xPix(c)} y={lineY - 46} textAnchor="middle" fontFamily={SANS} fontSize={20} fontWeight={700} fill={INK}>{names[i]}</text>
-                  <text x={xPix(c)} y={lineY + 46} textAnchor="middle" fontFamily={MONO} fontSize={16} fill={DIM}>{c}</text>
-                </g>
-              );
-            })}
-            {/* merge height */}
-            <text x={W - 120} y={baseY + 30} textAnchor="end" fontFamily={MONO} fontSize={20} fill={CORAL} fontWeight={700}>
-              {stageIdx === 0 ? "initial: 6 clusters" : `merge ${stageIdx}: height = ${height.toFixed(height < 10 ? 2 : 2)}`}
-            </text>
-            {stageIdx > 0 && mergeInfo ? (
-              <text x={W - 120} y={baseY + 56} textAnchor="end" fontFamily={SANS} fontSize={16} fill={DIM}>
-                merged clusters {mergeInfo[0]}, {mergeInfo[1]} → size {mergeInfo[2]}
-              </text>
-            ) : null}
-          </g>
-        );
-      })}
-    </g>
-  );
-};
+    const SixColors = [TEAL, CORAL, GOLD, BLUE, "#2ca02c", "#777777"];
+
+    return (
+      <g>
+        <text x={W / 2} y={CONTENT_TOP + 10} textAnchor="middle" fontFamily={SANS} fontSize={34} fontWeight={700} fill={INK}>{title}</text>
+        <line x1={260} y1={lineY} x2={W - 260} y2={lineY} stroke={INK} strokeOpacity={0.35} strokeWidth={1.6} />
+        {Array.from({ length: 17 }).map((_, i) => {
+          const v = i - 1;
+          if (v < 0 || v > 16) return null;
+          const x = xPix(v);
+          return <line key={i} x1={x} y1={lineY - 8} x2={x} y2={lineY + 8} stroke={DIM} strokeOpacity={0.5} strokeWidth={1} />;
+        })}
+        {[0, 3, 8, 15].map((v) => (
+          <text key={v} x={xPix(v)} y={lineY + 34} textAnchor="middle" fontFamily={MONO} fontSize={18} fill={DIM}>{v}</text>
+        ))}
+        {/* cluster spans */}
+        {Object.keys(clusters).map((ck) => {
+          const ci = Number(ck);
+          const idxs = clusters[ci];
+          const xs = idxs.map((i) => points[i]);
+          const minC = Math.min(...xs);
+          const maxC = Math.max(...xs);
+          const x1 = xPix(minC) - 16;
+          const x2 = xPix(maxC) + 16;
+          const rep = repMap[ci];
+          const color = SixColors[rep % SixColors.length];
+          const isNew = mergeIdx >= 0 && mergeInfo && idxs.length >= 2;
+          return (
+            <rect key={ci} x={x1} y={lineY - 44} width={x2 - x1} height={88} rx={18}
+              fill={color} fillOpacity={isNew ? 0.24 : 0.12} stroke={color} strokeOpacity={isNew ? 0.9 : 0.5} strokeWidth={isNew ? 3 : 1.6} />
+          );
+        })}
+        {/* points */}
+        {points.map((c, i) => {
+          const lab = labels[i];
+          const rep = repMap[lab];
+          const color = SixColors[rep % SixColors.length];
+          return (
+            <g key={i}>
+              <circle cx={xPix(c)} cy={lineY} r={12} fill={color} stroke={INK} strokeWidth={1.8} />
+              <text x={xPix(c)} y={lineY - 62} textAnchor="middle" fontFamily={SANS} fontSize={24} fontWeight={700} fill={INK}>{names[i]}</text>
+              <text x={xPix(c)} y={lineY + 62} textAnchor="middle" fontFamily={MONO} fontSize={18} fill={DIM}>{c}</text>
+            </g>
+          );
+        })}
+        {/* merge height */}
+        <text x={W - 120} y={CONTENT_TOP + 60} textAnchor="end" fontFamily={MONO} fontSize={24} fill={CORAL} fontWeight={700}>
+          {stageIdx === 0 ? "initial: 6 clusters" : `merge ${stageIdx}: height = ${height}`}
+        </text>
+        {stageIdx > 0 && mergeInfo ? (
+          <text x={W - 120} y={CONTENT_TOP + 92} textAnchor="end" fontFamily={SANS} fontSize={18} fill={DIM}>
+            merged clusters {mergeInfo[0]}, {mergeInfo[1]} → size {mergeInfo[2]}
+          </text>
+        ) : null}
+        <text x={W / 2} y={CONTENT_BOTTOM - 10} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+          Same color = same current cluster
+        </text>
+      </g>
+    );
+  };
+  return Comp;
+}
+
+SCENES["sixobs"] = makeSixObsScene("single", "Single linkage");
+SCENES["sixobs_complete"] = makeSixObsScene("complete", "Complete linkage");
 
 /* ---------------- Z matrices scene (single linkage) ---------------- */
 
@@ -315,6 +295,7 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
     if (repMap[lab] === undefined || pi < repMap[lab]) repMap[lab] = pi;
   });
 
+  const SixColors = [TEAL, CORAL, GOLD, BLUE, "#2ca02c", "#777777"];
   const xPix = (c: number) => 260 + ((c + 1) / 17) * (W - 520);
   const lineY = 290;
   const tableX = 260;
@@ -326,7 +307,6 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
       <text x={W / 2} y={CONTENT_TOP + 10} textAnchor="middle" fontFamily={SANS} fontSize={30} fontWeight={700} fill={INK}>
         SciPy linkage matrix Z — single linkage
       </text>
-      {/* number line */}
       <line x1={260} y1={lineY} x2={W - 260} y2={lineY} stroke={INK} strokeOpacity={0.35} strokeWidth={1.6} />
       {points.map((c, i) => {
         const lab = labels[i];
@@ -340,7 +320,6 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
           </g>
         );
       })}
-      {/* Z table */}
       <text x={tableX} y={tableY - 24} fontFamily={MONO} fontSize={20} fill={TEAL} fontWeight={700}>row  cluster1  cluster2  height  size</text>
       {Z_ROWS.map((zr, i) => {
         const visible = i <= stepIdx;
@@ -360,7 +339,6 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
           </g>
         );
       })}
-      {/* explanation */}
       <rect x={120} y={tableY + 5 * rowH + 20} width={W - 240} height={110} rx={12} fill={PANEL} fillOpacity={0.94} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
       <text x={160} y={tableY + 5 * rowH + 58} fontFamily={SANS} fontSize={22} fill={INK}>{Z_ROWS[stepIdx].text}</text>
       <text x={160} y={tableY + 5 * rowH + 92} fontFamily={SANS} fontSize={18} fill={DIM}>
@@ -373,6 +351,190 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
   );
 };
 
-SCENES["bridge"] = BridgeScene;
-SCENES["sixobs"] = SixObsScene;
 SCENES["zmatrices"] = ZMatricesScene;
+
+/* ---------------- Divisive: top-down idea ---------------- */
+
+const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: number }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame / fps;
+  const duration = scene.end - scene.start;
+  const nStages = 3;
+  const { idx: stageIdx } = stageIndex(local, duration, nStages, 0.5);
+
+  // left: agglomerative bottom-up; right: divisive top-down
+  const leftX = 260, rightX = 1100;
+  const cy = 520;
+  const renderAgg = () => {
+    // many small dots -> one big
+    const pts = Array.from({ length: 9 }).map((_, i) => ({ x: leftX + (i % 3) * 60 - 60, y: cy + Math.floor(i / 3) * 60 - 60 }));
+    return (
+      <g>
+        <text x={leftX + 60} y={CONTENT_TOP + 20} textAnchor="middle" fontFamily={SANS} fontSize={28} fontWeight={700} fill={TEAL}>Agglomerative</text>
+        <text x={leftX + 60} y={CONTENT_TOP + 52} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>many singletons → merges</text>
+        {stageIdx === 0 ? pts.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={14} fill={TEAL} stroke={INK} strokeWidth={1.2} />) : null}
+        {stageIdx === 1 ? (
+          <g>
+            <circle cx={leftX + 30} cy={cy - 10} r={46} fill={TEAL} fillOpacity={0.35} stroke={TEAL} strokeWidth={2} />
+            <circle cx={leftX + 90} cy={cy - 10} r={46} fill={CORAL} fillOpacity={0.35} stroke={CORAL} strokeWidth={2} />
+            <circle cx={leftX + 60} cy={cy + 50} r={46} fill={"#2ca02c"} fillOpacity={0.35} stroke={"#2ca02c"} strokeWidth={2} />
+          </g>
+        ) : null}
+        {stageIdx >= 2 ? (
+          <circle cx={leftX + 60} cy={cy} r={90} fill={TEAL} fillOpacity={0.25} stroke={TEAL} strokeWidth={2.5} />
+        ) : null}
+      </g>
+    );
+  };
+  const renderDiv = () => {
+    return (
+      <g>
+        <text x={rightX} y={CONTENT_TOP + 20} textAnchor="middle" fontFamily={SANS} fontSize={28} fontWeight={700} fill={CORAL}>Divisive</text>
+        <text x={rightX} y={CONTENT_TOP + 52} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>one cluster → splits</text>
+        {stageIdx === 0 ? (
+          <circle cx={rightX} cy={cy} r={90} fill={CORAL} fillOpacity={0.25} stroke={CORAL} strokeWidth={2.5} />
+        ) : null}
+        {stageIdx === 1 ? (
+          <g>
+            <circle cx={rightX - 60} cy={cy} r={56} fill={TEAL} fillOpacity={0.35} stroke={TEAL} strokeWidth={2} />
+            <circle cx={rightX + 60} cy={cy} r={56} fill={CORAL} fillOpacity={0.35} stroke={CORAL} strokeWidth={2} />
+          </g>
+        ) : null}
+        {stageIdx >= 2 ? (
+          <g>
+            <circle cx={rightX - 90} cy={cy - 30} r={40} fill={TEAL} fillOpacity={0.35} stroke={TEAL} strokeWidth={2} />
+            <circle cx={rightX - 90} cy={cy + 40} r={40} fill={TEAL} fillOpacity={0.35} stroke={TEAL} strokeWidth={2} />
+            <circle cx={rightX + 60} cy={cy} r={56} fill={CORAL} fillOpacity={0.35} stroke={CORAL} strokeWidth={2} />
+          </g>
+        ) : null}
+      </g>
+    );
+  };
+  return (
+    <g>
+      {renderAgg()}
+      {renderDiv()}
+      <line x1={W / 2} y1={CONTENT_TOP + 80} x2={W / 2} y2={CONTENT_BOTTOM - 40} stroke={INK} strokeOpacity={0.12} strokeWidth={1.4} />
+    </g>
+  );
+};
+
+SCENES["divisive_topdown"] = DivisiveTopdownScene;
+
+/* ---------------- Divisive: baseline K-means ---------------- */
+
+const DivisiveBaselineScene: React.FC<{ t: number; data: any; scene: any; index: number }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame / fps;
+  const duration = scene.end - scene.start;
+  const nStages = 2;
+  const { idx: stageIdx } = stageIndex(local, duration, nStages, 0.5);
+
+  // points in two natural groups
+  const pts = [
+    { x: 320, y: 420 }, { x: 360, y: 460 }, { x: 400, y: 400 }, { x: 440, y: 470 },
+    { x: 900, y: 420 }, { x: 940, y: 460 }, { x: 980, y: 400 }, { x: 1020, y: 470 },
+  ];
+
+  return (
+    <g>
+      <text x={W / 2} y={CONTENT_TOP + 10} textAnchor="middle" fontFamily={SANS} fontSize={30} fontWeight={700} fill={INK}>Simple baseline: K-means with K = 2</text>
+      <text x={W / 2} y={CONTENT_TOP + 46} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>Split the current cluster, then recurse on each part.</text>
+      {/* panels */}
+      <g>
+        <text x={420} y={CONTENT_TOP + 90} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={TEAL}>Initialisation A</text>
+        {pts.map((p, i) => (
+          <circle key={i} cx={p.x} cy={p.y} r={16} fill={i < 4 ? TEAL : CORAL} stroke={INK} strokeWidth={1.2} />
+        ))}
+        {stageIdx >= 1 ? (
+          <line x1={680} y1={360} x2={680} y2={560} stroke={INK} strokeWidth={2.5} strokeDasharray="8 6" />
+        ) : null}
+      </g>
+      <g>
+        <text x={1000} y={CONTENT_TOP + 90} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={CORAL}>Initialisation B</text>
+        {pts.map((p, i) => (
+          <circle key={i} cx={p.x + 580} cy={p.y} r={16} fill={i % 2 === 0 ? TEAL : CORAL} stroke={INK} strokeWidth={1.2} />
+        ))}
+        {stageIdx >= 1 ? (
+          <line x1={1260} y1={360} x2={1260} y2={560} stroke={INK} strokeWidth={2.5} strokeDasharray="8 6" />
+        ) : null}
+      </g>
+      {stageIdx >= 1 ? (
+        <g>
+          <rect x={180} y={CONTENT_BOTTOM - 120} width={W - 360} height={90} rx={12} fill={PANEL} fillOpacity={0.94} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
+          <text x={220} y={CONTENT_BOTTOM - 86} fontFamily={SANS} fontSize={20} fill={INK}>
+            Different initialisations can split the same cluster in different ways.
+          </text>
+          <text x={220} y={CONTENT_BOTTOM - 56} fontFamily={SANS} fontSize={20} fill={INK}>
+            Split heights need not be monotone, so the result may not form a conventional dendrogram.
+          </text>
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+SCENES["divisive_baseline"] = DivisiveBaselineScene;
+
+/* ---------------- Divisive: Macnaughton-Smith intro ---------------- */
+
+const DivisiveMSScene: React.FC<{ t: number; data: any; scene: any; index: number }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame / fps;
+  const duration = scene.end - scene.start;
+  const nStages = 3;
+  const { idx: stageIdx } = stageIndex(local, duration, nStages, 0.5);
+
+  return (
+    <g>
+      <text x={W / 2} y={CONTENT_TOP + 10} textAnchor="middle" fontFamily={SANS} fontSize={32} fontWeight={700} fill={INK}>Macnaughton-Smith splinter-group procedure</text>
+      <text x={W / 2} y={CONTENT_TOP + 46} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>A deterministic divisive splitting rule.</text>
+
+      {/* groups visual */}
+      <g>
+        <rect x={180} y={CONTENT_TOP + 90} width={760} height={260} rx={16} fill={PANEL} fillOpacity={0.9} stroke={TEAL} strokeOpacity={0.3} strokeWidth={1.6} />
+        <text x={560} y={CONTENT_TOP + 124} textAnchor="middle" fontFamily={SANS} fontSize={24} fontWeight={700} fill={TEAL}>G — observations still in the original group</text>
+        <rect x={1000} y={CONTENT_TOP + 90} width={740} height={260} rx={16} fill={PANEL} fillOpacity={0.9} stroke={CORAL} strokeOpacity={0.3} strokeWidth={1.6} />
+        <text x={1370} y={CONTENT_TOP + 124} textAnchor="middle" fontFamily={SANS} fontSize={24} fontWeight={700} fill={CORAL}>H — new splinter group</text>
+      </g>
+
+      {/* score formula */}
+      <rect x={180} y={CONTENT_TOP + 380} width={W - 360} height={150} rx={12} fill={PANEL} fillOpacity={0.94} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
+      <text x={W / 2} y={CONTENT_TOP + 420} textAnchor="middle" fontFamily={MONO} fontSize={26} fill={INK}>
+        s(i) = (1/(|G|-1)) sum over j in G, j != i of d(i,j)  -  (1/|H|) sum over j in H of d(i,j)
+      </text>
+      <text x={W / 2} y={CONTENT_TOP + 460} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+        average dissimilarity to the rest of G  minus  average dissimilarity to H
+      </text>
+      <text x={W / 2} y={CONTENT_TOP + 500} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+        A positive score means the observation is, on average, closer to H.
+      </text>
+
+      {/* steps */}
+      <g>
+        {[
+          "1. Find the observation with the largest average dissimilarity to the rest of G; move it to H.",
+          "2. For each remaining observation, compute s(i).",
+          "3. Move the observation with the largest positive score to H.",
+          "4. Recalculate scores and repeat.",
+          "5. Stop when the largest remaining score is non-positive.",
+        ].map((step, i) => {
+          const visible = i <= stageIdx * 1 + (stageIdx >= 2 ? 2 : 0);
+          // reveal progressively: stage 0 -> first 2 steps, stage1 -> 4, stage2 -> all
+          const show = stageIdx === 0 ? i < 2 : stageIdx === 1 ? i < 4 : true;
+          return show ? (
+            <text key={i} x={200} y={CONTENT_TOP + 560 + i * 30} fontFamily={SANS} fontSize={20} fill={INK}>
+              {step}
+            </text>
+          ) : null;
+        })}
+      </g>
+    </g>
+  );
+};
+
+SCENES["divisive_ms"] = DivisiveMSScene;
+// build 0

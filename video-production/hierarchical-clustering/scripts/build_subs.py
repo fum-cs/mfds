@@ -87,7 +87,7 @@ def mmss(seconds: float) -> str:
 def write_narration(v: dict, total: float) -> str:
     narr = {sid: text for sid, text in v["narration_en"]}
     scene_ids = [sc["id"] for sc in v["scenes"]]
-    missing = [sid for sid in scene_ids if not narr.get(sid, "").strip()]
+    missing = [sid for sid in scene_ids if sid not in narr]
     extra = [sid for sid in narr if sid not in scene_ids]
     if missing or extra:
         raise ValueError(f"{v['key']} narration_en: missing={missing} extra={extra}")
@@ -209,3 +209,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# build 0

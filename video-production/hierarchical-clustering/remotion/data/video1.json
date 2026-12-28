@@ -4,15 +4,15 @@
  "filename": "01-hierarchical-clustering-en",
  "title_en": "Hierarchical Clustering",
  "fps": 30,
- "totalSeconds": 317.99,
- "durationInFrames": 9540,
+ "totalSeconds": 371.23,
+ "durationInFrames": 11137,
  "scenes": [
   {
    "id": "title",
    "start": 0.0,
-   "end": 12.47,
+   "end": 11.96,
    "from": 0,
-   "to": 374,
+   "to": 359,
    "slide": [
     "Hierarchical Clustering",
     "Nested partitions and dendrograms"
@@ -20,10 +20,10 @@
   },
   {
    "id": "motivation",
-   "start": 12.47,
-   "end": 29.89,
-   "from": 374,
-   "to": 897,
+   "start": 11.96,
+   "end": 28.97,
+   "from": 359,
+   "to": 869,
    "slide": [
     "Why hierarchy?",
     "One partition can hide structure"
@@ -31,21 +31,32 @@
   },
   {
    "id": "paradigms",
-   "start": 29.89,
-   "end": 52.27,
-   "from": 897,
-   "to": 1568,
+   "start": 28.97,
+   "end": 49.98,
+   "from": 869,
+   "to": 1499,
    "slide": [
     "Two paradigms",
     "Agglomerative vs divisive"
    ]
   },
   {
+   "id": "section_agglomerative",
+   "start": 49.98,
+   "end": 52.48,
+   "from": 1499,
+   "to": 1574,
+   "slide": [
+    "Agglomerative clustering",
+    "Bottom-up merging"
+   ]
+  },
+  {
    "id": "dendrogram",
-   "start": 52.27,
-   "end": 75.24,
-   "from": 1568,
-   "to": 2257,
+   "start": 52.48,
+   "end": 75.05,
+   "from": 1574,
+   "to": 2252,
    "slide": [
     "Reading a dendrogram",
     "Leaves, merges, heights, cuts"
@@ -53,10 +64,10 @@
   },
   {
    "id": "linkage",
-   "start": 75.24,
-   "end": 99.44,
-   "from": 2257,
-   "to": 2983,
+   "start": 75.05,
+   "end": 97.9,
+   "from": 2252,
+   "to": 2937,
    "slide": [
     "Linkage criteria",
     "Single, complete, group average"
@@ -64,10 +75,10 @@
   },
   {
    "id": "linkage_pairs",
-   "start": 99.44,
-   "end": 117.01,
-   "from": 2983,
-   "to": 3510,
+   "start": 97.9,
+   "end": 115.04,
+   "from": 2937,
+   "to": 3451,
    "slide": [
     "Linkage on two clusters",
     "Min, max, and mean"
@@ -75,10 +86,10 @@
   },
   {
    "id": "bridge",
-   "start": 117.01,
-   "end": 136.62,
-   "from": 3510,
-   "to": 4099,
+   "start": 115.04,
+   "end": 132.57,
+   "from": 3451,
+   "to": 3977,
    "slide": [
     "Chaining effect",
     "Three groups plus a bridge"
@@ -86,21 +97,43 @@
   },
   {
    "id": "sixobs",
-   "start": 136.62,
-   "end": 158.69,
-   "from": 4099,
-   "to": 4761,
+   "start": 132.57,
+   "end": 155.79,
+   "from": 3977,
+   "to": 4674,
    "slide": [
-    "Six observations on a line",
+    "Single linkage",
+    "A=0 B=1 C=3 D=8 E=9 F=15"
+   ]
+  },
+  {
+   "id": "sixobs_title_complete",
+   "start": 155.79,
+   "end": 157.79,
+   "from": 4674,
+   "to": 4734,
+   "slide": [
+    "Complete linkage",
+    "Same six observations"
+   ]
+  },
+  {
+   "id": "sixobs_complete",
+   "start": 157.79,
+   "end": 172.86,
+   "from": 4734,
+   "to": 5186,
+   "slide": [
+    "Complete linkage",
     "A=0 B=1 C=3 D=8 E=9 F=15"
    ]
   },
   {
    "id": "sixobs_linkage",
-   "start": 158.69,
-   "end": 175.99,
-   "from": 4761,
-   "to": 5280,
+   "start": 172.86,
+   "end": 189.48,
+   "from": 5186,
+   "to": 5684,
    "slide": [
     "Linkage on A,B versus C",
     "min=2, max=3, avg=2.5"
@@ -108,32 +141,65 @@
   },
   {
    "id": "zmatrices",
-   "start": 175.99,
-   "end": 202.33,
-   "from": 5280,
-   "to": 6070,
+   "start": 189.48,
+   "end": 215.17,
+   "from": 5684,
+   "to": 6455,
    "slide": [
     "SciPy linkage matrix Z",
     "Four columns explained"
    ]
   },
   {
-   "id": "divisive",
-   "start": 202.33,
-   "end": 225.52,
-   "from": 6070,
-   "to": 6766,
+   "id": "section_divisive",
+   "start": 215.17,
+   "end": 217.67,
+   "from": 6455,
+   "to": 6530,
    "slide": [
-    "Macnaughton-Smith divisive",
+    "Divisive clustering",
+    "Top-down splitting"
+   ]
+  },
+  {
+   "id": "divisive_topdown",
+   "start": 217.67,
+   "end": 235.25,
+   "from": 6530,
+   "to": 7058,
+   "slide": [
+    "Top-down idea",
+    "One cluster to many"
+   ]
+  },
+  {
+   "id": "divisive_baseline",
+   "start": 235.25,
+   "end": 258.03,
+   "from": 7058,
+   "to": 7741,
+   "slide": [
+    "A simple baseline",
+    "K-means with K=2"
+   ]
+  },
+  {
+   "id": "divisive_ms",
+   "start": 258.03,
+   "end": 280.88,
+   "from": 7741,
+   "to": 8426,
+   "slide": [
+    "Macnaughton-Smith",
     "Splinter-group procedure"
    ]
   },
   {
    "id": "divisive_example",
-   "start": 225.52,
-   "end": 257.9,
-   "from": 6766,
-   "to": 7737,
+   "start": 280.88,
+   "end": 311.06,
+   "from": 8426,
+   "to": 9332,
    "slide": [
     "Divisive split example",
     "A=0 B=0.2 C=0.4 D=5 E=5.2 F=5.4"
@@ -141,10 +207,10 @@
   },
   {
    "id": "advantages",
-   "start": 257.9,
-   "end": 291.82,
-   "from": 7737,
-   "to": 8755,
+   "start": 311.06,
+   "end": 344.44,
+   "from": 9332,
+   "to": 10333,
    "slide": [
     "Advantages and limitations",
     "Trade-offs of hierarchical clustering"
@@ -152,10 +218,10 @@
   },
   {
    "id": "summary",
-   "start": 291.82,
-   "end": 317.99,
-   "from": 8755,
-   "to": 9540,
+   "start": 344.44,
+   "end": 371.23,
+   "from": 10333,
+   "to": 11137,
    "slide": [
     "Summary",
     "Key ideas"
@@ -166,281 +232,341 @@
   {
    "id": "cue-01",
    "scene": "title",
-   "from": 33,
-   "to": 187,
-   "start": 1.1,
-   "end": 6.23,
+   "from": 16,
+   "to": 164,
+   "start": 0.55,
+   "end": 5.48,
    "file": "subs/video1/cue_01.png",
    "text": "Hierarchical clustering builds a nested sequence of partitions."
   },
   {
    "id": "cue-02",
    "scene": "title",
-   "from": 198,
-   "to": 352,
-   "start": 6.6,
-   "end": 11.72,
+   "from": 172,
+   "to": 312,
+   "start": 5.75,
+   "end": 10.41,
    "file": "subs/video1/cue_02.png",
    "text": "It displays the result as a dendrogram."
   },
   {
    "id": "cue-03",
    "scene": "motivation",
-   "from": 387,
-   "to": 623,
-   "start": 12.89,
-   "end": 20.76,
+   "from": 371,
+   "to": 602,
+   "start": 12.37,
+   "end": 20.06,
    "file": "subs/video1/cue_03.png",
    "text": "A single partition can hide useful structure."
   },
   {
    "id": "cue-04",
    "scene": "motivation",
-   "from": 635,
-   "to": 872,
-   "start": 21.18,
-   "end": 29.06,
+   "from": 614,
+   "to": 821,
+   "start": 20.47,
+   "end": 27.36,
    "file": "subs/video1/cue_04.png",
    "text": "A dendrogram shows a whole family of partitions."
   },
   {
    "id": "cue-05",
    "scene": "paradigms",
-   "from": 912,
-   "to": 1217,
-   "start": 30.4,
-   "end": 40.57,
+   "from": 884,
+   "to": 1172,
+   "start": 29.48,
+   "end": 39.08,
    "file": "subs/video1/cue_05.png",
    "text": "Agglomerative clustering is bottom-up."
   },
   {
    "id": "cue-06",
    "scene": "paradigms",
-   "from": 1232,
-   "to": 1538,
-   "start": 41.07,
-   "end": 51.25,
+   "from": 1187,
+   "to": 1445,
+   "start": 39.58,
+   "end": 48.17,
    "file": "subs/video1/cue_06.png",
    "text": "Divisive clustering is top-down."
   },
   {
    "id": "cue-07",
    "scene": "dendrogram",
-   "from": 1582,
-   "to": 1898,
-   "start": 52.75,
-   "end": 63.28,
+   "from": 1591,
+   "to": 1901,
+   "start": 53.02,
+   "end": 63.36,
    "file": "subs/video1/cue_07.png",
    "text": "Leaves are observations; height is merge dissimilarity."
   },
   {
    "id": "cue-08",
    "scene": "dendrogram",
-   "from": 1912,
-   "to": 2228,
-   "start": 63.75,
-   "end": 74.27,
+   "from": 1917,
+   "to": 2195,
+   "start": 63.91,
+   "end": 73.16,
    "file": "subs/video1/cue_08.png",
    "text": "A horizontal cut produces a partition."
   },
   {
    "id": "cue-09",
    "scene": "linkage",
-   "from": 2272,
-   "to": 2605,
-   "start": 75.74,
-   "end": 86.84,
+   "from": 2268,
+   "to": 2582,
+   "start": 75.6,
+   "end": 86.07,
    "file": "subs/video1/cue_09.png",
    "text": "Single uses the minimum cross-pair."
   },
   {
    "id": "cue-10",
    "scene": "linkage",
-   "from": 2620,
-   "to": 2953,
-   "start": 87.34,
-   "end": 98.43,
+   "from": 2599,
+   "to": 2880,
+   "start": 86.62,
+   "end": 95.99,
    "file": "subs/video1/cue_10.png",
    "text": "Complete uses the maximum; average uses all pairs."
   },
   {
    "id": "cue-11",
    "scene": "linkage_pairs",
-   "from": 2994,
-   "to": 3236,
-   "start": 99.81,
-   "end": 107.86,
+   "from": 2949,
+   "to": 3182,
+   "start": 98.31,
+   "end": 106.07,
    "file": "subs/video1/cue_11.png",
    "text": "Single selects the closest cross-pair."
   },
   {
    "id": "cue-12",
    "scene": "linkage_pairs",
-   "from": 3247,
-   "to": 3488,
-   "start": 108.22,
-   "end": 116.28,
+   "from": 3194,
+   "to": 3403,
+   "start": 106.48,
+   "end": 113.42,
    "file": "subs/video1/cue_12.png",
    "text": "Complete selects the farthest; average uses all."
   },
   {
    "id": "cue-13",
    "scene": "bridge",
-   "from": 3522,
-   "to": 3792,
-   "start": 117.41,
-   "end": 126.41,
+   "from": 3464,
+   "to": 3702,
+   "start": 115.46,
+   "end": 123.41,
    "file": "subs/video1/cue_13.png",
    "text": "Single linkage chains through the bridge."
   },
   {
    "id": "cue-14",
    "scene": "bridge",
-   "from": 3805,
-   "to": 4074,
-   "start": 126.82,
-   "end": 135.79,
+   "from": 3715,
+   "to": 3928,
+   "start": 123.82,
+   "end": 130.93,
    "file": "subs/video1/cue_14.png",
-   "text": "Complete and average keep groups separate."
+   "text": "Complete keeps groups separate."
   },
   {
    "id": "cue-15",
    "scene": "sixobs",
-   "from": 4111,
-   "to": 4417,
-   "start": 137.04,
-   "end": 147.23,
+   "from": 3994,
+   "to": 4313,
+   "start": 133.13,
+   "end": 143.78,
    "file": "subs/video1/cue_15.png",
    "text": "Six points on a line; distance is absolute difference."
   },
   {
    "id": "cue-16",
    "scene": "sixobs",
-   "from": 4430,
-   "to": 4735,
-   "start": 147.65,
-   "end": 157.84,
+   "from": 4330,
+   "to": 4616,
+   "start": 144.34,
+   "end": 153.87,
    "file": "subs/video1/cue_16.png",
-   "text": "First merges are shared; later merges differ."
+   "text": "Single linkage merges A-B and D-E, then C at height 2."
   },
   {
    "id": "cue-17",
-   "scene": "sixobs_linkage",
-   "from": 4771,
-   "to": 5010,
-   "start": 159.03,
-   "end": 167.01,
+   "scene": "sixobs_complete",
+   "from": 4744,
+   "to": 4948,
+   "start": 158.15,
+   "end": 164.92,
    "file": "subs/video1/cue_17.png",
-   "text": "Single gives 2, complete gives 3."
+   "text": "Complete linkage also starts with A-B and D-E."
   },
   {
    "id": "cue-18",
-   "scene": "sixobs_linkage",
-   "from": 5020,
-   "to": 5260,
-   "start": 167.34,
-   "end": 175.33,
+   "scene": "sixobs_complete",
+   "from": 4958,
+   "to": 5140,
+   "start": 165.28,
+   "end": 171.35,
    "file": "subs/video1/cue_18.png",
-   "text": "Group average gives 2.5."
+   "text": "C joins the A-B cluster at height 3."
   },
   {
    "id": "cue-19",
-   "scene": "zmatrices",
-   "from": 5294,
-   "to": 5661,
-   "start": 176.46,
-   "end": 188.69,
+   "scene": "sixobs_linkage",
+   "from": 5198,
+   "to": 5423,
+   "start": 173.26,
+   "end": 180.77,
    "file": "subs/video1/cue_19.png",
-   "text": "Each Z row matches one merge on the line."
+   "text": "Single gives 2, complete gives 3."
   },
   {
    "id": "cue-20",
-   "scene": "zmatrices",
-   "from": 5675,
-   "to": 6042,
-   "start": 189.17,
-   "end": 201.4,
+   "scene": "sixobs_linkage",
+   "from": 5435,
+   "to": 5637,
+   "start": 181.17,
+   "end": 187.89,
    "file": "subs/video1/cue_20.png",
-   "text": "Original indices 0 to 5; new clusters start at 6."
+   "text": "Group average gives 2.5."
   },
   {
    "id": "cue-21",
-   "scene": "divisive",
-   "from": 6083,
-   "to": 6404,
-   "start": 202.77,
-   "end": 213.48,
+   "scene": "zmatrices",
+   "from": 5703,
+   "to": 6058,
+   "start": 190.1,
+   "end": 201.92,
    "file": "subs/video1/cue_21.png",
-   "text": "Seed H with the farthest observation."
+   "text": "Each Z row matches one merge on the line."
   },
   {
    "id": "cue-22",
-   "scene": "divisive",
-   "from": 6418,
-   "to": 6739,
-   "start": 213.92,
-   "end": 224.62,
+   "scene": "zmatrices",
+   "from": 6076,
+   "to": 6394,
+   "start": 202.55,
+   "end": 213.12,
    "file": "subs/video1/cue_22.png",
-   "text": "Move when average to H exceeds average to G."
+   "text": "Original indices 0 to 5; new clusters start at 6."
   },
   {
    "id": "cue-23",
-   "scene": "divisive_example",
-   "from": 6783,
-   "to": 7234,
-   "start": 226.1,
-   "end": 241.13,
+   "scene": "divisive_topdown",
+   "from": 6543,
+   "to": 6782,
+   "start": 218.09,
+   "end": 226.06,
    "file": "subs/video1/cue_23.png",
-   "text": "B and C move to H; remaining scores are negative."
+   "text": "Divisive clustering starts with all observations in one cluster."
   },
   {
    "id": "cue-24",
-   "scene": "divisive_example",
-   "from": 7251,
-   "to": 7703,
-   "start": 241.71,
-   "end": 256.76,
+   "scene": "divisive_topdown",
+   "from": 6794,
+   "to": 7008,
+   "start": 226.48,
+   "end": 233.61,
    "file": "subs/video1/cue_24.png",
-   "text": "Final split: H equals A,B,C and G equals D,E,F."
+   "text": "It repeatedly splits a selected cluster into two."
   },
   {
    "id": "cue-25",
-   "scene": "advantages",
-   "from": 7755,
-   "to": 8228,
-   "start": 258.51,
-   "end": 274.25,
+   "scene": "divisive_baseline",
+   "from": 7074,
+   "to": 7387,
+   "start": 235.8,
+   "end": 246.24,
    "file": "subs/video1/cue_25.png",
-   "text": "Advantages: no K needed, nested, interpretable."
+   "text": "Apply K-means with K equals 2 at each split."
   },
   {
    "id": "cue-26",
-   "scene": "advantages",
-   "from": 8246,
-   "to": 8718,
-   "start": 274.86,
-   "end": 290.6,
+   "scene": "divisive_baseline",
+   "from": 7404,
+   "to": 7684,
+   "start": 246.79,
+   "end": 256.13,
    "file": "subs/video1/cue_26.png",
-   "text": "Limitations: greedy, scaling, O of N squared."
+   "text": "Initialisation and non-monotone heights limit this approach."
   },
   {
    "id": "cue-27",
-   "scene": "summary",
-   "from": 8772,
-   "to": 9129,
-   "start": 292.41,
-   "end": 304.31,
+   "scene": "divisive_ms",
+   "from": 7757,
+   "to": 8072,
+   "start": 258.58,
+   "end": 269.05,
    "file": "subs/video1/cue_27.png",
-   "text": "Bottom-up merges versus top-down splits."
+   "text": "G holds remaining observations; H is the splinter group."
   },
   {
    "id": "cue-28",
-   "scene": "summary",
-   "from": 9147,
-   "to": 9504,
-   "start": 304.9,
-   "end": 316.8,
+   "scene": "divisive_ms",
+   "from": 8088,
+   "to": 8369,
+   "start": 269.6,
+   "end": 278.97,
    "file": "subs/video1/cue_28.png",
+   "text": "Score is average to G minus average to H."
+  },
+  {
+   "id": "cue-29",
+   "scene": "divisive_example",
+   "from": 8444,
+   "to": 8849,
+   "start": 281.47,
+   "end": 294.98,
+   "file": "subs/video1/cue_29.png",
+   "text": "B and C move to H; remaining scores are negative."
+  },
+  {
+   "id": "cue-30",
+   "scene": "divisive_example",
+   "from": 8867,
+   "to": 9273,
+   "start": 295.57,
+   "end": 309.09,
+   "file": "subs/video1/cue_30.png",
+   "text": "Final split: H equals A,B,C and G equals D,E,F."
+  },
+  {
+   "id": "cue-31",
+   "scene": "advantages",
+   "from": 9348,
+   "to": 9820,
+   "start": 311.6,
+   "end": 327.35,
+   "file": "subs/video1/cue_31.png",
+   "text": "Advantages: no K needed, nested, interpretable."
+  },
+  {
+   "id": "cue-32",
+   "scene": "advantages",
+   "from": 9837,
+   "to": 10277,
+   "start": 327.9,
+   "end": 342.56,
+   "file": "subs/video1/cue_32.png",
+   "text": "Limitations: greedy, scaling, O of N squared."
+  },
+  {
+   "id": "cue-33",
+   "scene": "summary",
+   "from": 10352,
+   "to": 10720,
+   "start": 345.08,
+   "end": 357.34,
+   "file": "subs/video1/cue_33.png",
+   "text": "Bottom-up merges versus top-down splits."
+  },
+  {
+   "id": "cue-34",
+   "scene": "summary",
+   "from": 10739,
+   "to": 11068,
+   "start": 357.98,
+   "end": 368.94,
+   "file": "subs/video1/cue_34.png",
    "text": "Linkage choice changes the whole hierarchy."
   }
  ]

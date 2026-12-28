@@ -36,14 +36,20 @@ VIDEO = {
         ("title", "Hierarchical clustering builds a nested sequence of partitions and displays it as a dendrogram. In this video we learn how it works, how to read the tree, and how the choice of linkage changes the result."),
         ("motivation", "When the number of groups is not known in advance, a single partition can hide useful structure. Hierarchical clustering builds a nested family of partitions, so the analyst can inspect several values of K without rerunning the procedure. A dendrogram shows the whole family at once."),
         ("paradigms", "Agglomerative clustering is bottom-up. It starts with N singleton clusters and repeatedly merges the pair with the smallest inter-cluster dissimilarity. After N minus 1 merges, all observations belong to one cluster. Divisive clustering works top-down. It starts with all observations in one cluster and repeatedly splits a selected cluster into two."),
+        ("section_agglomerative", ""),
         ("dendrogram", "In an agglomerative dendrogram, leaves are observations, internal nodes are merges, and the height of a node is the dissimilarity at which its two children were joined. A horizontal cut produces a partition: lower cuts give more, smaller clusters; higher cuts give fewer, larger clusters. The heights are the algorithm's decisions, not proof that the data have a true tree structure."),
         ("linkage", "Agglomerative clustering needs a rule for comparing two clusters. Single linkage uses the minimum cross-cluster dissimilarity and can chain groups through nearby points. Complete linkage uses the maximum and favours compact clusters but is sensitive to distant pairs. Group average uses the mean of all cross-cluster pairs and offers a compromise. No single rule is universally best."),
         ("linkage_pairs", "Here are two fixed clusters, G and H. Single linkage selects the closest cross-pair. Complete linkage selects the farthest cross-pair. Group average uses every cross-pair equally. The three rules therefore require different amounts of evidence before two groups are considered close."),
-        ("bridge", "Here are the same three linkage rules on data with three compact groups plus a bridge joining the first two. The three panels use exactly the same data and the same number of merges. Single linkage absorbs the bridge and merges the two connected groups. Complete and group average keep the compact groups separate at the same stage."),
-        ("sixobs", "Consider six observations on a line: A at 0, B at 1, C at 3, D at 8, E at 9, F at 15. The distance is the absolute difference. The animation shows all six points becoming clusters under each method. The first two merges are shared: A with B and D with E at distance 1. Later merges and merge heights differ by linkage."),
+        ("bridge", "Here are the same two linkage rules on data with three compact groups plus a bridge joining the first two. Both panels use the same data and the same number of merges. Single linkage absorbs the bridge and merges the two connected groups. Complete linkage keeps the compact groups separate at the same stage."),
+        ("sixobs", "Consider six observations on a line: A at 0, B at 1, C at 3, D at 8, E at 9, F at 15. The distance is the absolute difference. Under single linkage, the first merges are A with B and D with E at distance 1. Then C joins the A-B cluster at height 2, and the two groups merge at height 5. The final merge with F occurs at height 6."),
+        ("sixobs_title_complete", ""),
+        ("sixobs_complete", "Now the same six observations under complete linkage. The first two merges are again A with B and D with E at distance 1. But C joins the A-B cluster at height 3 instead of 2. The later merges also differ, and the final merge occurs at height 15."),
         ("sixobs_linkage", "For cluster A,B versus C, single linkage gives min of 3 and 2, which is 2. Complete linkage gives max of 3 and 2, which is 3. Group average gives 3 plus 2 over 2, which is 2.5. The three rules join the same clusters but at different heights."),
         ("zmatrices", "SciPy records each merge in a linkage matrix Z with four columns: first cluster index, second cluster index, merge height, and number of observations in the new cluster. Using single linkage on the same six observations, the rows are revealed one at a time and each row is matched to its merge on the number line. Original observations have indices 0 to 5; the first new cluster is 6, and each merge creates the next index."),
-        ("divisive", "Divisive clustering splits top-down. The Macnaughton-Smith splinter-group procedure selects the observation farthest on average from the rest to seed a new group H, then moves each remaining observation when its average distance to H exceeds its average distance to the rest of G. The score is average to rest of G minus average to H. A positive score means the observation is closer to H."),
+        ("section_divisive", ""),
+        ("divisive_topdown", "Divisive clustering starts with all observations in one cluster and repeatedly splits a selected cluster into two. Agglomerative clustering does the opposite: it starts with many singleton clusters and repeatedly merges them. Both produce a nested family of partitions, but from opposite directions."),
+        ("divisive_baseline", "A simple divisive strategy is to apply K-means with K equals 2 to the current cluster and split recursively. However, the result depends on the K-means initialisation at every split, different initialisations can produce different hierarchies, and split heights need not be monotone. Such a sequence may be difficult to represent as a conventional dendrogram with a consistent vertical scale."),
+        ("divisive_ms", "The Macnaughton-Smith splinter-group procedure offers a deterministic alternative. Group G holds the observations still in the original cluster; group H is the new splinter group. The score s of i equals the average dissimilarity from i to the rest of G minus the average dissimilarity from i to H. A positive score means the observation is, on average, closer to H than to the rest of G."),
         ("divisive_example", "For A=0, B=0.2, C=0.4, D=5, E=5.2, F=5.4, the first splinter group is A. The scores are B 3.60, C 3.25, D minus 2.50, E minus 2.65, F minus 2.70. B moves to H, then C moves to H. The remaining scores are negative, so the procedure stops with H equals A,B,C and G equals D,E,F."),
         ("advantages", "Advantages: the number of clusters need not be specified when building the hierarchy; the dendrogram preserves nested groupings at several resolutions; many dissimilarity measures can be used; and the merge history is interpretable. Limitations: merges are greedy and irreversible; results depend on the distance measure, scaling, linkage, and outliers; single linkage can chain; complete linkage can be sensitive to distant pairs; storage is O of N squared; and a dendrogram always exists even without true hierarchical structure."),
         ("summary", "To summarise: agglomerative clustering performs N minus 1 merges bottom-up; divisive clustering repeatedly splits top-down. A linkage rule defines how observation dissimilarities become cluster dissimilarities. Single linkage can chain, complete favours compact clusters, and group average is the compromise. The linkage matrix records merges, heights, and sizes, and a dendrogram supports cuts at different resolutions."),
@@ -51,118 +57,165 @@ VIDEO = {
     "narration_fa": [],
     "scenes": [
         {
-            "id": 'title', "start": 0.0, "end": 12.47,
+            "id": 'title', "start": 0.0, "end": 11.96, "pause_after": 1.0,
             "slide": ['Hierarchical Clustering', 'Nested partitions and dendrograms'],
             "cues": [
-                (1.1, 6.23, 'Hierarchical clustering builds a nested sequence of partitions.'),
-                (6.6, 11.72, 'It displays the result as a dendrogram.')
+                (0.55, 5.48, 'Hierarchical clustering builds a nested sequence of partitions.'),
+                (5.75, 10.41, 'It displays the result as a dendrogram.')
             ],
         },
         {
-            "id": 'motivation', "start": 12.47, "end": 29.89,
+            "id": 'motivation', "start": 11.96, "end": 28.97, "pause_after": 0.8,
             "slide": ['Why hierarchy?', 'One partition can hide structure'],
             "cues": [
-                (12.89, 20.76, 'A single partition can hide useful structure.'),
-                (21.18, 29.06, 'A dendrogram shows a whole family of partitions.')
+                (12.37, 20.06, 'A single partition can hide useful structure.'),
+                (20.47, 27.36, 'A dendrogram shows a whole family of partitions.')
             ],
         },
         {
-            "id": 'paradigms', "start": 29.89, "end": 52.27,
+            "id": 'paradigms', "start": 28.97, "end": 49.98, "pause_after": 0.8,
             "slide": ['Two paradigms', 'Agglomerative vs divisive'],
             "cues": [
-                (30.4, 40.57, 'Agglomerative clustering is bottom-up.'),
-                (41.07, 51.25, 'Divisive clustering is top-down.')
+                (29.48, 39.08, 'Agglomerative clustering is bottom-up.'),
+                (39.58, 48.17, 'Divisive clustering is top-down.')
             ],
         },
         {
-            "id": 'dendrogram', "start": 52.27, "end": 75.24,
+            "id": 'section_agglomerative', "start": 49.98, "end": 52.48, "pause_after": 2.5,
+            "slide": ['Agglomerative clustering', 'Bottom-up merging'],
+            "cues": [
+
+            ],
+        },
+        {
+            "id": 'dendrogram', "start": 52.48, "end": 75.05, "pause_after": 0.8,
             "slide": ['Reading a dendrogram', 'Leaves, merges, heights, cuts'],
             "cues": [
-                (52.75, 63.28, 'Leaves are observations; height is merge dissimilarity.'),
-                (63.75, 74.27, 'A horizontal cut produces a partition.')
+                (53.02, 63.36, 'Leaves are observations; height is merge dissimilarity.'),
+                (63.91, 73.16, 'A horizontal cut produces a partition.')
             ],
         },
         {
-            "id": 'linkage', "start": 75.24, "end": 99.44,
+            "id": 'linkage', "start": 75.05, "end": 97.9, "pause_after": 0.8,
             "slide": ['Linkage criteria', 'Single, complete, group average'],
             "cues": [
-                (75.74, 86.84, 'Single uses the minimum cross-pair.'),
-                (87.34, 98.43, 'Complete uses the maximum; average uses all pairs.')
+                (75.6, 86.07, 'Single uses the minimum cross-pair.'),
+                (86.62, 95.99, 'Complete uses the maximum; average uses all pairs.')
             ],
         },
         {
-            "id": 'linkage_pairs', "start": 99.44, "end": 117.01,
+            "id": 'linkage_pairs', "start": 97.9, "end": 115.04, "pause_after": 0.8,
             "slide": ['Linkage on two clusters', 'Min, max, and mean'],
             "cues": [
-                (99.81, 107.86, 'Single selects the closest cross-pair.'),
-                (108.22, 116.28, 'Complete selects the farthest; average uses all.')
+                (98.31, 106.07, 'Single selects the closest cross-pair.'),
+                (106.48, 113.42, 'Complete selects the farthest; average uses all.')
             ],
         },
         {
-            "id": 'bridge', "start": 117.01, "end": 136.62,
+            "id": 'bridge', "start": 115.04, "end": 132.57, "pause_after": 0.8,
             "slide": ['Chaining effect', 'Three groups plus a bridge'],
             "cues": [
-                (117.41, 126.41, 'Single linkage chains through the bridge.'),
-                (126.82, 135.79, 'Complete and average keep groups separate.')
+                (115.46, 123.41, 'Single linkage chains through the bridge.'),
+                (123.82, 130.93, 'Complete keeps groups separate.')
             ],
         },
         {
-            "id": 'sixobs', "start": 136.62, "end": 158.69,
-            "slide": ['Six observations on a line', 'A=0 B=1 C=3 D=8 E=9 F=15'],
+            "id": 'sixobs', "start": 132.57, "end": 155.79, "pause_after": 0.8,
+            "slide": ['Single linkage', 'A=0 B=1 C=3 D=8 E=9 F=15'],
             "cues": [
-                (137.04, 147.23, 'Six points on a line; distance is absolute difference.'),
-                (147.65, 157.84, 'First merges are shared; later merges differ.')
+                (133.13, 143.78, 'Six points on a line; distance is absolute difference.'),
+                (144.34, 153.87, 'Single linkage merges A-B and D-E, then C at height 2.')
             ],
         },
         {
-            "id": 'sixobs_linkage', "start": 158.69, "end": 175.99,
+            "id": 'sixobs_title_complete', "start": 155.79, "end": 157.79, "pause_after": 2.0,
+            "slide": ['Complete linkage', 'Same six observations'],
+            "cues": [
+
+            ],
+        },
+        {
+            "id": 'sixobs_complete', "start": 157.79, "end": 172.86, "pause_after": 0.8,
+            "slide": ['Complete linkage', 'A=0 B=1 C=3 D=8 E=9 F=15'],
+            "cues": [
+                (158.15, 164.92, 'Complete linkage also starts with A-B and D-E.'),
+                (165.28, 171.35, 'C joins the A-B cluster at height 3.')
+            ],
+        },
+        {
+            "id": 'sixobs_linkage', "start": 172.86, "end": 189.48, "pause_after": 0.8,
             "slide": ['Linkage on A,B versus C', 'min=2, max=3, avg=2.5'],
             "cues": [
-                (159.03, 167.01, 'Single gives 2, complete gives 3.'),
-                (167.34, 175.33, 'Group average gives 2.5.')
+                (173.26, 180.77, 'Single gives 2, complete gives 3.'),
+                (181.17, 187.89, 'Group average gives 2.5.')
             ],
         },
         {
-            "id": 'zmatrices', "start": 175.99, "end": 202.33,
+            "id": 'zmatrices', "start": 189.48, "end": 215.17, "pause_after": 0.8,
             "slide": ['SciPy linkage matrix Z', 'Four columns explained'],
             "cues": [
-                (176.46, 188.69, 'Each Z row matches one merge on the line.'),
-                (189.17, 201.4, 'Original indices 0 to 5; new clusters start at 6.')
+                (190.1, 201.92, 'Each Z row matches one merge on the line.'),
+                (202.55, 213.12, 'Original indices 0 to 5; new clusters start at 6.')
             ],
         },
         {
-            "id": 'divisive', "start": 202.33, "end": 225.52,
-            "slide": ['Macnaughton-Smith divisive', 'Splinter-group procedure'],
+            "id": 'section_divisive', "start": 215.17, "end": 217.67, "pause_after": 2.5,
+            "slide": ['Divisive clustering', 'Top-down splitting'],
             "cues": [
-                (202.77, 213.48, 'Seed H with the farthest observation.'),
-                (213.92, 224.62, 'Move when average to H exceeds average to G.')
+
             ],
         },
         {
-            "id": 'divisive_example', "start": 225.52, "end": 257.9,
+            "id": 'divisive_topdown', "start": 217.67, "end": 235.25, "pause_after": 0.8,
+            "slide": ['Top-down idea', 'One cluster to many'],
+            "cues": [
+                (218.09, 226.06, 'Divisive clustering starts with all observations in one cluster.'),
+                (226.48, 233.61, 'It repeatedly splits a selected cluster into two.')
+            ],
+        },
+        {
+            "id": 'divisive_baseline', "start": 235.25, "end": 258.03, "pause_after": 0.8,
+            "slide": ['A simple baseline', 'K-means with K=2'],
+            "cues": [
+                (235.8, 246.24, 'Apply K-means with K equals 2 at each split.'),
+                (246.79, 256.13, 'Initialisation and non-monotone heights limit this approach.')
+            ],
+        },
+        {
+            "id": 'divisive_ms', "start": 258.03, "end": 280.88, "pause_after": 0.8,
+            "slide": ['Macnaughton-Smith', 'Splinter-group procedure'],
+            "cues": [
+                (258.58, 269.05, 'G holds remaining observations; H is the splinter group.'),
+                (269.6, 278.97, 'Score is average to G minus average to H.')
+            ],
+        },
+        {
+            "id": 'divisive_example', "start": 280.88, "end": 311.06, "pause_after": 0.8,
             "slide": ['Divisive split example', 'A=0 B=0.2 C=0.4 D=5 E=5.2 F=5.4'],
             "cues": [
-                (226.1, 241.13, 'B and C move to H; remaining scores are negative.'),
-                (241.71, 256.76, 'Final split: H equals A,B,C and G equals D,E,F.')
+                (281.47, 294.98, 'B and C move to H; remaining scores are negative.'),
+                (295.57, 309.09, 'Final split: H equals A,B,C and G equals D,E,F.')
             ],
         },
         {
-            "id": 'advantages', "start": 257.9, "end": 291.82,
+            "id": 'advantages', "start": 311.06, "end": 344.44, "pause_after": 0.8,
             "slide": ['Advantages and limitations', 'Trade-offs of hierarchical clustering'],
             "cues": [
-                (258.51, 274.25, 'Advantages: no K needed, nested, interpretable.'),
-                (274.86, 290.6, 'Limitations: greedy, scaling, O of N squared.')
+                (311.6, 327.35, 'Advantages: no K needed, nested, interpretable.'),
+                (327.9, 342.56, 'Limitations: greedy, scaling, O of N squared.')
             ],
         },
         {
-            "id": 'summary', "start": 291.82, "end": 317.99,
+            "id": 'summary', "start": 344.44, "end": 371.23, "pause_after": 1.0,
             "slide": ['Summary', 'Key ideas'],
             "cues": [
-                (292.41, 304.31, 'Bottom-up merges versus top-down splits.'),
-                (304.9, 316.8, 'Linkage choice changes the whole hierarchy.')
+                (345.08, 357.34, 'Bottom-up merges versus top-down splits.'),
+                (357.98, 368.94, 'Linkage choice changes the whole hierarchy.')
             ],
         },
     ],
 }
 
 VIDEOS = [VIDEO]
+
+# build 0

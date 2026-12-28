@@ -12,19 +12,25 @@ for sc in scenes:
     sid = sc["id"]
     old_start = sc["start"]; old_end = sc["end"]
     old_dur = old_end - old_start
-    audio_dur = durations[sid]
-    new_dur = audio_dur + 1.5
+    audio_dur = durations.get(sid, 0.0)
+    pause_after = sc.get("pause_after", 0.8)
+    new_dur = audio_dur + pause_after
     new_start = round(t, 2)
     new_end = round(t + new_dur, 2)
-    factor = new_dur / old_dur if old_dur > 0 else 1.0
+    # Cues are authored relative to the old scene span; scale them to the
+    # spoken audio duration so they stay aligned with the narration.
+    factor = audio_dur / old_dur if old_dur > 0 and audio_dur > 0 else 0.0
     new_cues = []
     for (a, b, text) in sc["cues"]:
         na = new_start + (a - old_start) * factor
         nb = new_start + (b - old_start) * factor
-        na = max(new_start, min(new_end - 0.1, na))
-        nb = max(na + 0.1, min(new_end, nb))
+        na = max(new_start, min(new_start + audio_dur - 0.1, na))
+        nb = max(na + 0.1, min(new_start + audio_dur, nb))
         new_cues.append((round(na, 2), round(nb, 2), text))
-    new_scenes.append({"id": sid, "start": new_start, "end": new_end, "slide": sc["slide"], "cues": new_cues})
+    new_scenes.append({
+        "id": sid, "start": new_start, "end": new_end,
+        "pause_after": pause_after, "slide": sc["slide"], "cues": new_cues,
+    })
     t = new_end
 
 VIDEO["scenes"] = new_scenes
@@ -36,7 +42,7 @@ j = src.rindex(end_marker) + len('],\n')
 lines = ['    "scenes": [']
 for sc in new_scenes:
     lines.append("        {")
-    lines.append(f'            "id": {sc["id"]!r}, "start": {sc["start"]}, "end": {sc["end"]},')
+    lines.append(f'            "id": {sc["id"]!r}, "start": {sc["start"]}, "end": {sc["end"]}, "pause_after": {sc["pause_after"]},')
     lines.append(f'            "slide": {sc["slide"]!r},')
     cues_str = ",\n".join(f'                ({a}, {b}, {text!r})' for (a, b, text) in sc["cues"])
     lines.append(f'            "cues": [\n{cues_str}\n            ],')
@@ -47,3 +53,5 @@ src_new = src[:i] + new_block + src[j:]
 (PROJ / "scripts" / "content_data.py").write_text(src_new, encoding="utf-8")
 print("new total:", new_scenes[-1]["end"])
 print("scenes:", len(new_scenes))
+
+# build 0
