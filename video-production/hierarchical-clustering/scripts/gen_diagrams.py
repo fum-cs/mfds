@@ -66,11 +66,11 @@ for k,ax in enumerate(axes):
     ax.scatter(A[:,0],A[:,1],c="#2f5f6b",s=60)
     ax.scatter(B[:,0],B[:,1],c="#c0492f",s=60,marker="s")
     for (i,j) in pairs:
-        ax.plot([A[i,0],B[j,0]],[A[i,1],B[j,1]],color="gray",alpha=0.3,lw=0.8)
+        ax.plot([A[i,0],B[j,0]],[A[i,1],B[j,1]],color="#64748b",alpha=0.62,lw=1.2)
     if k==0:
         i,j=single_pair
-        ax.plot([A[i,0],B[j,0]],[A[i,1],B[j,1]],"k-",lw=2.5)
-        ax.scatter([A[i,0],B[j,0]],[A[i,1],B[j,1]],c="black",s=120,zorder=5)
+        ax.plot([A[i,0],B[j,0]],[A[i,1],B[j,1]],"k-",lw=3.2)
+        ax.scatter([A[i,0],B[j,0]],[A[i,1],B[j,1]],c="black",s=145,zorder=5)
         ax.text(0.5,0.04,f"selected = {np.linalg.norm(A[i]-B[j]):.2f}",transform=ax.transAxes,ha="center",fontsize=9)
     elif k==1:
         i,j=complete_pair
@@ -79,7 +79,7 @@ for k,ax in enumerate(axes):
         ax.text(0.5,0.04,f"selected = {np.linalg.norm(A[i]-B[j]):.2f}",transform=ax.transAxes,ha="center",fontsize=9)
     else:
         for (i,j) in pairs:
-            ax.plot([A[i,0],B[j,0]],[A[i,1],B[j,1]],color="#7b2cbf",alpha=0.5,lw=1.2)
+            ax.plot([A[i,0],B[j,0]],[A[i,1],B[j,1]],color="#7b2cbf",alpha=0.72,lw=1.55)
         ax.text(0.5,0.04,f"mean of all {len(pairs)} pairs = {avg:.2f}",transform=ax.transAxes,ha="center",fontsize=9)
     ax.set_title(titles[k])
     ax.set_xlim(-0.5,6); ax.set_ylim(-0.8,2)
