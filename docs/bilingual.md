@@ -122,7 +122,7 @@ for i, c in enumerate(nb.cells):
 | exercise | تمرین |
 | hypersphere / hyper-sphere | اَبَرکره (نه «فراکره») |
 | high-dimensional | با ابعاد بالا (نه «بُعد بالا») |
-| curse of dimensionality | نفرین ابعاد (نه «نفرین بُعد») |
+| curse of dimensionality | نفرین ابعاد |
 | low-rank | رتبه پایین (نه «کم‌مرتبه») |
 | derivation | استنتاج (نه «اشتقاق») |
 | prototype | پیش‌نمونه |
