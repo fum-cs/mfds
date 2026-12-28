@@ -5,17 +5,17 @@ import { clamp01, smooth } from "../lib";
 
 const DIAGRAMS: Record<string, string> = {
   motivation: "diagrams/motivation.png",
-  agglomerative: "diagrams/agglomerative.png",
-  divisive: "diagrams/divisive.png",
+  paradigms: "diagrams/paradigms.png",
   dendrogram: "diagrams/dendrogram.png",
   linkage: "diagrams/linkage.png",
+  linkage_pairs: "diagrams/linkage.png",
   bridge: "diagrams/bridge.png",
-  invariance: "diagrams/invariance.png",
-  macnaughton: "diagrams/macnaughton.png",
-  images_intro: "diagrams/images_intro.png",
-  images_features: "diagrams/images_features.png",
-  images_ward: "diagrams/images_ward.png",
-  tumor: "diagrams/tumor.png",
+  sixobs: "diagrams/sixobs.png",
+  sixobs_linkage: "diagrams/sixobs_linkage.png",
+  zmatrices: "diagrams/zmatrices.png",
+  divisive: "diagrams/divisive.png",
+  divisive_example: "diagrams/divisive.png",
+  advantages: "diagrams/advantages.png",
   summary: "diagrams/summary.png",
 };
 
@@ -45,5 +45,4 @@ const makeScene = (id: string) => {
 
 const ids = Object.keys(DIAGRAMS);
 ids.forEach((id) => { SCENES[id] = makeScene(id); });
-// title scene: no diagram
 SCENES["title"] = () => null;

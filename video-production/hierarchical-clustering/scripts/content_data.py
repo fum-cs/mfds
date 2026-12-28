@@ -1,203 +1,165 @@
 VIDEO = {
     "key": "video1",
     "comp": "HcFundamentals",
-    "filename": "01-hierarchical-clustering",
+    "filename": "01-hierarchical-clustering-en",
     "narration_slug": "01-hierarchical-clustering",
     "title_en": "Hierarchical Clustering",
-    "title_fa": "خوشه‌بندی سلسله‌مراتبی",
+    "title_fa": "Hierarchical Clustering",
     "thumb_time": 60,
     "course_url": "https://fum-cs.github.io/mfds/notebooks/high-dimensional-spaces/Hierarchical-Clustering.html",
     "source_url": "https://github.com/fum-cs/mfds/blob/main/notebooks/high-dimensional-spaces/Hierarchical-Clustering.ipynb",
     "tags": ["Hierarchical clustering", "Agglomerative", "Divisive", "Dendrogram", "Single linkage",
-             "Complete linkage", "Group average", "Ward linkage", "Image clustering",
-             "خوشه‌بندی سلسله‌مراتبی", "دندروگرام", "پیوند"],
+             "Complete linkage", "Group average", "Chaining effect", "Macnaughton-Smith", "SciPy linkage"],
     "objectives": [
-        "Explain why a single partition can hide structure and how a hierarchy helps.",
         "Distinguish agglomerative (bottom-up) and divisive (top-down) clustering.",
-        "Read a dendrogram and interpret a horizontal cut.",
-        "Define single, complete, and group-average linkage and their characteristic behaviour.",
-        "Explain scale invariance of single and complete linkage.",
-        "Apply Ward hierarchical clustering to the nine-image example.",
+        "Read a dendrogram and obtain a partition by cutting it.",
+        "Define single, complete, and group-average linkage.",
+        "Calculate the three linkages by hand on the six-observation example.",
+        "Read the four columns of SciPy's linkage matrix.",
+        "Explain the chaining effect on the bridge example.",
+        "Work through the Macnaughton-Smith divisive splitting procedure.",
+        "State the main advantages and limitations of hierarchical clustering.",
     ],
     "description_en": (
         "An instructional video on hierarchical clustering: agglomerative and divisive strategies, "
-        "dendrograms and cuts, linkage criteria (single, complete, group average, Ward), "
-        "a bridge example comparing the three linkages, scale invariance, Macnaughton-Smith divisive "
-        "splitting, and a Ward dendrogram of nine photographs by mean CIELAB colour."
+        "dendrograms and cuts, linkage criteria (single, complete, group average), a six-observation "
+        "numerical example with SciPy linkage matrices, the chaining effect on a bridge example, "
+        "Macnaughton-Smith divisive splitting, and advantages and limitations."
     ),
-    "description_fa": (
-        "ویدیوی آموزشی دربارهٔ خوشه‌بندی سلسله‌مراتبی: راهبردهای تجمعی و تقسیمی، دندروگرام و برش، "
-        "معیارهای پیوند (تک، کامل، میانگین گروهی، وارد)، مثال پل برای مقایسهٔ سه پیوند، "
-        "ناورداپی تحت تبدیل‌های یکنواخت، تقسیم تقسیمی مک‌ناتن–اسمیت، و دندروگرام وارد نه تصویر "
-        "بر اساس میانگین رنگ CIELAB."
-    ),
+    "description_fa": "Hierarchical Clustering.",
     "attribution": (
         "Course material: MFDS (Mathematical Foundations of Data Science), Department of Computer Science, "
-        "Ferdowsi University of Mashhad; instructor Mahmood Amintoosi. Notebooks: Hierarchical-Clustering.ipynb, "
-        "Image-Clustering.ipynb. Repository notice states CC0 licensing."
+        "Ferdowsi University of Mashhad; instructor Mahmood Amintoosi. Notebook: Hierarchical-Clustering.ipynb. "
+        "Repository notice states CC0 licensing."
     ),
     "narration_en": [
         ("title", "Hierarchical clustering builds a nested sequence of partitions and displays it as a dendrogram. In this video we learn how it works, how to read the tree, and how the choice of linkage changes the result."),
         ("motivation", "When the number of groups is not known in advance, a single partition can hide useful structure. Hierarchical clustering builds a nested family of partitions, so the analyst can inspect several values of K without rerunning the procedure. A dendrogram shows the whole family at once."),
-        ("agglomerative", "Agglomerative clustering is bottom-up. It starts with N singleton clusters and repeatedly merges the pair with the smallest inter-cluster dissimilarity. After N minus 1 merges, all observations belong to one cluster. Every step is a binary merge, so the result is a binary tree."),
-        ("divisive", "Divisive clustering works top-down. It starts with all observations in one cluster and repeatedly splits a selected cluster into two. Different divisive algorithms need not make the same decisions, and the sequence of splits need not be monotone unless the method guarantees nesting."),
+        ("paradigms", "Agglomerative clustering is bottom-up. It starts with N singleton clusters and repeatedly merges the pair with the smallest inter-cluster dissimilarity. After N minus 1 merges, all observations belong to one cluster. Divisive clustering works top-down. It starts with all observations in one cluster and repeatedly splits a selected cluster into two."),
         ("dendrogram", "In an agglomerative dendrogram, leaves are observations, internal nodes are merges, and the height of a node is the dissimilarity at which its two children were joined. A horizontal cut produces a partition: lower cuts give more, smaller clusters; higher cuts give fewer, larger clusters. The heights are the algorithm's decisions, not proof that the data have a true tree structure."),
         ("linkage", "Agglomerative clustering needs a rule for comparing two clusters. Single linkage uses the minimum cross-cluster dissimilarity and can chain groups through nearby points. Complete linkage uses the maximum and favours compact clusters but is sensitive to distant pairs. Group average uses the mean of all cross-cluster pairs and offers a compromise. No single rule is universally best."),
-        ("bridge", "Here is the same data for all three rules: three compact groups plus a bridge joining the first two. Single linkage absorbs the bridge early and merges the two connected groups. Complete and group average resist this chaining and keep the compact groups separate."),
-        ("invariance", "Single and complete linkage depend only on the ordering of dissimilarities, so a strictly increasing transformation preserves their merge order. Group average does not have this property, because the average of transformed values is not the transform of the average."),
-        ("macnaughton", "The Macnaughton-Smith divisive algorithm avoids K-means' dependence on starting values. It picks the observation farthest on average from the rest, seeds a new group with it, then moves each remaining observation to that group when its average distance to the new group exceeds its average distance to the old one. The result is nested by construction."),
-        ("images_intro", "Now an application: nine photographs, three flowers, three oceans, three tigers. The task is to recover the three groups from the pixels alone, with no labels."),
-        ("images_features", "Each image becomes one feature vector: the image is converted to CIELAB, and the mean colour vector per image is used. The filenames and categories are never used as features; they are used only for scoring after clustering."),
-        ("images_ward", "Ward linkage is applied to these nine feature vectors. It merges clusters by the smallest increase in within-cluster sum of squares. The dendrogram shows the merge history, and a horizontal cut at three clusters recovers the three series exactly. Reordering the images by the dendrogram leaves shows tigers, then flowers, then oceans."),
-        ("tumor", "In the tumour microarray setting, the number of groups is often unknown. K-means with different K does not give a nested family, so its partitions need not refine one another. A dendrogram provides a nested family, which is useful when the number of groups is uncertain. The hierarchical analysis itself is left as an exercise."),
-        ("summary", "To summarise: agglomerative clustering performs N minus 1 merges; divisive clustering repeatedly splits. A dendrogram is readable because merge heights are monotone, and a horizontal cut chooses K after the fact. Single linkage chains, complete linkage gives compact clusters, group average is the compromise. Hierarchical clustering gives a nested family, which K-means does not."),
+        ("linkage_pairs", "Here are two fixed clusters, G and H. Single linkage selects the closest cross-pair. Complete linkage selects the farthest cross-pair. Group average uses every cross-pair equally. The three rules therefore require different amounts of evidence before two groups are considered close."),
+        ("bridge", "Now the same three rules on data with three compact groups plus a bridge joining the first two. Single linkage absorbs the bridge early and merges the two connected groups. Complete and group average resist this chaining and keep the compact groups separate."),
+        ("sixobs", "Consider six observations on a line: A at 0, B at 1, C at 3, D at 8, E at 9, F at 15. The Euclidean distance is the absolute difference. The smallest distance is 1, attained by both A,B and D,E, so the first two merges are these pairs. After them the clusters are A,B, C, D,E, and F."),
+        ("sixobs_linkage", "For cluster A,B versus C, single linkage gives min of 3 and 2, which is 2. Complete linkage gives max of 3 and 2, which is 3. Group average gives 3 plus 2 over 2, which is 2.5. The three rules join the same clusters but at different heights."),
+        ("zmatrices", "SciPy records each merge in a linkage matrix Z with four columns: first cluster index, second cluster index, merge height, and number of observations in the new cluster. Original observations have indices 0 to 5; new clusters receive 6, 7, and so on. The three matrices for single, complete, and average linkage are shown."),
+        ("divisive", "Divisive clustering splits top-down. The Macnaughton-Smith splinter-group procedure selects the observation farthest on average from the rest to seed a new group H, then moves each remaining observation when its average distance to H exceeds its average distance to the rest of G. The score is average to rest of G minus average to H. A positive score means the observation is closer to H."),
+        ("divisive_example", "For A=0, B=0.2, C=0.4, D=5, E=5.2, F=5.4, the first splinter group is A. The scores are B 3.60, C 3.25, D minus 2.50, E minus 2.65, F minus 2.70. B moves to H, then C moves to H. The remaining scores are negative, so the procedure stops with H equals A,B,C and G equals D,E,F."),
+        ("advantages", "Advantages: the number of clusters need not be specified when building the hierarchy; the dendrogram preserves nested groupings at several resolutions; many dissimilarity measures can be used; and the merge history is interpretable. Limitations: merges are greedy and irreversible; results depend on the distance measure, scaling, linkage, and outliers; single linkage can chain; complete linkage can be sensitive to distant pairs; storage is O of N squared; and a dendrogram always exists even without true hierarchical structure."),
+        ("summary", "To summarise: agglomerative clustering performs N minus 1 merges bottom-up; divisive clustering repeatedly splits top-down. A linkage rule defines how observation dissimilarities become cluster dissimilarities. Single linkage can chain, complete favours compact clusters, and group average is the compromise. The linkage matrix records merges, heights, and sizes, and a dendrogram supports cuts at different resolutions."),
     ],
-    "narration_fa": [
-        ("title", "خوشه‌بندی سلسله‌مراتبی یک دنبالهٔ تو در تو از افرازها می‌سازد و آن را به‌صورت دندروگرام نمایش می‌دهد. در این ویدیو می‌بینیم چگونه کار می‌کند، چگونه درخت را بخوانیم و اینکه انتخاب پیوند نتیجه را چگونه عوض می‌کند."),
-        ("motivation", "وقتی تعداد گروه‌ها از پیش مشخص نیست، یک افراز واحد می‌تواند ساختار مفید را پنهان کند. خوشه‌بندی سلسله‌مراتبی یک خانوادهٔ تو در تو از افرازها می‌سازد، طوری که تحلیل‌گر می‌تواند چند مقدار مختلف K را بدون اجرای دوبارهٔ روش بررسی کند. دندروگرام کل این خانواده را یک‌جا نشان می‌دهد."),
-        ("agglomerative", "خوشه‌بندی تجمعی یک روش پایین به بالا است. با N خوشهٔ تک‌عضوی شروع می‌کند و در هر مرحله دو خوشه‌ای را که کمترین ناهمسانی بین‌خوشه‌ای را دارند ادغام می‌کند. پس از N منهای یک ادغام، همهٔ مشاهده‌ها در یک خوشه‌اند. هر گام یک ادغام دوتایی است، پس نتیجه یک درخت دودویی است."),
-        ("divisive", "خوشه‌بندی تقسیمی برعکس کار می‌کند: بالا به پایین. با یک خوشهٔ حاوی همهٔ مشاهده‌ها شروع می‌کند و در هر مرحله یک خوشهٔ انتخاب‌شده را به دو خوشه تقسیم می‌کند. الگوریتم‌های تقسیمی مختلف ممکن است تصمیم‌های متفاوتی بگیرند و دنبالهٔ تقسیم‌ها فقط در صورتی تو در تو است که روش آن را تضمین کند."),
-        ("dendrogram", "در دندروگرام تجمعی، برگ‌ها مشاهده‌ها، گره‌های داخلی ادغام‌ها و ارتفاع یک گره ناهمسانی‌ای است که دو فرزندش در آن ادغام شدند. یک برش افقی یک افراز می‌دهد: برش پایین‌تر خوشه‌های بیشتر و کوچک‌تر، برش بالاتر خوشه‌های کمتر و بزرگ‌تر می‌دهد. ارتفاع‌ها تصمیم‌های الگوریتم‌اند، نه دلیلی بر اینکه داده‌ها واقعاً ساختار درختی دارند."),
-        ("linkage", "خوشه‌بندی تجمعی به یک قاعده برای مقایسهٔ دو خوشه نیاز دارد. پیوند تک از کمترین ناهمسانی بین‌خوشه‌ای استفاده می‌کند و می‌تواند گروه‌ها را از راه نقطه‌های نزدیک به هم به هم زنجیر کند. پیوند کامل از بیشترین ناهمسانی استفاده می‌کند و خوشه‌های فشرده را ترجیح می‌دهد ولی به جفت‌های دور حساس است. پیوند میانگین گروهی میانگین همهٔ ناهمسانی‌های بین‌خوشه‌ای را می‌گیرد و یک حد وسط است. هیچ پیوندی همیشه بهترین نیست."),
-        ("bridge", "اینجا همان داده برای هر سه پیوند است: سه گروه فشرده به‌علاوهٔ یک پل که دو گروه اول را به هم وصل می‌کند. پیوند تک پل را زود ادغام می‌کند و دو گروه متصل را یکی می‌کند. پیوند کامل و میانگین گروهی در برابر این زنجیره‌سازی مقاومت می‌کنند و گروه‌های فشرده را جدا نگه می‌دارند."),
-        ("invariance", "پیوند تک و پیوند کامل فقط به ترتیب ناهمسانی‌ها وابسته‌اند، پس یک تبدیل یکنواخت اکید ترتیب ادغام آن‌ها را حفظ می‌کند. پیوند میانگین گروهی این ویژگی را ندارد، چون میانگین مقادیر تبدیل‌شده برابر تبدیل میانگین نیست."),
-        ("macnaughton", "الگوریتم تقسیمی مک‌ناتن–اسمیت وابستگی به مقداردهی اولیه را حذف می‌کند. مشاهده‌ای را که به‌طور میانگین دورترین از بقیه است انتخاب می‌کند و یک گروه جدید با آن شروع می‌کند؛ سپس هر مشاهدهٔ باقی‌مانده را وقتی میانگین فاصله‌اش تا گروه جدید از میانگین فاصله‌اش تا گروه قدیمی بیشتر شود به گروه جدید منتقل می‌کند. نتیجه به‌ساختار تو در تو است."),
-        ("images_intro", "حالا یک کاربرد: نه عکس، سه گل، سه اقیانوس، سه ببر. هدف بازیابی سه گروه فقط از روی پیکسل‌ها، بدون هیچ برچسب."),
-        ("images_features", "هر عکس به یک بردار ویژگی تبدیل می‌شود: عکس به CIELAB تبدیل می‌شود و بردار میانگین رنگ هر عکس استفاده می‌شود. نام فایل‌ها و دسته‌ها هرگز به‌عنوان ویژگی استفاده نمی‌شوند؛ فقط برای نمره‌دهی پس از خوشه‌بندی به کار می‌روند."),
-        ("images_ward", "پیوند وارد بر این نه بردار ویژگی اعمال می‌شود. خوشه‌ها را بر اساس کمترین افزایش در مجموع مربعات درون‌خوشه‌ای ادغام می‌کند. دندروگرام تاریخچهٔ ادغام‌ها را نشان می‌دهد و یک برش افقی در سه خوشه هر سه دسته را دقیقاً بازیابی می‌کند. مرتب‌سازی عکس‌ها بر اساس برگ‌های دندروگرام، اول ببرها، سپس گل‌ها، سپس اقیانوس‌ها را نشان می‌دهد."),
-        ("tumor", "در دادهٔ ریزآرایهٔ تومور، تعداد گروه‌ها اغلب نامشخص است. K-means با Kهای مختلف یک خانوادهٔ تو در تو نمی‌دهد، پس افرازهایش لزوماً یکدیگر را پالایش نمی‌کنند. دندروگرام یک خانوادهٔ تو در تو فراهم می‌کند که وقتی تعداد گروه‌ها نامشخص است مفید است. خود تحلیل سلسله‌مراتبی به‌عنوان تمرین گذاشته می‌شود."),
-        ("summary", "خلاصه: خوشه‌بندی تجمعی N منهای یک ادغام انجام می‌دهد؛ خوشه‌بندی تقسیمی به‌طور مکرر تقسیم می‌کند. دندروگرام به‌خاطر یکنواختی ارتفاع‌های ادغام خوانا است و برش افقی K را پس از فرایند انتخاب می‌کند. پیوند تک زنجیره می‌سازد، پیوند کامل خوشه‌های فشرده می‌دهد، میانگین گروهی حد وسط است. خوشه‌بندی سلسله‌مراتبی یک خانوادهٔ تو در تو می‌دهد که K-means نمی‌دهد."),
-    ],
+    "narration_fa": [],
     "scenes": [
         {
-            "id": 'title', "start": 0.0, "end": 15.22,
+            "id": 'title', "start": 0.0, "end": 12.87,
             "slide": ['Hierarchical Clustering', 'Nested partitions and dendrograms'],
             "cues": [
-                (0.95, 7.61, 'خوشه\u200cبندی سلسله\u200cمراتبی یک دنبالهٔ تو در تو از افرازها می\u200cسازد.'),
-                (7.99, 14.46, 'و آن را به\u200cصورت دندروگرام نمایش می\u200cدهد.')
+                (1.14, 6.43, 'Hierarchical clustering builds a nested sequence of partitions.'),
+                (6.81, 12.1, 'It displays the result as a dendrogram.')
             ],
         },
         {
-            "id": 'motivation', "start": 15.22, "end": 36.8,
-            "slide": ['Why hierarchy?', 'One partition can hide structure; a dendrogram shows a family'],
+            "id": 'motivation', "start": 12.87, "end": 30.07,
+            "slide": ['Why hierarchy?', 'One partition can hide structure'],
             "cues": [
-                (15.44, 19.54, 'وقتی تعداد گروه\u200cها از پیش مشخص نیست، یک افراز واحد می\u200cتواند ساختار را پنهان کند.'),
-                (19.64, 24.93, 'خوشه\u200cبندی سلسله\u200cمراتبی یک خانوادهٔ تو در تو از افرازها می\u200cسازد.'),
-                (25.04, 30.33, 'پس تحلیل\u200cگر چند مقدار مختلف K را بدون اجرای دوباره بررسی می\u200cکند.'),
-                (30.43, 36.58, 'دندروگرام کل این خانواده را یک\u200cجا نشان می\u200cدهد.')
+                (13.28, 21.06, 'A single partition can hide useful structure.'),
+                (21.47, 29.25, 'A dendrogram shows a whole family of partitions.')
             ],
         },
         {
-            "id": 'agglomerative', "start": 36.8, "end": 55.62,
-            "slide": ['Agglomerative (bottom-up)', 'N singletons -> N-1 merges -> one cluster'],
+            "id": 'paradigms', "start": 30.07, "end": 52.14,
+            "slide": ['Two paradigms', 'Agglomerative vs divisive'],
             "cues": [
-                (36.97, 40.98, 'خوشه\u200cبندی تجمعی یک روش پایین به بالا است.'),
-                (41.07, 45.16, 'با N خوشهٔ تک\u200cعضوی شروع می\u200cکند.'),
-                (45.25, 49.35, 'در هر مرحله دو خوشهٔ نزدیک\u200cترین را ادغام می\u200cکند.'),
-                (49.43, 55.45, 'پس از N منهای یک ادغام همهٔ مشاهده\u200cها در یک خوشه\u200cاند.')
+                (30.57, 40.6, 'Agglomerative clustering is bottom-up.'),
+                (41.1, 51.14, 'Divisive clustering is top-down.')
             ],
         },
         {
-            "id": 'divisive', "start": 55.62, "end": 76.12,
-            "slide": ['Divisive (top-down)', 'One cluster -> repeated splits'],
+            "id": 'dendrogram', "start": 52.14, "end": 75.47,
+            "slide": ['Reading a dendrogram', 'Leaves, merges, heights, cuts'],
             "cues": [
-                (55.89, 62.45, 'خوشه\u200cبندی تقسیمی برعکس کار می\u200cکند: بالا به پایین.'),
-                (62.59, 69.29, 'با یک خوشهٔ حاوی همهٔ مشاهده\u200cها شروع می\u200cکند.'),
-                (69.42, 75.85, 'در هر مرحله یک خوشه را به دو خوشه تقسیم می\u200cکند.')
+                (52.63, 63.32, 'Leaves are observations; height is merge dissimilarity.'),
+                (63.8, 74.49, 'A horizontal cut produces a partition.')
             ],
         },
         {
-            "id": 'dendrogram', "start": 76.12, "end": 99.9,
-            "slide": ['Reading a dendrogram', 'Leaves, merges, heights, horizontal cuts'],
-            "cues": [
-                (76.36, 82.06, 'در دندروگرام، برگ\u200cها مشاهده\u200cها و گره\u200cهای داخلی ادغام\u200cها هستند.'),
-                (82.18, 88.01, 'ارتفاع یک گره ناهمسانی ادغام دو فرزندش است.'),
-                (88.13, 93.96, 'یک برش افقی یک افراز می\u200cدهد.'),
-                (94.07, 99.66, 'برش پایین\u200cتر خوشه\u200cهای بیشتر و کوچک\u200cتر می\u200cدهد.')
-            ],
-        },
-        {
-            "id": 'linkage', "start": 99.9, "end": 131.6,
+            "id": 'linkage', "start": 75.47, "end": 99.27,
             "slide": ['Linkage criteria', 'Single, complete, group average'],
             "cues": [
-                (100.15, 106.24, 'پیوند تک از کمترین ناهمسانی بین\u200cخوشه\u200cای استفاده می\u200cکند.'),
-                (106.37, 112.58, 'پیوند کامل از بیشترین ناهمسانی استفاده می\u200cکند.'),
-                (112.71, 118.92, 'پیوند میانگین گروهی میانگین همهٔ ناهمسانی\u200cها را می\u200cگیرد.'),
-                (119.05, 125.26, 'پیوند تک می\u200cتواند گروه\u200cها را زنجیر کند.'),
-                (125.39, 131.35, 'پیوند کامل خوشه\u200cهای فشرده را ترجیح می\u200cدهد.')
+                (75.96, 86.88, 'Single uses the minimum cross-pair.'),
+                (87.37, 98.28, 'Complete uses the maximum; average uses all pairs.')
             ],
         },
         {
-            "id": 'bridge', "start": 131.6, "end": 152.34,
-            "slide": ['Compare linkages on one data set', 'Three groups plus a bridge'],
+            "id": 'linkage_pairs', "start": 99.27, "end": 116.88,
+            "slide": ['Linkage on two clusters', 'Min, max, and mean'],
             "cues": [
-                (131.78, 136.21, 'همان داده برای هر سه پیوند: سه گروه فشرده به\u200cعلاوهٔ یک پل.'),
-                (136.3, 140.82, 'پیوند تک پل را زود ادغام می\u200cکند.'),
-                (140.91, 145.43, 'پیوند کامل و میانگین گروهی در برابر زنجیره\u200cسازی مقاوم\u200cاند.'),
-                (145.52, 152.16, 'گروه\u200cهای فشرده را جدا نگه می\u200cدارند.')
+                (99.64, 107.71, 'Single selects the closest cross-pair.'),
+                (108.07, 116.15, 'Complete selects the farthest; average uses all.')
             ],
         },
         {
-            "id": 'invariance', "start": 152.34, "end": 168.88,
-            "slide": ['Scale invariance', 'Single and complete: yes; group average: not always'],
+            "id": 'bridge', "start": 116.88, "end": 131.51,
+            "slide": ['Chaining effect', 'Three groups plus a bridge'],
             "cues": [
-                (152.6, 158.96, 'پیوند تک و کامل فقط به ترتیب ناهمسانی\u200cها وابسته\u200cاند.'),
-                (159.09, 165.57, 'یک تبدیل یکنواخت اکید ترتیب ادغام آن\u200cها را حفظ می\u200cکند.'),
-                (165.7, 168.62, 'میانگین گروهی این ویژگی را ندارد.')
+                (117.18, 123.89, 'Single linkage can chain through the bridge.'),
+                (124.2, 130.89, 'Complete and average resist chaining.')
             ],
         },
         {
-            "id": 'macnaughton', "start": 168.88, "end": 193.98,
-            "slide": ['Macnaughton-Smith divisive', 'A nested top-down split'],
+            "id": 'sixobs', "start": 131.51, "end": 153.4,
+            "slide": ['Six observations on a line', 'A=0 B=1 C=3 D=8 E=9 F=15'],
             "cues": [
-                (169.21, 177.25, 'الگوریتم تقسیمی مک\u200cناتن–اسمیت وابستگی به مقداردهی اولیه را حذف می\u200cکند.'),
-                (177.41, 185.61, 'دورترین مشاهده را انتخاب و گروه جدید را با آن شروع می\u200cکند.'),
-                (185.78, 193.65, 'نتیجه به\u200cساختار تو در تو است.')
+                (131.93, 142.03, 'Six points on a line; distance is absolute difference.'),
+                (142.45, 152.55, 'First merges: A,B and D,E at distance 1.')
             ],
         },
         {
-            "id": 'images_intro', "start": 193.98, "end": 201.8,
-            "slide": ['Applied example: images', 'Nine photographs, no labels'],
+            "id": 'sixobs_linkage', "start": 153.4, "end": 170.36,
+            "slide": ['Linkage on A,B versus C', 'min=2, max=3, avg=2.5'],
             "cues": [
-                (194.14, 197.89, 'حالا یک کاربرد: نه عکس، سه گل، سه اقیانوس، سه ببر.'),
-                (197.97, 201.64, 'هدف بازیابی سه گروه فقط از روی پیکسل\u200cها، بدون برچسب.')
+                (153.73, 161.56, 'Single gives 2, complete gives 3.'),
+                (161.88, 169.71, 'Group average gives 2.5.')
             ],
         },
         {
-            "id": 'images_features', "start": 201.8, "end": 217.54,
-            "slide": ['Feature representation', 'Mean CIELAB colour per image'],
+            "id": 'zmatrices', "start": 170.36, "end": 192.15,
+            "slide": ['SciPy linkage matrix Z', 'Four columns explained'],
             "cues": [
-                (202.01, 207.05, 'هر عکس به یک بردار ویژگی تبدیل می\u200cشود.'),
-                (207.15, 212.29, 'عکس به CIELAB تبدیل می\u200cشود و بردار میانگین رنگ استفاده می\u200cشود.'),
-                (212.4, 217.33, 'نام فایل\u200cها هرگز به\u200cعنوان ویژگی استفاده نمی\u200cشوند.')
+                (170.75, 180.87, 'Z records cluster indices, height, and size.'),
+                (181.26, 191.38, 'Original indices 0 to 5; new clusters start at 6.')
             ],
         },
         {
-            "id": 'images_ward', "start": 217.54, "end": 241.12,
-            "slide": ['Ward dendrogram of images', 'Cut at three clusters recovers the series'],
+            "id": 'divisive', "start": 192.15, "end": 215.5,
+            "slide": ['Macnaughton-Smith divisive', 'Splinter-group procedure'],
             "cues": [
-                (217.78, 223.44, 'پیوند وارد بر این نه بردار ویژگی اعمال می\u200cشود.'),
-                (223.55, 229.33, 'خوشه\u200cها را بر اساس کمترین افزایش در مجموع مربعات درون\u200cخوشه\u200cای ادغام می\u200cکند.'),
-                (229.45, 235.22, 'دندروگرام تاریخچهٔ ادغام\u200cها را نشان می\u200cدهد.'),
-                (235.34, 240.88, 'برش در سه خوشه هر سه دسته را دقیقاً بازیابی می\u200cکند.')
+                (192.59, 203.38, 'Seed H with the farthest observation.'),
+                (203.82, 214.6, 'Move when average to H exceeds average to G.')
             ],
         },
         {
-            "id": 'tumor', "start": 241.12, "end": 263.3,
-            "slide": ['Tumour microarray connection', 'Nested family when K is uncertain'],
+            "id": 'divisive_example', "start": 215.5, "end": 247.16,
+            "slide": ['Divisive split example', 'A=0 B=0.2 C=0.4 D=5 E=5.2 F=5.4'],
             "cues": [
-                (241.47, 249.99, 'در دادهٔ ریزآرایهٔ تومور، تعداد گروه\u200cها اغلب نامشخص است.'),
-                (250.17, 258.86, 'K-means با Kهای مختلف یک خانوادهٔ تو در تو نمی\u200cدهد.'),
-                (259.04, 262.95, 'دندروگرام یک خانوادهٔ تو در تو فراهم می\u200cکند.')
+                (216.07, 230.76, 'B and C move to H; remaining scores are negative.'),
+                (231.33, 246.04, 'Final split: H equals A,B,C and G equals D,E,F.')
             ],
         },
         {
-            "id": 'summary', "start": 263.3, "end": 290.6,
-            "slide": ['Summary', 'N-1 merges; dendrogram; cuts choose K'],
+            "id": 'advantages', "start": 247.16, "end": 281.69,
+            "slide": ['Advantages and limitations', 'Trade-offs of hierarchical clustering'],
             "cues": [
-                (263.66, 272.4, 'خوشه\u200cبندی تجمعی N منهای یک ادغام انجام می\u200cدهد.'),
-                (272.58, 281.5, 'دندروگرام به\u200cخاطر یکنواختی ارتفاع\u200cهای ادغام خوانا است.'),
-                (281.68, 290.24, 'خوشه\u200cبندی سلسله\u200cمراتبی یک خانوادهٔ تو در تو می\u200cدهد.')
+                (247.78, 263.8, 'Advantages: no K needed, nested, interpretable.'),
+                (264.42, 280.45, 'Limitations: greedy, scaling, O of N squared.')
+            ],
+        },
+        {
+            "id": 'summary', "start": 281.69, "end": 308.68,
+            "slide": ['Summary', 'Key ideas'],
+            "cues": [
+                (282.3, 294.57, 'Bottom-up merges versus top-down splits.'),
+                (295.18, 307.46, 'Linkage choice changes the whole hierarchy.')
             ],
         },
     ],
