@@ -25,6 +25,8 @@ Design and help produce mathematically correct, pedagogically coherent, visually
 - English is used for headings, labels, equations, pseudocode, and code.
 - Use concise, clear academic English and short readable statements.
 - Text and equations must remain legible on a phone. Avoid dense paragraphs and tiny labels.
+- For 1920×1080 clips, use approximately 24 px or larger for normal English explanatory text and 20 px as a practical minimum for secondary labels; use larger sizes for titles and key concepts. Small axis ticks may be smaller only when unavoidable.
+- The opening title scene must contain a meaningful topic-related visual (for example, a dendrogram or cluster-merging illustration), not just a background with subtitles. Never leave the opening frames visually empty.
 - Reveal equations and diagrams in the order concepts are explained. Do not overload a slide.
 - Keep terminology and visual hierarchy consistent across clips.
 
@@ -33,7 +35,10 @@ Design and help produce mathematically correct, pedagogically coherent, visually
 - Persian subtitles are explanatory and natural, not literal word-for-word translations. Assume the student may have limited English proficiency; communicate the full educational point needed to understand the screen.
 - Keep cues concise and comfortably readable, preferably one well-formed line when possible.
 - Preserve mathematical meaning and explain unfamiliar terminology briefly where needed.
-- Preserve the established Persian font and its size. If the panel is too tall or text wraps, first revise panel geometry, timing, or wording; do not shrink the font as a shortcut.
+- Use a fixed Persian subtitle strip height of **100 px at 1920×1080**. This is the course-wide standard, approximately 23% shorter than the previous 130 px strip. Do not apply another percentage reduction to this value in later clips: keep the same 100 px standard across the series unless the instructor explicitly changes it.
+- Position the subtitle strip and its background tray consistently at the bottom, with a safe bottom margin. At 1920×1080, a suitable baseline is a 100 px text strip inside an approximately 142 px bottom tray; adapt vertical coordinates proportionally only when the output resolution changes.
+- Preserve the established Persian font family and readable font size. Fit up to two concise lines within the fixed strip by adjusting wording, line breaks, and timing—not by progressively shrinking the font or changing the standard strip height.
+- Persian subtitles must use proper right-to-left shaping, alignment, punctuation, and mixed-script handling. Validate rendered Persian glyph shaping in actual frames, not only in the SRT text.
 - Check RTL layout, punctuation, mixed Persian/English text, numerals, and references to equations.
 
 ## Visual language
