@@ -14,17 +14,17 @@ export const BLUE = "#2B6CB0";
 export const SANS = '"DejaVu Sans", sans-serif';
 export const MONO = '"DejaVu Sans Mono", monospace';
 
-// Compact subtitle tray: 130 px strip, safe bottom margin.
-export const SUB_TRAY_TOP = 902;
+// Fixed Persian subtitle strip: 100 px strip inside ~142 px bottom tray.
+export const SUB_TRAY_TOP = 938;
 export const SUB_STRIP_X = 40;
-export const SUB_STRIP_Y = 926;
+export const SUB_STRIP_Y = 959;
 export const SUB_STRIP_W = 1840;
-export const SUB_STRIP_H = 130;
+export const SUB_STRIP_H = 100;
 
 export const TITLE_Y = 138;
 export const SUBTITLE_Y = 176;
 export const CONTENT_TOP = 212;
-export const CONTENT_BOTTOM = 884;
+export const CONTENT_BOTTOM = 920;
 
 export type SceneInfo = {
   id: string;

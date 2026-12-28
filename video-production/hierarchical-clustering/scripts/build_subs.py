@@ -1,4 +1,4 @@
-"""Build English subtitle strips, SRT files, timing props, and narration scripts."""
+"""Build Persian subtitle strips, Persian SRT, timing props, and content docs."""
 from __future__ import annotations
 import json
 from pathlib import Path
@@ -7,8 +7,8 @@ from PIL import Image, ImageDraw, ImageFont
 from content_data import VIDEOS
 
 ROOT = Path(__file__).resolve().parents[1]
-FONT = ROOT / "assets" / "fonts" / "DejaVuSans.ttf"
-PUB_SUBS = ROOT / "public" / "subs"
+FONT = ROOT / "assets" / "fonts" / "Yas.ttf"
+PUB_SUBS = ROOT / "public" / "subs" / "fa"
 SUBS_OUT = ROOT / "subtitles"
 REM_DATA = ROOT / "remotion" / "data"
 CONTENT_OUT = ROOT / "scripts" / "content"
@@ -18,22 +18,22 @@ for d in (PUB_SUBS, SUBS_OUT, REM_DATA, CONTENT_OUT, NARR_OUT, DELIV):
     d.mkdir(parents=True, exist_ok=True)
 
 FPS = 30
-STRIP_W, STRIP_H = 1840, 130
+STRIP_W, STRIP_H = 1840, 100
 SS = 2
-FONT_SIZE = 40
-LINE_H = 50
+FONT_SIZE = 36
+LINE_H = 44
 MAX_W = 1760
-LEFT_INSET = 40
+RIGHT_INSET = 40
 INK = (20, 23, 26, 255)
 STROKE = (255, 255, 255, 240)
 
 
-def wrap_ltr(text: str, font, draw, max_w: float) -> list[str]:
+def wrap_rtl(text: str, font, draw, max_w: float) -> list[str]:
     words = text.split()
     lines, cur = [], ""
     for w in words:
-        trial = (cur + " " + w).strip()
-        width = draw.textlength(trial, font=font)
+        trial = (cur + " " + w).strip() if cur else w
+        width = draw.textlength(trial, font=font, direction="rtl", language="fa")
         if width <= max_w or not cur:
             cur = trial
         else:
@@ -49,7 +49,7 @@ def render_strip(text: str, out: Path) -> tuple[int, list[str], float]:
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     font = ImageFont.truetype(str(FONT), FONT_SIZE * SS)
-    lines = wrap_ltr(text, font, draw, MAX_W * SS)
+    lines = wrap_rtl(text, font, draw, MAX_W * SS)
     if len(lines) > 2:
         words = text.split()
         mid = len(words) // 2
@@ -58,10 +58,12 @@ def render_strip(text: str, out: Path) -> tuple[int, list[str], float]:
     y = (H - total_h) / 2
     max_line_w = 0.0
     for line in lines:
-        max_line_w = max(max_line_w, draw.textlength(line, font=font) / SS)
+        lw = draw.textlength(line, font=font, direction="rtl", language="fa") / SS
+        max_line_w = max(max_line_w, lw)
         draw.text(
-            (LEFT_INSET * SS, y + (LINE_H * SS) / 2),
-            line, font=font, fill=INK, anchor="lm",
+            (W - RIGHT_INSET * SS, y + (LINE_H * SS) / 2),
+            line, font=font, fill=INK, anchor="rm",
+            direction="rtl", language="fa",
             stroke_width=2 * SS, stroke_fill=STROKE,
         )
         y += LINE_H * SS
@@ -96,7 +98,7 @@ def write_narration(v: dict, total: float) -> str:
         f"# English narration script — Video {vid}: {v['title_en']}\n\n"
         f"- **Video:** {vid}\n"
         f"- **Title:** {v['title_en']}\n"
-        f"- **Language:** English\n"
+        f"- **Language:** English (not used in final silent clip)\n"
         f"- **Total duration:** {mmss(total)} ({total:.0f} s)\n\n"
         "Timings follow the final scene timeline.\n\n"
     )
@@ -124,8 +126,8 @@ def write_metadata(v: dict, total: float) -> str:
 ## Video
 - File: `{v['filename']}.mp4`
 - Duration: {total:.0f} s ({mmss(total)})
-- Format: 1920x1080, 30 fps, H.264; narrated version has audio, silent version has no audio
-- On-screen language: English; subtitles: English
+- Format: 1920x1080, 30 fps, H.264; no audio
+- On-screen language: English; subtitles: Persian
 
 ## Title
 {v['title_en']}
@@ -167,8 +169,8 @@ def main() -> None:
             md.append("**Slide text**\n\n")
             for line in sc["slide"]:
                 md.append(f"- {line}\n")
-            md.append("\n**English subtitles**\n\n")
-            for (a, b, text) in sc["cues"]:
+            md.append("\n**Persian subtitles**\n\n")
+            for (a, b, text) in sc.get("cues_fa", []):
                 n += 1
                 if not (sc["start"] <= a < b <= sc["end"]):
                     raise ValueError(f"{key} {sc['id']}: cue {n} outside scene bounds ({a}-{b})")
@@ -177,7 +179,7 @@ def main() -> None:
                 if nlines > 2 or maxw > MAX_W:
                     raise ValueError(f"{key} cue {n}: layout overflow ({nlines} lines, {maxw:.0f}px): {text}")
                 clip_report.append({"video": key, "cue": n, "lines": nlines, "max_width_px": round(maxw, 1), "duration": round(b - a, 1)})
-                cues.append({"id": f"cue-{n:02d}", "scene": sc["id"], "from": round(a * FPS), "to": round(b * FPS), "start": a, "end": b, "file": f"subs/{key}/cue_{n:02d}.png", "text": text})
+                cues.append({"id": f"cue-{n:02d}", "scene": sc["id"], "from": round(a * FPS), "to": round(b * FPS), "start": a, "end": b, "file": f"subs/fa/{key}/cue_{n:02d}.png", "text": text})
                 srt.append(f"{n}\n{srt_ts(a)} --> {srt_ts(b)}\n{text}\n")
                 md.append(f"- `{a:05.1f}–{b:05.1f}` {text}\n")
             md.append("\n")
@@ -186,14 +188,14 @@ def main() -> None:
             scenes.append({"id": sc["id"], "start": sc["start"], "end": sc["end"], "from": round(sc["start"] * FPS), "to": round(sc["end"] * FPS), "slide": sc["slide"]})
         props = {"key": key, "comp": v["comp"], "filename": v["filename"], "title_en": v["title_en"], "fps": FPS, "totalSeconds": total, "durationInFrames": round(total * FPS), "scenes": scenes, "cues": cues}
         (REM_DATA / f"{key}.json").write_text(json.dumps(props, ensure_ascii=False, indent=1), encoding="utf-8")
-        (SUBS_OUT / f"{v['filename']}.en.srt").write_text("\n".join(srt), encoding="utf-8")
+        (SUBS_OUT / f"{v['filename']}.fa.srt").write_text("\n".join(srt), encoding="utf-8")
         (CONTENT_OUT / f"{v['filename']}.md").write_text("".join(md), encoding="utf-8")
 
         en_script = write_narration(v, total)
         ddir = DELIV / v["filename"]
         ddir.mkdir(parents=True, exist_ok=True)
         (ddir / "narration-en.md").write_text(en_script, encoding="utf-8")
-        (ddir / "subtitles.en.srt").write_text("\n".join(srt), encoding="utf-8")
+        (ddir / "subtitles.fa.srt").write_text("\n".join(srt), encoding="utf-8")
         (ddir / "metadata.md").write_text(write_metadata(v, total), encoding="utf-8")
         nslug = v["narration_slug"]
         (NARR_OUT / f"{nslug}.en.md").write_text(en_script, encoding="utf-8")

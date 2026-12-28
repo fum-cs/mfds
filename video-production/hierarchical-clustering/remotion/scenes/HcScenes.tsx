@@ -85,7 +85,51 @@ const TitleCardScene: React.FC<{ t: number; data: any; scene: any; index: number
   );
 };
 
-SCENES["title"] = () => null;
+/* ---------------- Title intro scene (no blank opening) ---------------- */
+
+const TitleIntroScene: React.FC<{ t: number; data: any; scene: any; index: number }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame / fps;
+  const op = 1;
+  // dendrogram illustration on the right
+  const leaves = ["A", "B", "C", "D", "E", "F"];
+  const leafX = [300, 420, 540, 660, 780, 900].map((v) => v + 900);
+  const baseY = 720;
+  const h1 = 560, h2 = 560, h3 = 480, h4 = 360, h5 = 280;
+  return (
+    <g opacity={op}>
+      <text x={420} y={CONTENT_TOP + 120} textAnchor="middle" fontFamily={SANS} fontSize={62} fontWeight={700} fill={INK}>
+        Hierarchical Clustering
+      </text>
+      <text x={420} y={CONTENT_TOP + 170} textAnchor="middle" fontFamily={SANS} fontSize={24} fill={TEAL}>
+        Nested partitions · Agglomerative and divisive strategies · Dendrograms
+      </text>
+      <line x1={200} y1={CONTENT_TOP + 200} x2={640} y2={CONTENT_TOP + 200} stroke={CORAL} strokeWidth={3} />
+      {/* dendrogram */}
+      <g>
+        {/* leaves */}
+        {leaves.map((name, i) => (
+          <g key={name}>
+            <line x1={leafX[i]} y1={baseY} x2={leafX[i]} y2={baseY + 20} stroke={INK} strokeWidth={1.6} />
+            <text x={leafX[i]} y={baseY + 46} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={INK}>{name}</text>
+          </g>
+        ))}
+        {/* merges */}
+        <polyline points={`${leafX[0]},${baseY} ${leafX[0]},${h1} ${leafX[1]},${h1} ${leafX[1]},${baseY}`} fill="none" stroke={TEAL} strokeWidth={2.4} />
+        <polyline points={`${leafX[3]},${baseY} ${leafX[3]},${h2} ${leafX[4]},${h2} ${leafX[4]},${baseY}`} fill="none" stroke={TEAL} strokeWidth={2.4} />
+        <polyline points={`${leafX[2]},${baseY} ${leafX[2]},${h3} ${((leafX[0]+leafX[1])/2)},${h3} ${((leafX[0]+leafX[1])/2)},${h1}`} fill="none" stroke={GOLD} strokeWidth={2.4} />
+        <polyline points={`${((leafX[3]+leafX[4])/2)},${h2} ${((leafX[3]+leafX[4])/2)},${h4} ${((leafX[0]+leafX[2])/2)},${h4} ${((leafX[0]+leafX[2])/2)},${h3}`} fill="none" stroke={CORAL} strokeWidth={2.4} />
+        <polyline points={`${leafX[5]},${baseY} ${leafX[5]},${h5} ${((leafX[3]+leafX[4]+leafX[0]+leafX[2])/4)},${h5} ${((leafX[3]+leafX[4]+leafX[0]+leafX[2])/4)},${h4}`} fill="none" stroke={BLUE} strokeWidth={2.4} />
+      </g>
+      <text x={1380} y={CONTENT_BOTTOM - 20} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+        Leaves: observations · Height: merge dissimilarity
+      </text>
+    </g>
+  );
+};
+
+SCENES["title"] = TitleIntroScene;
 SCENES["section_agglomerative"] = TitleCardScene;
 SCENES["section_divisive"] = TitleCardScene;
 SCENES["sixobs_title_complete"] = TitleCardScene;
@@ -279,6 +323,14 @@ const Z_ROWS = [
   { row: [5, 9, 6, 6], text: "Merge F (index 5) with cluster 9 at distance 6. Final cluster contains all six observations." },
 ];
 
+const ZMERGES = [
+  { a: 0, b: 1, h: 1, newId: 6, members: [0, 1] },
+  { a: 3, b: 4, h: 1, newId: 7, members: [3, 4] },
+  { a: 2, b: 6, h: 2, newId: 8, members: [0, 1, 2] },
+  { a: 7, b: 8, h: 5, newId: 9, members: [0, 1, 2, 3, 4] },
+  { a: 5, b: 9, h: 6, newId: 10, members: [0, 1, 2, 3, 4, 5] },
+];
+
 const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -286,66 +338,132 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
   const duration = scene.end - scene.start;
   const nStages = 5;
   const { idx: stepIdx } = stageIndex(local, duration, nStages, 0.5);
+  const done = stepIdx + 1;
 
-  const points = SD.points as number[];
   const names = SD.names as string[];
-  const labels = SD.methods.single.labels[stepIdx + 1] as number[];
-  const repMap: Record<number, number> = {};
-  labels.forEach((lab, pi) => {
-    if (repMap[lab] === undefined || pi < repMap[lab]) repMap[lab] = pi;
+  const obsPos = [0, 1, 3, 8, 9, 15];
+  const leafX = (c: number) => 1080 + (c / 15) * 700;
+  const SixColors = [TEAL, CORAL, GOLD, BLUE, "#2ca02c", "#777777"];
+
+  // cluster state after `done` merges
+  const clusterOf: number[] = [0, 1, 2, 3, 4, 5];
+  const clusterMembers: Record<number, number[]> = { 0: [0], 1: [1], 2: [2], 3: [3], 4: [4], 5: [5] };
+  const clusterHeight: Record<number, number> = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  const clusterX: Record<number, number> = {};
+  for (let i = 0; i < 6; i++) clusterX[i] = leafX(obsPos[i]);
+  for (let m = 0; m < done; m++) {
+    const mg = ZMERGES[m];
+    const newId = mg.newId;
+    const members = mg.members;
+    clusterMembers[newId] = members;
+    clusterHeight[newId] = mg.h;
+    clusterX[newId] = members.reduce((s, i) => s + leafX(obsPos[i]), 0) / members.length;
+    members.forEach((i) => { clusterOf[i] = newId; });
+    // remove children? keep for dendrogram
+  }
+  // current top-level clusters
+  const topClusters = new Set(clusterOf);
+  // group obs by top cluster
+  const groups: Record<number, number[]> = {};
+  clusterOf.forEach((cl, i) => {
+    if (!groups[cl]) groups[cl] = [];
+    groups[cl].push(i);
   });
 
-  const SixColors = [TEAL, CORAL, GOLD, BLUE, "#2ca02c", "#777777"];
-  const xPix = (c: number) => 260 + ((c + 1) / 17) * (W - 520);
-  const lineY = 290;
-  const tableX = 260;
-  const tableY = 430;
-  const rowH = 52;
+  const tableX = 120;
+  const tableY = 460;
+  const rowH = 46;
+  const lineY = 270;
+
+  // dendrogram area
+  const dendroTop = 420;
+  const dendroBottom = lineY;
+  const hScale = (h: number) => dendroBottom - (h / 6) * (dendroBottom - dendroTop);
 
   return (
     <g>
-      <text x={W / 2} y={CONTENT_TOP + 10} textAnchor="middle" fontFamily={SANS} fontSize={30} fontWeight={700} fill={INK}>
+      <text x={W / 2} y={CONTENT_TOP + 6} textAnchor="middle" fontFamily={SANS} fontSize={30} fontWeight={700} fill={INK}>
         SciPy linkage matrix Z — single linkage
       </text>
-      <line x1={260} y1={lineY} x2={W - 260} y2={lineY} stroke={INK} strokeOpacity={0.35} strokeWidth={1.6} />
-      {points.map((c, i) => {
-        const lab = labels[i];
-        const rep = repMap[lab];
+      {/* LEFT: Z matrix */}
+      <text x={tableX} y={CONTENT_TOP + 46} fontFamily={MONO} fontSize={18} fill={TEAL} fontWeight={700}>
+        row   c1   c2   height   size
+      </text>
+      {Z_ROWS.map((zr, i) => {
+        const visible = i < done;
+        const active = i === stepIdx;
+        const y = CONTENT_TOP + 80 + i * rowH;
+        return (
+          <g key={i} opacity={visible ? 1 : 0.3}>
+            {active ? <rect x={tableX - 6} y={y - 26} width={520} height={rowH - 4} rx={8} fill={CORAL} fillOpacity={0.12} /> : null}
+            {active ? <rect x={tableX - 6} y={y - 26} width={5} height={rowH - 4} rx={2} fill={CORAL} /> : null}
+            <text x={tableX + 8} y={y} fontFamily={MONO} fontSize={22} fill={active ? CORAL : INK} fontWeight={active ? 700 : 400}>{i + 1}</text>
+            <text x={tableX + 70} y={y} fontFamily={MONO} fontSize={22} fill={INK}>{zr.row[0]}</text>
+            <text x={tableX + 140} y={y} fontFamily={MONO} fontSize={22} fill={INK}>{zr.row[1]}</text>
+            <text x={tableX + 220} y={y} fontFamily={MONO} fontSize={22} fill={INK}>{zr.row[2]}</text>
+            <text x={tableX + 320} y={y} fontFamily={MONO} fontSize={22} fill={INK}>{zr.row[3]}</text>
+          </g>
+        );
+      })}
+      <rect x={tableX - 6} y={CONTENT_TOP + 80 + 5 * rowH + 12} width={520} height={86} rx={10} fill={PANEL} fillOpacity={0.94} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
+      <text x={tableX + 8} y={CONTENT_TOP + 80 + 5 * rowH + 40} fontFamily={SANS} fontSize={16} fill={INK}>{Z_ROWS[stepIdx].text}</text>
+      <text x={tableX + 8} y={CONTENT_TOP + 80 + 5 * rowH + 66} fontFamily={SANS} fontSize={14} fill={DIM}>
+        Indices 0-5 are observations; new clusters start at 6.
+      </text>
+      {/* RIGHT: number line (compact) */}
+      <line x1={1000} y1={lineY} x2={1840} y2={lineY} stroke={INK} strokeOpacity={0.35} strokeWidth={1.6} />
+      {obsPos.map((c, i) => {
+        const cl = clusterOf[i];
+        const rep = Math.min(...clusterMembers[cl]);
         const color = SixColors[rep % SixColors.length];
+        const x = leafX(c);
         return (
           <g key={i}>
-            <circle cx={xPix(c)} cy={lineY} r={10} fill={color} stroke={INK} strokeWidth={1.5} />
-            <text x={xPix(c)} y={lineY - 20} textAnchor="middle" fontFamily={SANS} fontSize={20} fontWeight={700} fill={INK}>{names[i]}</text>
-            <text x={xPix(c)} y={lineY + 22} textAnchor="middle" fontFamily={MONO} fontSize={15} fill={DIM}>{c}</text>
+            <circle cx={x} cy={lineY} r={9} fill={color} stroke={INK} strokeWidth={1.4} />
+            <text x={x} y={lineY - 18} textAnchor="middle" fontFamily={SANS} fontSize={18} fontWeight={700} fill={INK}>{names[i]}</text>
           </g>
         );
       })}
-      <text x={tableX} y={tableY - 24} fontFamily={MONO} fontSize={20} fill={TEAL} fontWeight={700}>row  cluster1  cluster2  height  size</text>
-      {Z_ROWS.map((zr, i) => {
-        const visible = i <= stepIdx;
-        const active = i === stepIdx;
-        const y = tableY + i * rowH;
+      {/* cluster id labels above spans */}
+      {Object.keys(groups).map((ck) => {
+        const cl = Number(ck);
+        const idxs = groups[cl];
+        const xs = idxs.map((i) => leafX(obsPos[i]));
+        const minx = Math.min(...xs);
+        const maxx = Math.max(...xs);
+        const midx = (minx + maxx) / 2;
+        const rep = Math.min(...clusterMembers[cl]);
+        const color = SixColors[rep % SixColors.length];
+        const memberLetters = clusterMembers[cl].map((i) => names[i]).join(",");
+        const label = cl >= 6 ? `${cl}: {${memberLetters}}` : names[cl];
         return (
-          <g key={i} opacity={visible ? 1 : 0.25}>
-            {active ? <rect x={tableX - 10} y={y - 30} width={W - 2 * tableX + 20} height={rowH - 4} rx={8} fill={CORAL} fillOpacity={0.12} /> : null}
-            {active ? <rect x={tableX - 10} y={y - 30} width={6} height={rowH - 4} rx={2} fill={CORAL} /> : null}
-            <text x={tableX + 10} y={y} fontFamily={MONO} fontSize={24} fill={active ? CORAL : INK} fontWeight={active ? 700 : 400}>
-              {i + 1}
-            </text>
-            <text x={tableX + 70} y={y} fontFamily={MONO} fontSize={24} fill={INK}>{zr.row[0]}</text>
-            <text x={tableX + 170} y={y} fontFamily={MONO} fontSize={24} fill={INK}>{zr.row[1]}</text>
-            <text x={tableX + 270} y={y} fontFamily={MONO} fontSize={24} fill={INK}>{zr.row[2]}</text>
-            <text x={tableX + 370} y={y} fontFamily={MONO} fontSize={24} fill={INK}>{zr.row[3]}</text>
+          <g key={cl}>
+            <rect x={minx - 14} y={lineY - 52} width={maxx - minx + 28} height={22} rx={6} fill={PANEL} fillOpacity={0.85} stroke={color} strokeOpacity={0.6} strokeWidth={1.2} />
+            <text x={midx} y={lineY - 36} textAnchor="middle" fontFamily={MONO} fontSize={15} fontWeight={700} fill={color}>{label}</text>
           </g>
         );
       })}
-      <rect x={120} y={tableY + 5 * rowH + 20} width={W - 240} height={110} rx={12} fill={PANEL} fillOpacity={0.94} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
-      <text x={160} y={tableY + 5 * rowH + 58} fontFamily={SANS} fontSize={22} fill={INK}>{Z_ROWS[stepIdx].text}</text>
-      <text x={160} y={tableY + 5 * rowH + 92} fontFamily={SANS} fontSize={18} fill={DIM}>
-        Indices 0-5 are original observations; the first new cluster is 6; each merge creates the next index.
-      </text>
-      <text x={W / 2} y={CONTENT_BOTTOM - 8} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
-        Row {stepIdx + 1} of 5 · single linkage on A=0, B=1, C=3, D=8, E=9, F=15
+      {/* RIGHT: dendrogram */}
+      {ZMERGES.slice(0, done).map((mg, mi) => {
+        const x1 = clusterX[mg.a >= 6 ? mg.a : mg.a];
+        const x2 = clusterX[mg.b >= 6 ? mg.b : mg.b];
+        // need actual cluster x for children: if child is obs index, use leafX
+        const cx1 = mg.a < 6 ? leafX(obsPos[mg.a]) : clusterX[mg.a];
+        const cx2 = mg.b < 6 ? leafX(obsPos[mg.b]) : clusterX[mg.b];
+        const yh = hScale(mg.h);
+        const childH1 = mg.a < 6 ? dendroBottom : hScale(clusterHeight[mg.a]);
+        const childH2 = mg.b < 6 ? dendroBottom : hScale(clusterHeight[mg.b]);
+        return (
+          <g key={mi}>
+            <line x1={cx1} y1={childH1} x2={cx1} y2={yh} stroke={INK} strokeWidth={2} />
+            <line x1={cx2} y1={childH2} x2={cx2} y2={yh} stroke={INK} strokeWidth={2} />
+            <line x1={cx1} y1={yh} x2={cx2} y2={yh} stroke={INK} strokeWidth={2} />
+            <text x={(cx1 + cx2) / 2} y={yh - 6} textAnchor="middle" fontFamily={MONO} fontSize={14} fill={CORAL} fontWeight={700}>{mg.h}</text>
+          </g>
+        );
+      })}
+      <text x={1420} y={CONTENT_BOTTOM - 8} textAnchor="middle" fontFamily={SANS} fontSize={16} fill={DIM}>
+        Row {done} of 5 · single linkage · A=0 B=1 C=3 D=8 E=9 F=15
       </text>
     </g>
   );

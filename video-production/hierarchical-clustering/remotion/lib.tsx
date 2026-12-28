@@ -172,7 +172,7 @@ export const CodeView: React.FC<{
 export const Chip: React.FC<{
   x: number; y: number; text: string; color?: string; opacity?: number; fontSize?: number;
   anchor?: "start" | "middle" | "end";
-}> = ({ x, y, text, color = INK, opacity = 1, fontSize = 23, anchor = "middle" }) => {
+}> = ({ x, y, text, color = INK, opacity = 1, fontSize = 26, anchor = "middle" }) => {
   const w = text.length * fontSize * 0.57 + 30;
   const left = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x;
   return (
@@ -186,7 +186,7 @@ export const Chip: React.FC<{
 export const Label: React.FC<{
   x: number; y: number; text: string; size?: number; color?: string; weight?: number;
   anchor?: "start" | "middle" | "end"; opacity?: number; mono?: boolean;
-}> = ({ x, y, text, size = 23, color = DIM, weight = 400, anchor = "middle", opacity = 1, mono = false }) => (
+}> = ({ x, y, text, size = 26, color = DIM, weight = 400, anchor = "middle", opacity = 1, mono = false }) => (
   <text x={x} y={y} fontFamily={mono ? MONO : SANS} fontSize={size} fill={color}
     fontWeight={weight} textAnchor={anchor} opacity={opacity}>{text}</text>
 );

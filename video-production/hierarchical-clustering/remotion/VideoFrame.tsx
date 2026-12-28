@@ -32,7 +32,7 @@ export const VideoFrame: React.FC<{ timing: Timing; data: any; sceneMap: Record<
     ? Math.min(1, (t - activeCue.start) / 0.1, (activeCue.end - t) / 0.1)
     : 0;
 
-  const fadeIn = clamp01(t / 0.3);
+  const fadeIn = 1;
   const fadeOut = clamp01((total - t) / 0.35);
 
   const slideNo = String(activeIndex + 1).padStart(2, "0");

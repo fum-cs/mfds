@@ -1,10 +1,12 @@
 # Hierarchical Clustering Educational Video
 
-English voice-over instructional video for the Hierarchical Clustering section of MFDS.
+Silent instructional video for the Hierarchical Clustering section of MFDS.
 
 - Source of truth: `notebooks/high-dimensional-spaces/Hierarchical-Clustering.ipynb`.
-- Format: 1920x1080, 30 fps, H.264. Narrated version has AAC English audio; silent version has no audio stream.
-- Duration: determined by TTS retime (approx. 6 minutes).
+- On-screen content is in English; subtitles are in Persian.
+- No narration or audio; no music or sound effects.
+- Format: 1920x1080, 30 fps, H.264. Silent version has no audio stream.
+- Duration: determined by scene timing (approx. 6 minutes).
 
 ## Build
 
@@ -40,11 +42,10 @@ bash scripts/render.sh
 
 ## Outputs
 - `exports/01-hierarchical-clustering-silent.mp4`
-- `exports/01-hierarchical-clustering-en.mp4`
 
 ## Environment variables
 - `OPENMONTAGE_HOME`: OpenMontage installation directory.
 - `PYTHON`: Python interpreter with the required packages.
 - `FFMPEG`, `FFPROBE`: ffmpeg/ffprobe binaries.
-- `PIPER_MODEL`: Piper English voice model path.
+- `PIPER_MODEL`: Piper English voice model path (not used in the silent build).
 <!-- build 0 -->
