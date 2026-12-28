@@ -38,8 +38,7 @@ VIDEO = {
         ("paradigms", "Agglomerative clustering is bottom-up. It starts with N singleton clusters and repeatedly merges the pair with the smallest inter-cluster dissimilarity. After N minus 1 merges, all observations belong to one cluster. Divisive clustering works top-down. It starts with all observations in one cluster and repeatedly splits a selected cluster into two."),
         ("section_agglomerative", ""),
         ("dendrogram", "In an agglomerative dendrogram, leaves are observations, internal nodes are merges, and the height of a node is the dissimilarity at which its two children were joined. A horizontal cut produces a partition: lower cuts give more, smaller clusters; higher cuts give fewer, larger clusters. The heights are the algorithm's decisions, not proof that the data have a true tree structure."),
-        ("linkage", "Agglomerative clustering needs a rule for comparing two clusters. Single linkage uses the minimum cross-cluster dissimilarity and can chain groups through nearby points. Complete linkage uses the maximum and favours compact clusters but is sensitive to distant pairs. Group average uses the mean of all cross-cluster pairs and offers a compromise. No single rule is universally best."),
-        ("linkage_pairs", "Here are two fixed clusters, G and H. Single linkage selects the closest cross-pair. Complete linkage selects the farthest cross-pair. Group average uses every cross-pair equally. The three rules therefore require different amounts of evidence before two groups are considered close."),
+        ("linkage", "Agglomerative clustering needs a rule for comparing two clusters. Single linkage uses the minimum cross-cluster dissimilarity and can chain groups through nearby points. Complete linkage uses the maximum and favours compact clusters but is sensitive to distant pairs. Group average uses the mean of all cross-cluster pairs and offers a compromise. No single rule is universally best. Here are two fixed clusters, G and H: single linkage selects the closest cross-pair, complete selects the farthest, and group average uses every cross-pair equally."),
         ("bridge", "Here are the same two linkage rules on data with three compact groups plus a bridge joining the first two. Both panels use the same data and the same number of merges. Single linkage absorbs the bridge and merges the two connected groups. Complete linkage keeps the compact groups separate at the same stage."),
         ("sixobs", "Consider six observations on a line: A at 0, B at 1, C at 3, D at 8, E at 9, F at 15. The distance is the absolute difference. Under single linkage, the first merges are A with B and D with E at distance 1. Then C joins the A-B cluster at height 2, and the two groups merge at height 5. The final merge with F occurs at height 6."),
         ("sixobs_title_complete", ""),
@@ -64,7 +63,7 @@ VIDEO = {
                 (5.75, 10.41, 'It displays the result as a dendrogram.')
             ],
             "cues_fa": [
-                (0.55, 5.48, 'خوشه\u200cبندی سلسله\u200cمراتبی دنباله\u200cای تو در تو از پارتشن\u200cها می\u200cسازد.'),
+                (0.55, 5.48, 'خوشه\u200cبندی سلسله\u200cمراتبی دنباله\u200cای تو در تو از افرازها می\u200cسازد.'),
                 (5.75, 10.41, 'نتیجه را به صورت دندروگرام نمایش می\u200cدهد.')
             ],
         },
@@ -76,8 +75,8 @@ VIDEO = {
                 (20.47, 27.36, 'A dendrogram shows a whole family of partitions.')
             ],
             "cues_fa": [
-                (12.37, 20.06, 'یک پارتشن واحد می\u200cتواند ساختار مفید را پنهان کند.'),
-                (20.47, 27.36, 'دندروگرام خانواده\u200cای کامل از پارتشن\u200cها را نشان می\u200cدهد.')
+                (12.37, 20.06, 'یک افراز واحد می\u200cتواند ساختار مفید را پنهان کند.'),
+                (20.47, 27.36, 'دندروگرام خانواده\u200cای کامل از افرازها را نشان می\u200cدهد.')
             ],
         },
         {
@@ -110,60 +109,40 @@ VIDEO = {
                 (63.91, 73.16, 'A horizontal cut produces a partition.')
             ],
             "cues_fa": [
-                (53.02, 63.36, 'برگ\u200cها مشاهده\u200cها هستند؛ ارتفاع ناهمسانی ادغام است.'),
-                (63.91, 73.16, 'یک برش افقی یک پارتشن تولید می\u200cکند.')
+                (53.02, 63.36, 'برگ\u200cها مشاهده\u200cها هستند؛ ارتفاع گره، فاصلهٔ دو خوشه در زمان ادغام آن\u200cها را نشان می\u200cدهد.'),
+                (63.91, 73.16, 'یک برش افقی یک افراز تولید می\u200cکند.')
             ],
         },
         {
-            "id": 'linkage', "start": 75.05, "end": 97.9, "pause_after": 0.8,
+            "id": 'linkage', "start": 75.05, "end": 111.05, "pause_after": 0.8,
             "slide": ['Linkage criteria', 'Single, complete, group average'],
             "cues": [
-                (75.6, 86.07, 'Single uses the minimum cross-pair.'),
-                (86.62, 95.99, 'Complete uses the maximum; average uses all pairs.')
+                (75.55, 85.05, 'Two clusters, G and H; every cross-pair has a distance.'),
+                (85.55, 93.05, 'Single linkage uses the minimum cross-pair.'),
+                (93.55, 101.05, 'Complete linkage uses the maximum cross-pair.'),
+                (101.55, 109.05, 'Group average uses the mean of all cross-pairs.')
             ],
             "cues_fa": [
-                (75.6, 86.07, 'پیوند تک از کمترین جفت میان خوشه\u200cها استفاده می\u200cکند.'),
-                (86.62, 95.99, 'پیوند کامل از بیشترین و میانگین گروهی از همه جفت\u200cها استفاده می\u200cکند.')
+                (75.55, 85.05, 'دو خوشه G و H داریم؛ هر جفت میان آن\u200cها یک فاصله دارد.'),
+                (85.55, 93.05, 'پیوند تک از کمترین جفت میان خوشه\u200cها استفاده می\u200cکند.'),
+                (93.55, 101.05, 'پیوند کامل از بیشترین جفت میان خوشه\u200cها استفاده می\u200cکند.'),
+                (101.55, 109.05, 'میانگین گروهی از میانگین همهٔ جفت\u200cهای میان دو خوشه استفاده می\u200cکند.')
             ],
         },
         {
-            "id": 'linkage_pairs', "start": 97.9, "end": 115.04, "pause_after": 0.8,
-            "slide": ['Linkage on two clusters', 'Min, max, and mean'],
-            "cues": [
-                (98.31, 106.07, 'Single selects the closest cross-pair.'),
-                (106.48, 113.42, 'Complete selects the farthest; average uses all.')
-            ],
-            "cues_fa": [
-                (98.31, 106.07, 'پیوند تک نزدیک\u200cترین جفت میان خوشه\u200cها را انتخاب می\u200cکند.'),
-                (106.48, 113.42, 'پیوند کامل دورترین جفت را انتخاب می\u200cکند؛ میانگین گروهی از همه استفاده می\u200cکند.')
-            ],
-        },
-        {
-            "id": 'bridge', "start": 115.04, "end": 132.57, "pause_after": 0.8,
-            "slide": ['Chaining effect', 'Three groups plus a bridge'],
-            "cues": [
-                (115.46, 123.41, 'Single linkage chains through the bridge.'),
-                (123.82, 130.93, 'Complete keeps groups separate.')
-            ],
-            "cues_fa": [
-                (115.46, 123.41, 'پیوند تک از طریق پل زنجیره می\u200cسازد.'),
-                (123.82, 130.93, 'پیوند کامل گروه\u200cها را جدا نگه می\u200cدارد.')
-            ],
-        },
-        {
-            "id": 'sixobs', "start": 132.57, "end": 155.79, "pause_after": 0.8,
+            "id": 'sixobs', "start": 111.05, "end": 134.27, "pause_after": 0.8,
             "slide": ['Single linkage', 'A=0 B=1 C=3 D=8 E=9 F=15'],
             "cues": [
-                (133.13, 143.78, 'Six points on a line; distance is absolute difference.'),
-                (144.34, 153.87, 'Single linkage merges A-B and D-E, then C at height 2.')
+                (111.61, 122.26, 'Six points on a line; distance is absolute difference.'),
+                (122.82, 132.35, 'Single linkage merges A-B and D-E, then C at height 2.')
             ],
             "cues_fa": [
-                (133.13, 143.78, 'شش نقطه روی یک خط؛ فاصله قدر مطلق تفاضل است.'),
-                (144.34, 153.87, 'پیوند تک ابتدا A-B و D-E را ادغام می\u200cکند، سپس C را در ارتفاع ۲.')
+                (111.61, 122.26, 'شش نقطه روی یک خط؛ فاصله قدر مطلق تفاضل است.'),
+                (122.82, 132.35, 'پیوند تک ابتدا A-B و D-E را ادغام می\u200cکند، سپس C را در ارتفاع ۲.')
             ],
         },
         {
-            "id": 'sixobs_title_complete', "start": 155.79, "end": 157.79, "pause_after": 2.0,
+            "id": 'sixobs_title_complete', "start": 134.27, "end": 136.27, "pause_after": 2.0,
             "slide": ['Complete linkage', 'Same six observations'],
             "cues": [
 
@@ -173,43 +152,55 @@ VIDEO = {
             ],
         },
         {
-            "id": 'sixobs_complete', "start": 157.79, "end": 172.86, "pause_after": 0.8,
+            "id": 'sixobs_complete', "start": 136.27, "end": 151.34, "pause_after": 0.8,
             "slide": ['Complete linkage', 'A=0 B=1 C=3 D=8 E=9 F=15'],
             "cues": [
-                (158.15, 164.92, 'Complete linkage also starts with A-B and D-E.'),
-                (165.28, 171.35, 'C joins the A-B cluster at height 3.')
+                (136.63, 143.4, 'Complete linkage also starts with A-B and D-E.'),
+                (143.76, 149.83, 'C joins the A-B cluster at height 3.')
             ],
             "cues_fa": [
-                (158.15, 164.92, 'پیوند کامل نیز با A-B و D-E شروع می\u200cکند.'),
-                (165.28, 171.35, 'C در ارتفاع ۳ به خوشه A-B می\u200cپیوندد.')
+                (136.63, 143.4, 'پیوند کامل نیز با A-B و D-E شروع می\u200cکند.'),
+                (143.76, 149.83, 'C در ارتفاع ۳ به خوشه A-B می\u200cپیوندد.')
             ],
         },
         {
-            "id": 'sixobs_linkage', "start": 172.86, "end": 189.48, "pause_after": 0.8,
+            "id": 'sixobs_linkage', "start": 151.34, "end": 167.96, "pause_after": 0.8,
             "slide": ['Linkage on A,B versus C', 'min=2, max=3, avg=2.5'],
             "cues": [
-                (173.26, 180.77, 'Single gives 2, complete gives 3.'),
-                (181.17, 187.89, 'Group average gives 2.5.')
+                (151.74, 159.25, 'Single gives 2, complete gives 3.'),
+                (159.65, 166.37, 'Group average gives 2.5.')
             ],
             "cues_fa": [
-                (173.26, 180.77, 'پیوند تک مقدار ۲ و پیوند کامل مقدار ۳ می\u200cدهد.'),
-                (181.17, 187.89, 'میانگین گروهی مقدار ۲٫۵ می\u200cدهد.')
+                (151.74, 159.25, 'پیوند تک مقدار ۲ و پیوند کامل مقدار ۳ می\u200cدهد.'),
+                (159.65, 166.37, 'میانگین گروهی مقدار ۲٫۵ می\u200cدهد.')
             ],
         },
         {
-            "id": 'zmatrices', "start": 189.48, "end": 215.17, "pause_after": 0.8,
+            "id": 'zmatrices', "start": 167.96, "end": 193.65, "pause_after": 0.8,
             "slide": ['SciPy linkage matrix Z', 'Four columns explained'],
             "cues": [
-                (190.1, 201.92, 'Each Z row matches one merge on the line.'),
-                (202.55, 213.12, 'Original indices 0 to 5; new clusters start at 6.')
+                (168.58, 180.4, 'Each Z row matches one merge on the line.'),
+                (181.03, 191.6, 'Original indices 0 to 5; new clusters start at 6.')
             ],
             "cues_fa": [
-                (190.1, 201.92, 'هر سطر Z با یک ادغام روی خط مطابقت دارد.'),
-                (202.55, 213.12, 'اندیس\u200cهای اصلی ۰ تا ۵ هستند؛ خوشه\u200cهای جدید از ۶ شروع می\u200cشوند.')
+                (168.58, 180.4, 'هر سطر Z با یک ادغام روی خط مطابقت دارد.'),
+                (181.03, 191.6, 'اندیس\u200cهای اصلی ۰ تا ۵ هستند؛ خوشه\u200cهای جدید از ۶ شروع می\u200cشوند.')
             ],
         },
         {
-            "id": 'section_divisive', "start": 215.17, "end": 217.67, "pause_after": 2.5,
+            "id": 'bridge', "start": 193.65, "end": 211.18, "pause_after": 0.8,
+            "slide": ['Chaining effect', 'Three groups plus a bridge'],
+            "cues": [
+                (194.07, 202.02, 'Single linkage chains through the bridge.'),
+                (202.43, 209.54, 'Complete keeps groups separate.')
+            ],
+            "cues_fa": [
+                (194.07, 202.02, 'پیوند تک از طریق پل زنجیره می\u200cسازد.'),
+                (202.43, 209.54, 'پیوند کامل گروه\u200cها را جدا نگه می\u200cدارد.')
+            ],
+        },
+        {
+            "id": 'section_divisive', "start": 211.18, "end": 213.68, "pause_after": 2.5,
             "slide": ['Divisive clustering', 'Top-down splitting'],
             "cues": [
 
@@ -219,75 +210,75 @@ VIDEO = {
             ],
         },
         {
-            "id": 'divisive_topdown', "start": 217.67, "end": 235.25, "pause_after": 0.8,
+            "id": 'divisive_topdown', "start": 213.68, "end": 231.26, "pause_after": 0.8,
             "slide": ['Top-down idea', 'One cluster to many'],
             "cues": [
-                (218.09, 226.06, 'Divisive clustering starts with all observations in one cluster.'),
-                (226.48, 233.61, 'It repeatedly splits a selected cluster into two.')
+                (214.1, 222.07, 'Divisive clustering starts with all observations in one cluster.'),
+                (222.49, 229.62, 'It repeatedly splits a selected cluster into two.')
             ],
             "cues_fa": [
-                (218.09, 226.06, 'خوشه\u200cبندی تقسیمی با همه مشاهده\u200cها در یک خوشه شروع می\u200cکند.'),
-                (226.48, 233.61, 'به صورت تکراری یک خوشه انتخاب\u200cشده را به دو خوشه تقسیم می\u200cکند.')
+                (214.1, 222.07, 'خوشه\u200cبندی تقسیمی با همه مشاهده\u200cها در یک خوشه شروع می\u200cکند.'),
+                (222.49, 229.62, 'به صورت تکراری یک خوشه انتخاب\u200cشده را به دو خوشه تقسیم می\u200cکند.')
             ],
         },
         {
-            "id": 'divisive_baseline', "start": 235.25, "end": 258.03, "pause_after": 0.8,
+            "id": 'divisive_baseline', "start": 231.26, "end": 254.04, "pause_after": 0.8,
             "slide": ['A simple baseline', 'K-means with K=2'],
             "cues": [
-                (235.8, 246.24, 'Apply K-means with K equals 2 at each split.'),
-                (246.79, 256.13, 'Initialisation and non-monotone heights limit this approach.')
+                (231.81, 242.25, 'Apply K-means with K equals 2 at each split.'),
+                (242.8, 252.14, 'Initialisation and non-monotone heights limit this approach.')
             ],
             "cues_fa": [
-                (235.8, 246.24, 'در هر تقسیم K-means با K برابر ۲ اعمال می\u200cشود.'),
-                (246.79, 256.13, 'مقداردهی اولیه و ارتفاع\u200cهای غیر یکنواخت این روش را محدود می\u200cکنند.')
+                (231.81, 242.25, 'در هر تقسیم K-means با K برابر ۲ اعمال می\u200cشود.'),
+                (242.8, 252.14, 'مقداردهی اولیه و ارتفاع\u200cهای غیر یکنواخت این روش را محدود می\u200cکنند.')
             ],
         },
         {
-            "id": 'divisive_ms', "start": 258.03, "end": 280.88, "pause_after": 0.8,
+            "id": 'divisive_ms', "start": 254.04, "end": 276.89, "pause_after": 0.8,
             "slide": ['Macnaughton-Smith', 'Splinter-group procedure'],
             "cues": [
-                (258.58, 269.05, 'G holds remaining observations; H is the splinter group.'),
-                (269.6, 278.97, 'Score is average to G minus average to H.')
+                (254.59, 265.06, 'G holds remaining observations; H is the splinter group.'),
+                (265.61, 274.98, 'Score is average to G minus average to H.')
             ],
             "cues_fa": [
-                (258.58, 269.05, 'G مشاهده\u200cهای باقی\u200cمانده را نگه می\u200cدارد؛ H گروه جداشده است.'),
-                (269.6, 278.97, 'امتیاز میانگین فاصله تا G منهای میانگین فاصله تا H است.')
+                (254.59, 265.06, 'G مشاهده\u200cهای باقی\u200cمانده را نگه می\u200cدارد؛ H گروه جداشده است.'),
+                (265.61, 274.98, 'امتیاز میانگین فاصله تا G منهای میانگین فاصله تا H است.')
             ],
         },
         {
-            "id": 'divisive_example', "start": 280.88, "end": 311.06, "pause_after": 0.8,
+            "id": 'divisive_example', "start": 276.89, "end": 307.07, "pause_after": 0.8,
             "slide": ['Divisive split example', 'A=0 B=0.2 C=0.4 D=5 E=5.2 F=5.4'],
             "cues": [
-                (281.47, 294.98, 'B and C move to H; remaining scores are negative.'),
-                (295.57, 309.09, 'Final split: H equals A,B,C and G equals D,E,F.')
+                (277.48, 290.99, 'B and C move to H; remaining scores are negative.'),
+                (291.58, 305.1, 'Final split: H equals A,B,C and G equals D,E,F.')
             ],
             "cues_fa": [
-                (281.47, 294.98, 'B و C به H منتقل می\u200cشوند؛ امتیازهای باقی\u200cمانده منفی هستند.'),
-                (295.57, 309.09, 'تقسیم نهایی: H برابر A,B,C و G برابر D,E,F است.')
+                (277.48, 290.99, 'B و C به H منتقل می\u200cشوند؛ امتیازهای باقی\u200cمانده منفی هستند.'),
+                (291.58, 305.1, 'تقسیم نهایی: H برابر A,B,C و G برابر D,E,F است.')
             ],
         },
         {
-            "id": 'advantages', "start": 311.06, "end": 344.44, "pause_after": 0.8,
+            "id": 'advantages', "start": 307.07, "end": 340.45, "pause_after": 0.8,
             "slide": ['Advantages and limitations', 'Trade-offs of hierarchical clustering'],
             "cues": [
-                (311.6, 327.35, 'Advantages: no K needed, nested, interpretable.'),
-                (327.9, 342.56, 'Limitations: greedy, scaling, O of N squared.')
+                (307.61, 323.36, 'Advantages: no K needed, nested, interpretable.'),
+                (323.91, 338.57, 'Limitations: greedy, scaling, O of N squared.')
             ],
             "cues_fa": [
-                (311.6, 327.35, 'مزایا: نیازی به K نیست، تو در تو، قابل تفسیر.'),
-                (327.9, 342.56, 'محدودیت\u200cها: حریصانه، وابسته به مقیاس، O از N به توان ۲.')
+                (307.61, 323.36, 'مزایا: نیازی به K نیست، تو در تو، قابل تفسیر.'),
+                (323.91, 338.57, 'محدودیت\u200cها: حریصانه، وابسته به مقیاس، O از N به توان ۲.')
             ],
         },
         {
-            "id": 'summary', "start": 344.44, "end": 371.23, "pause_after": 1.0,
+            "id": 'summary', "start": 340.45, "end": 367.24, "pause_after": 1.0,
             "slide": ['Summary', 'Key ideas'],
             "cues": [
-                (345.08, 357.34, 'Bottom-up merges versus top-down splits.'),
-                (357.98, 368.94, 'Linkage choice changes the whole hierarchy.')
+                (341.09, 353.35, 'Bottom-up merges versus top-down splits.'),
+                (353.99, 364.95, 'Linkage choice changes the whole hierarchy.')
             ],
             "cues_fa": [
-                (345.08, 357.34, 'ادغام\u200cهای پایین به بالا در برابر تقسیم\u200cهای بالا به پایین.'),
-                (357.98, 368.94, 'انتخاب پیوند کل سلسله\u200cمراتب را تغییر می\u200cدهد.')
+                (341.09, 353.35, 'ادغام\u200cهای پایین به بالا در برابر تقسیم\u200cهای بالا به پایین.'),
+                (353.99, 364.95, 'انتخاب پیوند کل سلسله\u200cمراتب را تغییر می\u200cدهد.')
             ],
         },
     ],

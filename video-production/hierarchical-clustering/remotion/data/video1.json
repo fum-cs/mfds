@@ -4,8 +4,8 @@
  "filename": "01-hierarchical-clustering",
  "title_en": "Hierarchical Clustering",
  "fps": 30,
- "totalSeconds": 371.23,
- "durationInFrames": 11137,
+ "totalSeconds": 367.24,
+ "durationInFrames": 11017,
  "scenes": [
   {
    "id": "title",
@@ -65,42 +65,20 @@
   {
    "id": "linkage",
    "start": 75.05,
-   "end": 97.9,
+   "end": 111.05,
    "from": 2252,
-   "to": 2937,
+   "to": 3332,
    "slide": [
     "Linkage criteria",
     "Single, complete, group average"
    ]
   },
   {
-   "id": "linkage_pairs",
-   "start": 97.9,
-   "end": 115.04,
-   "from": 2937,
-   "to": 3451,
-   "slide": [
-    "Linkage on two clusters",
-    "Min, max, and mean"
-   ]
-  },
-  {
-   "id": "bridge",
-   "start": 115.04,
-   "end": 132.57,
-   "from": 3451,
-   "to": 3977,
-   "slide": [
-    "Chaining effect",
-    "Three groups plus a bridge"
-   ]
-  },
-  {
    "id": "sixobs",
-   "start": 132.57,
-   "end": 155.79,
-   "from": 3977,
-   "to": 4674,
+   "start": 111.05,
+   "end": 134.27,
+   "from": 3332,
+   "to": 4028,
    "slide": [
     "Single linkage",
     "A=0 B=1 C=3 D=8 E=9 F=15"
@@ -108,10 +86,10 @@
   },
   {
    "id": "sixobs_title_complete",
-   "start": 155.79,
-   "end": 157.79,
-   "from": 4674,
-   "to": 4734,
+   "start": 134.27,
+   "end": 136.27,
+   "from": 4028,
+   "to": 4088,
    "slide": [
     "Complete linkage",
     "Same six observations"
@@ -119,10 +97,10 @@
   },
   {
    "id": "sixobs_complete",
-   "start": 157.79,
-   "end": 172.86,
-   "from": 4734,
-   "to": 5186,
+   "start": 136.27,
+   "end": 151.34,
+   "from": 4088,
+   "to": 4540,
    "slide": [
     "Complete linkage",
     "A=0 B=1 C=3 D=8 E=9 F=15"
@@ -130,10 +108,10 @@
   },
   {
    "id": "sixobs_linkage",
-   "start": 172.86,
-   "end": 189.48,
-   "from": 5186,
-   "to": 5684,
+   "start": 151.34,
+   "end": 167.96,
+   "from": 4540,
+   "to": 5039,
    "slide": [
     "Linkage on A,B versus C",
     "min=2, max=3, avg=2.5"
@@ -141,21 +119,32 @@
   },
   {
    "id": "zmatrices",
-   "start": 189.48,
-   "end": 215.17,
-   "from": 5684,
-   "to": 6455,
+   "start": 167.96,
+   "end": 193.65,
+   "from": 5039,
+   "to": 5810,
    "slide": [
     "SciPy linkage matrix Z",
     "Four columns explained"
    ]
   },
   {
+   "id": "bridge",
+   "start": 193.65,
+   "end": 211.18,
+   "from": 5810,
+   "to": 6335,
+   "slide": [
+    "Chaining effect",
+    "Three groups plus a bridge"
+   ]
+  },
+  {
    "id": "section_divisive",
-   "start": 215.17,
-   "end": 217.67,
-   "from": 6455,
-   "to": 6530,
+   "start": 211.18,
+   "end": 213.68,
+   "from": 6335,
+   "to": 6410,
    "slide": [
     "Divisive clustering",
     "Top-down splitting"
@@ -163,10 +152,10 @@
   },
   {
    "id": "divisive_topdown",
-   "start": 217.67,
-   "end": 235.25,
-   "from": 6530,
-   "to": 7058,
+   "start": 213.68,
+   "end": 231.26,
+   "from": 6410,
+   "to": 6938,
    "slide": [
     "Top-down idea",
     "One cluster to many"
@@ -174,10 +163,10 @@
   },
   {
    "id": "divisive_baseline",
-   "start": 235.25,
-   "end": 258.03,
-   "from": 7058,
-   "to": 7741,
+   "start": 231.26,
+   "end": 254.04,
+   "from": 6938,
+   "to": 7621,
    "slide": [
     "A simple baseline",
     "K-means with K=2"
@@ -185,10 +174,10 @@
   },
   {
    "id": "divisive_ms",
-   "start": 258.03,
-   "end": 280.88,
-   "from": 7741,
-   "to": 8426,
+   "start": 254.04,
+   "end": 276.89,
+   "from": 7621,
+   "to": 8307,
    "slide": [
     "Macnaughton-Smith",
     "Splinter-group procedure"
@@ -196,10 +185,10 @@
   },
   {
    "id": "divisive_example",
-   "start": 280.88,
-   "end": 311.06,
-   "from": 8426,
-   "to": 9332,
+   "start": 276.89,
+   "end": 307.07,
+   "from": 8307,
+   "to": 9212,
    "slide": [
     "Divisive split example",
     "A=0 B=0.2 C=0.4 D=5 E=5.2 F=5.4"
@@ -207,10 +196,10 @@
   },
   {
    "id": "advantages",
-   "start": 311.06,
-   "end": 344.44,
-   "from": 9332,
-   "to": 10333,
+   "start": 307.07,
+   "end": 340.45,
+   "from": 9212,
+   "to": 10214,
    "slide": [
     "Advantages and limitations",
     "Trade-offs of hierarchical clustering"
@@ -218,10 +207,10 @@
   },
   {
    "id": "summary",
-   "start": 344.44,
-   "end": 371.23,
-   "from": 10333,
-   "to": 11137,
+   "start": 340.45,
+   "end": 367.24,
+   "from": 10214,
+   "to": 11017,
    "slide": [
     "Summary",
     "Key ideas"
@@ -237,7 +226,7 @@
    "start": 0.55,
    "end": 5.48,
    "file": "subs/fa/video1/cue_01.png",
-   "text": "خوشه‌بندی سلسله‌مراتبی دنباله‌ای تو در تو از پارتشن‌ها می‌سازد."
+   "text": "خوشه‌بندی سلسله‌مراتبی دنباله‌ای تو در تو از افرازها می‌سازد."
   },
   {
    "id": "cue-02",
@@ -257,7 +246,7 @@
    "start": 12.37,
    "end": 20.06,
    "file": "subs/fa/video1/cue_03.png",
-   "text": "یک پارتشن واحد می‌تواند ساختار مفید را پنهان کند."
+   "text": "یک افراز واحد می‌تواند ساختار مفید را پنهان کند."
   },
   {
    "id": "cue-04",
@@ -267,7 +256,7 @@
    "start": 20.47,
    "end": 27.36,
    "file": "subs/fa/video1/cue_04.png",
-   "text": "دندروگرام خانواده‌ای کامل از پارتشن‌ها را نشان می‌دهد."
+   "text": "دندروگرام خانواده‌ای کامل از افرازها را نشان می‌دهد."
   },
   {
    "id": "cue-05",
@@ -297,7 +286,7 @@
    "start": 53.02,
    "end": 63.36,
    "file": "subs/fa/video1/cue_07.png",
-   "text": "برگ‌ها مشاهده‌ها هستند؛ ارتفاع ناهمسانی ادغام است."
+   "text": "برگ‌ها مشاهده‌ها هستند؛ ارتفاع گره، فاصلهٔ دو خوشه در زمان ادغام آن‌ها را نشان می‌دهد."
   },
   {
    "id": "cue-08",
@@ -307,265 +296,265 @@
    "start": 63.91,
    "end": 73.16,
    "file": "subs/fa/video1/cue_08.png",
-   "text": "یک برش افقی یک پارتشن تولید می‌کند."
+   "text": "یک برش افقی یک افراز تولید می‌کند."
   },
   {
    "id": "cue-09",
    "scene": "linkage",
-   "from": 2268,
-   "to": 2582,
-   "start": 75.6,
-   "end": 86.07,
+   "from": 2266,
+   "to": 2552,
+   "start": 75.55,
+   "end": 85.05,
    "file": "subs/fa/video1/cue_09.png",
-   "text": "پیوند تک از کمترین جفت میان خوشه‌ها استفاده می‌کند."
+   "text": "دو خوشه G و H داریم؛ هر جفت میان آن‌ها یک فاصله دارد."
   },
   {
    "id": "cue-10",
    "scene": "linkage",
-   "from": 2599,
-   "to": 2880,
-   "start": 86.62,
-   "end": 95.99,
+   "from": 2566,
+   "to": 2792,
+   "start": 85.55,
+   "end": 93.05,
    "file": "subs/fa/video1/cue_10.png",
-   "text": "پیوند کامل از بیشترین و میانگین گروهی از همه جفت‌ها استفاده می‌کند."
+   "text": "پیوند تک از کمترین جفت میان خوشه‌ها استفاده می‌کند."
   },
   {
    "id": "cue-11",
-   "scene": "linkage_pairs",
-   "from": 2949,
-   "to": 3182,
-   "start": 98.31,
-   "end": 106.07,
+   "scene": "linkage",
+   "from": 2806,
+   "to": 3032,
+   "start": 93.55,
+   "end": 101.05,
    "file": "subs/fa/video1/cue_11.png",
-   "text": "پیوند تک نزدیک‌ترین جفت میان خوشه‌ها را انتخاب می‌کند."
+   "text": "پیوند کامل از بیشترین جفت میان خوشه‌ها استفاده می‌کند."
   },
   {
    "id": "cue-12",
-   "scene": "linkage_pairs",
-   "from": 3194,
-   "to": 3403,
-   "start": 106.48,
-   "end": 113.42,
+   "scene": "linkage",
+   "from": 3046,
+   "to": 3272,
+   "start": 101.55,
+   "end": 109.05,
    "file": "subs/fa/video1/cue_12.png",
-   "text": "پیوند کامل دورترین جفت را انتخاب می‌کند؛ میانگین گروهی از همه استفاده می‌کند."
+   "text": "میانگین گروهی از میانگین همهٔ جفت‌های میان دو خوشه استفاده می‌کند."
   },
   {
    "id": "cue-13",
-   "scene": "bridge",
-   "from": 3464,
-   "to": 3702,
-   "start": 115.46,
-   "end": 123.41,
-   "file": "subs/fa/video1/cue_13.png",
-   "text": "پیوند تک از طریق پل زنجیره می‌سازد."
-  },
-  {
-   "id": "cue-14",
-   "scene": "bridge",
-   "from": 3715,
-   "to": 3928,
-   "start": 123.82,
-   "end": 130.93,
-   "file": "subs/fa/video1/cue_14.png",
-   "text": "پیوند کامل گروه‌ها را جدا نگه می‌دارد."
-  },
-  {
-   "id": "cue-15",
    "scene": "sixobs",
-   "from": 3994,
-   "to": 4313,
-   "start": 133.13,
-   "end": 143.78,
-   "file": "subs/fa/video1/cue_15.png",
+   "from": 3348,
+   "to": 3668,
+   "start": 111.61,
+   "end": 122.26,
+   "file": "subs/fa/video1/cue_13.png",
    "text": "شش نقطه روی یک خط؛ فاصله قدر مطلق تفاضل است."
   },
   {
-   "id": "cue-16",
+   "id": "cue-14",
    "scene": "sixobs",
-   "from": 4330,
-   "to": 4616,
-   "start": 144.34,
-   "end": 153.87,
-   "file": "subs/fa/video1/cue_16.png",
+   "from": 3685,
+   "to": 3970,
+   "start": 122.82,
+   "end": 132.35,
+   "file": "subs/fa/video1/cue_14.png",
    "text": "پیوند تک ابتدا A-B و D-E را ادغام می‌کند، سپس C را در ارتفاع ۲."
   },
   {
-   "id": "cue-17",
+   "id": "cue-15",
    "scene": "sixobs_complete",
-   "from": 4744,
-   "to": 4948,
-   "start": 158.15,
-   "end": 164.92,
-   "file": "subs/fa/video1/cue_17.png",
+   "from": 4099,
+   "to": 4302,
+   "start": 136.63,
+   "end": 143.4,
+   "file": "subs/fa/video1/cue_15.png",
    "text": "پیوند کامل نیز با A-B و D-E شروع می‌کند."
   },
   {
-   "id": "cue-18",
+   "id": "cue-16",
    "scene": "sixobs_complete",
-   "from": 4958,
-   "to": 5140,
-   "start": 165.28,
-   "end": 171.35,
-   "file": "subs/fa/video1/cue_18.png",
+   "from": 4313,
+   "to": 4495,
+   "start": 143.76,
+   "end": 149.83,
+   "file": "subs/fa/video1/cue_16.png",
    "text": "C در ارتفاع ۳ به خوشه A-B می‌پیوندد."
   },
   {
-   "id": "cue-19",
+   "id": "cue-17",
    "scene": "sixobs_linkage",
-   "from": 5198,
-   "to": 5423,
-   "start": 173.26,
-   "end": 180.77,
-   "file": "subs/fa/video1/cue_19.png",
+   "from": 4552,
+   "to": 4778,
+   "start": 151.74,
+   "end": 159.25,
+   "file": "subs/fa/video1/cue_17.png",
    "text": "پیوند تک مقدار ۲ و پیوند کامل مقدار ۳ می‌دهد."
   },
   {
-   "id": "cue-20",
+   "id": "cue-18",
    "scene": "sixobs_linkage",
-   "from": 5435,
-   "to": 5637,
-   "start": 181.17,
-   "end": 187.89,
-   "file": "subs/fa/video1/cue_20.png",
+   "from": 4790,
+   "to": 4991,
+   "start": 159.65,
+   "end": 166.37,
+   "file": "subs/fa/video1/cue_18.png",
    "text": "میانگین گروهی مقدار ۲٫۵ می‌دهد."
   },
   {
-   "id": "cue-21",
+   "id": "cue-19",
    "scene": "zmatrices",
-   "from": 5703,
-   "to": 6058,
-   "start": 190.1,
-   "end": 201.92,
-   "file": "subs/fa/video1/cue_21.png",
+   "from": 5057,
+   "to": 5412,
+   "start": 168.58,
+   "end": 180.4,
+   "file": "subs/fa/video1/cue_19.png",
    "text": "هر سطر Z با یک ادغام روی خط مطابقت دارد."
   },
   {
-   "id": "cue-22",
+   "id": "cue-20",
    "scene": "zmatrices",
-   "from": 6076,
-   "to": 6394,
-   "start": 202.55,
-   "end": 213.12,
-   "file": "subs/fa/video1/cue_22.png",
+   "from": 5431,
+   "to": 5748,
+   "start": 181.03,
+   "end": 191.6,
+   "file": "subs/fa/video1/cue_20.png",
    "text": "اندیس‌های اصلی ۰ تا ۵ هستند؛ خوشه‌های جدید از ۶ شروع می‌شوند."
+  },
+  {
+   "id": "cue-21",
+   "scene": "bridge",
+   "from": 5822,
+   "to": 6061,
+   "start": 194.07,
+   "end": 202.02,
+   "file": "subs/fa/video1/cue_21.png",
+   "text": "پیوند تک از طریق پل زنجیره می‌سازد."
+  },
+  {
+   "id": "cue-22",
+   "scene": "bridge",
+   "from": 6073,
+   "to": 6286,
+   "start": 202.43,
+   "end": 209.54,
+   "file": "subs/fa/video1/cue_22.png",
+   "text": "پیوند کامل گروه‌ها را جدا نگه می‌دارد."
   },
   {
    "id": "cue-23",
    "scene": "divisive_topdown",
-   "from": 6543,
-   "to": 6782,
-   "start": 218.09,
-   "end": 226.06,
+   "from": 6423,
+   "to": 6662,
+   "start": 214.1,
+   "end": 222.07,
    "file": "subs/fa/video1/cue_23.png",
    "text": "خوشه‌بندی تقسیمی با همه مشاهده‌ها در یک خوشه شروع می‌کند."
   },
   {
    "id": "cue-24",
    "scene": "divisive_topdown",
-   "from": 6794,
-   "to": 7008,
-   "start": 226.48,
-   "end": 233.61,
+   "from": 6675,
+   "to": 6889,
+   "start": 222.49,
+   "end": 229.62,
    "file": "subs/fa/video1/cue_24.png",
    "text": "به صورت تکراری یک خوشه انتخاب‌شده را به دو خوشه تقسیم می‌کند."
   },
   {
    "id": "cue-25",
    "scene": "divisive_baseline",
-   "from": 7074,
-   "to": 7387,
-   "start": 235.8,
-   "end": 246.24,
+   "from": 6954,
+   "to": 7268,
+   "start": 231.81,
+   "end": 242.25,
    "file": "subs/fa/video1/cue_25.png",
    "text": "در هر تقسیم K-means با K برابر ۲ اعمال می‌شود."
   },
   {
    "id": "cue-26",
    "scene": "divisive_baseline",
-   "from": 7404,
-   "to": 7684,
-   "start": 246.79,
-   "end": 256.13,
+   "from": 7284,
+   "to": 7564,
+   "start": 242.8,
+   "end": 252.14,
    "file": "subs/fa/video1/cue_26.png",
    "text": "مقداردهی اولیه و ارتفاع‌های غیر یکنواخت این روش را محدود می‌کنند."
   },
   {
    "id": "cue-27",
    "scene": "divisive_ms",
-   "from": 7757,
-   "to": 8072,
-   "start": 258.58,
-   "end": 269.05,
+   "from": 7638,
+   "to": 7952,
+   "start": 254.59,
+   "end": 265.06,
    "file": "subs/fa/video1/cue_27.png",
    "text": "G مشاهده‌های باقی‌مانده را نگه می‌دارد؛ H گروه جداشده است."
   },
   {
    "id": "cue-28",
    "scene": "divisive_ms",
-   "from": 8088,
-   "to": 8369,
-   "start": 269.6,
-   "end": 278.97,
+   "from": 7968,
+   "to": 8249,
+   "start": 265.61,
+   "end": 274.98,
    "file": "subs/fa/video1/cue_28.png",
    "text": "امتیاز میانگین فاصله تا G منهای میانگین فاصله تا H است."
   },
   {
    "id": "cue-29",
    "scene": "divisive_example",
-   "from": 8444,
-   "to": 8849,
-   "start": 281.47,
-   "end": 294.98,
+   "from": 8324,
+   "to": 8730,
+   "start": 277.48,
+   "end": 290.99,
    "file": "subs/fa/video1/cue_29.png",
    "text": "B و C به H منتقل می‌شوند؛ امتیازهای باقی‌مانده منفی هستند."
   },
   {
    "id": "cue-30",
    "scene": "divisive_example",
-   "from": 8867,
-   "to": 9273,
-   "start": 295.57,
-   "end": 309.09,
+   "from": 8747,
+   "to": 9153,
+   "start": 291.58,
+   "end": 305.1,
    "file": "subs/fa/video1/cue_30.png",
    "text": "تقسیم نهایی: H برابر A,B,C و G برابر D,E,F است."
   },
   {
    "id": "cue-31",
    "scene": "advantages",
-   "from": 9348,
-   "to": 9820,
-   "start": 311.6,
-   "end": 327.35,
+   "from": 9228,
+   "to": 9701,
+   "start": 307.61,
+   "end": 323.36,
    "file": "subs/fa/video1/cue_31.png",
    "text": "مزایا: نیازی به K نیست، تو در تو، قابل تفسیر."
   },
   {
    "id": "cue-32",
    "scene": "advantages",
-   "from": 9837,
-   "to": 10277,
-   "start": 327.9,
-   "end": 342.56,
+   "from": 9717,
+   "to": 10157,
+   "start": 323.91,
+   "end": 338.57,
    "file": "subs/fa/video1/cue_32.png",
    "text": "محدودیت‌ها: حریصانه، وابسته به مقیاس، O از N به توان ۲."
   },
   {
    "id": "cue-33",
    "scene": "summary",
-   "from": 10352,
-   "to": 10720,
-   "start": 345.08,
-   "end": 357.34,
+   "from": 10233,
+   "to": 10600,
+   "start": 341.09,
+   "end": 353.35,
    "file": "subs/fa/video1/cue_33.png",
    "text": "ادغام‌های پایین به بالا در برابر تقسیم‌های بالا به پایین."
   },
   {
    "id": "cue-34",
    "scene": "summary",
-   "from": 10739,
-   "to": 11068,
-   "start": 357.98,
-   "end": 368.94,
+   "from": 10620,
+   "to": 10948,
+   "start": 353.99,
+   "end": 364.95,
    "file": "subs/fa/video1/cue_34.png",
    "text": "انتخاب پیوند کل سلسله‌مراتب را تغییر می‌دهد."
   }

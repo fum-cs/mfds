@@ -4,9 +4,13 @@ import { W, H, CONTENT_TOP, CONTENT_BOTTOM, PAPER, INK, DIM, TEAL, CORAL, GOLD, 
 import { clamp01, smooth, makePlot, PlotPanel, lerp } from "../lib";
 import bridgeRaw from "../data/bridge_stages.json";
 import sixRaw from "../data/sixobs_stages.json";
+import nineRaw from "../data/nine_images.json";
+import kmeansRaw from "../data/kmeans_demo.json";
 
 const BD = bridgeRaw as any;
 const SD = sixRaw as any;
+const ND = nineRaw as any;
+const KD = kmeansRaw as any;
 
 const DIAGRAMS: Record<string, string> = {
   motivation: "diagrams/motivation.png",
@@ -102,7 +106,7 @@ const TitleIntroScene: React.FC<{ t: number; data: any; scene: any; index: numbe
       <text x={420} y={CONTENT_TOP + 120} textAnchor="middle" fontFamily={SANS} fontSize={62} fontWeight={700} fill={INK}>
         Hierarchical Clustering
       </text>
-      <text x={420} y={CONTENT_TOP + 170} textAnchor="middle" fontFamily={SANS} fontSize={24} fill={TEAL}>
+      <text x={560} y={CONTENT_TOP + 170} textAnchor="middle" fontFamily={SANS} fontSize={24} fill={TEAL}>
         Nested partitions · Agglomerative and divisive strategies · Dendrograms
       </text>
       <line x1={200} y1={CONTENT_TOP + 200} x2={640} y2={CONTENT_TOP + 200} stroke={CORAL} strokeWidth={3} />
@@ -122,7 +126,7 @@ const TitleIntroScene: React.FC<{ t: number; data: any; scene: any; index: numbe
         <polyline points={`${((leafX[3]+leafX[4])/2)},${h2} ${((leafX[3]+leafX[4])/2)},${h4} ${((leafX[0]+leafX[2])/2)},${h4} ${((leafX[0]+leafX[2])/2)},${h3}`} fill="none" stroke={CORAL} strokeWidth={2.4} />
         <polyline points={`${leafX[5]},${baseY} ${leafX[5]},${h5} ${((leafX[3]+leafX[4]+leafX[0]+leafX[2])/4)},${h5} ${((leafX[3]+leafX[4]+leafX[0]+leafX[2])/4)},${h4}`} fill="none" stroke={BLUE} strokeWidth={2.4} />
       </g>
-      <text x={1380} y={CONTENT_BOTTOM - 20} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+      <text x={1380} y={CONTENT_BOTTOM - 20} textAnchor="middle" fontFamily={SANS} fontSize={22} fill={DIM}>
         Leaves: observations · Height: merge dissimilarity
       </text>
     </g>
@@ -186,7 +190,7 @@ const BridgeScene: React.FC<{ t: number; data: any; scene: any; index: number }>
                 <circle key={i} cx={plot.X(pt[0])} cy={plot.Y(pt[1])} r={7} fill={color} stroke={INK} strokeWidth={1.4} opacity={0.95} />
               );
             })}
-            <text x={px + panelW / 2} y={py + panelH + 4} textAnchor="middle" fontFamily={MONO} fontSize={20} fill={DIM}>
+            <text x={px + panelW / 2} y={py + panelH + 4} textAnchor="middle" fontFamily={MONO} fontSize={22} fill={DIM}>
               {mergesDone} merges · {remaining} clusters
             </text>
           </g>
@@ -195,18 +199,18 @@ const BridgeScene: React.FC<{ t: number; data: any; scene: any; index: number }>
       {/* legend */}
       <g>
         <rect x={W / 2 - 230} y={CONTENT_BOTTOM - 46} width={460} height={40} rx={10} fill={PANEL} fillOpacity={0.9} stroke={INK} strokeOpacity={0.12} strokeWidth={1.2} />
-        <text x={W / 2} y={CONTENT_BOTTOM - 20} textAnchor="middle" fontFamily={SANS} fontSize={20} fontWeight={700} fill={INK}>
+        <text x={W / 2} y={CONTENT_BOTTOM - 20} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={INK}>
           Same color = same current cluster
         </text>
       </g>
-      <text x={W / 2} y={CONTENT_BOTTOM - 70} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+      <text x={W / 2} y={CONTENT_BOTTOM - 70} textAnchor="middle" fontFamily={SANS} fontSize={22} fill={DIM}>
         Both panels use the same data and merge count; only the linkage rule differs.
       </text>
       {/* annotations */}
-      <text x={startX + panelW / 2} y={topY - 4} textAnchor="middle" fontFamily={SANS} fontSize={17} fill={TEAL}>
+      <text x={startX + panelW / 2} y={topY - 4} textAnchor="middle" fontFamily={SANS} fontSize={19} fill={TEAL}>
         minimum cross-cluster distance
       </text>
-      <text x={startX + panelW + gap + panelW / 2} y={topY - 4} textAnchor="middle" fontFamily={SANS} fontSize={17} fill={CORAL}>
+      <text x={startX + panelW + gap + panelW / 2} y={topY - 4} textAnchor="middle" fontFamily={SANS} fontSize={19} fill={CORAL}>
         maximum cross-cluster distance
       </text>
     </g>
@@ -260,7 +264,7 @@ function makeSixObsScene(method: string, title: string) {
           return <line key={i} x1={x} y1={lineY - 8} x2={x} y2={lineY + 8} stroke={DIM} strokeOpacity={0.5} strokeWidth={1} />;
         })}
         {[0, 3, 8, 15].map((v) => (
-          <text key={v} x={xPix(v)} y={lineY + 34} textAnchor="middle" fontFamily={MONO} fontSize={18} fill={DIM}>{v}</text>
+          <text key={v} x={xPix(v)} y={lineY + 34} textAnchor="middle" fontFamily={MONO} fontSize={22} fill={DIM}>{v}</text>
         ))}
         {/* cluster spans */}
         {Object.keys(clusters).map((ck) => {
@@ -288,7 +292,7 @@ function makeSixObsScene(method: string, title: string) {
             <g key={i}>
               <circle cx={xPix(c)} cy={lineY} r={12} fill={color} stroke={INK} strokeWidth={1.8} />
               <text x={xPix(c)} y={lineY - 62} textAnchor="middle" fontFamily={SANS} fontSize={24} fontWeight={700} fill={INK}>{names[i]}</text>
-              <text x={xPix(c)} y={lineY + 62} textAnchor="middle" fontFamily={MONO} fontSize={18} fill={DIM}>{c}</text>
+              <text x={xPix(c)} y={lineY + 62} textAnchor="middle" fontFamily={MONO} fontSize={22} fill={DIM}>{c}</text>
             </g>
           );
         })}
@@ -297,11 +301,11 @@ function makeSixObsScene(method: string, title: string) {
           {stageIdx === 0 ? "initial: 6 clusters" : `merge ${stageIdx}: height = ${height}`}
         </text>
         {stageIdx > 0 && mergeInfo ? (
-          <text x={W - 120} y={CONTENT_TOP + 92} textAnchor="end" fontFamily={SANS} fontSize={18} fill={DIM}>
+          <text x={W - 120} y={CONTENT_TOP + 92} textAnchor="end" fontFamily={SANS} fontSize={22} fill={DIM}>
             merged clusters {mergeInfo[0]}, {mergeInfo[1]} → size {mergeInfo[2]}
           </text>
         ) : null}
-        <text x={W / 2} y={CONTENT_BOTTOM - 10} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+        <text x={W / 2} y={CONTENT_BOTTOM - 10} textAnchor="middle" fontFamily={SANS} fontSize={22} fill={DIM}>
           Same color = same current cluster
         </text>
       </g>
@@ -345,7 +349,6 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
   const leafX = (c: number) => 1080 + (c / 15) * 700;
   const SixColors = [TEAL, CORAL, GOLD, BLUE, "#2ca02c", "#777777"];
 
-  // cluster state after `done` merges
   const clusterOf: number[] = [0, 1, 2, 3, 4, 5];
   const clusterMembers: Record<number, number[]> = { 0: [0], 1: [1], 2: [2], 3: [3], 4: [4], 5: [5] };
   const clusterHeight: Record<number, number> = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
@@ -359,11 +362,7 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
     clusterHeight[newId] = mg.h;
     clusterX[newId] = members.reduce((s, i) => s + leafX(obsPos[i]), 0) / members.length;
     members.forEach((i) => { clusterOf[i] = newId; });
-    // remove children? keep for dendrogram
   }
-  // current top-level clusters
-  const topClusters = new Set(clusterOf);
-  // group obs by top cluster
   const groups: Record<number, number[]> = {};
   clusterOf.forEach((cl, i) => {
     if (!groups[cl]) groups[cl] = [];
@@ -371,13 +370,12 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
   });
 
   const tableX = 120;
-  const tableY = 460;
-  const rowH = 46;
-  const lineY = 270;
+  const tableY = 340;
+  const rowH = 50;
+  const lineY = 380;
 
-  // dendrogram area
-  const dendroTop = 420;
-  const dendroBottom = lineY;
+  const dendroTop = 430;
+  const dendroBottom = 860;
   const hScale = (h: number) => dendroBottom - (h / 6) * (dendroBottom - dendroTop);
 
   return (
@@ -386,28 +384,28 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
         SciPy linkage matrix Z — single linkage
       </text>
       {/* LEFT: Z matrix */}
-      <text x={tableX} y={CONTENT_TOP + 46} fontFamily={MONO} fontSize={18} fill={TEAL} fontWeight={700}>
+      <text x={tableX} y={tableY - 40} fontFamily={MONO} fontSize={20} fill={TEAL} fontWeight={700}>
         row   c1   c2   height   size
       </text>
       {Z_ROWS.map((zr, i) => {
         const visible = i < done;
         const active = i === stepIdx;
-        const y = CONTENT_TOP + 80 + i * rowH;
+        const y = tableY + i * rowH;
         return (
           <g key={i} opacity={visible ? 1 : 0.3}>
-            {active ? <rect x={tableX - 6} y={y - 26} width={520} height={rowH - 4} rx={8} fill={CORAL} fillOpacity={0.12} /> : null}
-            {active ? <rect x={tableX - 6} y={y - 26} width={5} height={rowH - 4} rx={2} fill={CORAL} /> : null}
-            <text x={tableX + 8} y={y} fontFamily={MONO} fontSize={22} fill={active ? CORAL : INK} fontWeight={active ? 700 : 400}>{i + 1}</text>
-            <text x={tableX + 70} y={y} fontFamily={MONO} fontSize={22} fill={INK}>{zr.row[0]}</text>
-            <text x={tableX + 140} y={y} fontFamily={MONO} fontSize={22} fill={INK}>{zr.row[1]}</text>
-            <text x={tableX + 220} y={y} fontFamily={MONO} fontSize={22} fill={INK}>{zr.row[2]}</text>
-            <text x={tableX + 320} y={y} fontFamily={MONO} fontSize={22} fill={INK}>{zr.row[3]}</text>
+            {active ? <rect x={tableX - 6} y={y - 28} width={560} height={rowH - 6} rx={8} fill={CORAL} fillOpacity={0.12} /> : null}
+            {active ? <rect x={tableX - 6} y={y - 28} width={5} height={rowH - 6} rx={2} fill={CORAL} /> : null}
+            <text x={tableX + 8} y={y} fontFamily={MONO} fontSize={24} fill={active ? CORAL : INK} fontWeight={active ? 700 : 400}>{i + 1}</text>
+            <text x={tableX + 70} y={y} fontFamily={MONO} fontSize={24} fill={INK}>{zr.row[0]}</text>
+            <text x={tableX + 140} y={y} fontFamily={MONO} fontSize={24} fill={INK}>{zr.row[1]}</text>
+            <text x={tableX + 220} y={y} fontFamily={MONO} fontSize={24} fill={INK}>{zr.row[2]}</text>
+            <text x={tableX + 320} y={y} fontFamily={MONO} fontSize={24} fill={INK}>{zr.row[3]}</text>
           </g>
         );
       })}
-      <rect x={tableX - 6} y={CONTENT_TOP + 80 + 5 * rowH + 12} width={520} height={86} rx={10} fill={PANEL} fillOpacity={0.94} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
-      <text x={tableX + 8} y={CONTENT_TOP + 80 + 5 * rowH + 40} fontFamily={SANS} fontSize={16} fill={INK}>{Z_ROWS[stepIdx].text}</text>
-      <text x={tableX + 8} y={CONTENT_TOP + 80 + 5 * rowH + 66} fontFamily={SANS} fontSize={14} fill={DIM}>
+      <rect x={tableX - 6} y={tableY + 5 * rowH + 12} width={560} height={96} rx={10} fill={PANEL} fillOpacity={0.94} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
+      <text x={tableX + 8} y={tableY + 5 * rowH + 44} fontFamily={SANS} fontSize={20} fill={INK}>{Z_ROWS[stepIdx].text}</text>
+      <text x={tableX + 8} y={tableY + 5 * rowH + 74} fontFamily={SANS} fontSize={16} fill={DIM}>
         Indices 0-5 are observations; new clusters start at 6.
       </text>
       {/* RIGHT: number line (compact) */}
@@ -419,8 +417,8 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
         const x = leafX(c);
         return (
           <g key={i}>
-            <circle cx={x} cy={lineY} r={9} fill={color} stroke={INK} strokeWidth={1.4} />
-            <text x={x} y={lineY - 18} textAnchor="middle" fontFamily={SANS} fontSize={18} fontWeight={700} fill={INK}>{names[i]}</text>
+            <circle cx={x} cy={lineY} r={10} fill={color} stroke={INK} strokeWidth={1.4} />
+            <text x={x} y={lineY - 22} textAnchor="middle" fontFamily={SANS} fontSize={20} fontWeight={700} fill={INK}>{names[i]}</text>
           </g>
         );
       })}
@@ -438,16 +436,13 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
         const label = cl >= 6 ? `${cl}: {${memberLetters}}` : names[cl];
         return (
           <g key={cl}>
-            <rect x={minx - 14} y={lineY - 52} width={maxx - minx + 28} height={22} rx={6} fill={PANEL} fillOpacity={0.85} stroke={color} strokeOpacity={0.6} strokeWidth={1.2} />
-            <text x={midx} y={lineY - 36} textAnchor="middle" fontFamily={MONO} fontSize={15} fontWeight={700} fill={color}>{label}</text>
+            <rect x={minx - 14} y={lineY - 58} width={maxx - minx + 28} height={26} rx={6} fill={PANEL} fillOpacity={0.85} stroke={color} strokeOpacity={0.6} strokeWidth={1.2} />
+            <text x={midx} y={lineY - 38} textAnchor="middle" fontFamily={MONO} fontSize={18} fontWeight={700} fill={color}>{label}</text>
           </g>
         );
       })}
       {/* RIGHT: dendrogram */}
       {ZMERGES.slice(0, done).map((mg, mi) => {
-        const x1 = clusterX[mg.a >= 6 ? mg.a : mg.a];
-        const x2 = clusterX[mg.b >= 6 ? mg.b : mg.b];
-        // need actual cluster x for children: if child is obs index, use leafX
         const cx1 = mg.a < 6 ? leafX(obsPos[mg.a]) : clusterX[mg.a];
         const cx2 = mg.b < 6 ? leafX(obsPos[mg.b]) : clusterX[mg.b];
         const yh = hScale(mg.h);
@@ -455,14 +450,14 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
         const childH2 = mg.b < 6 ? dendroBottom : hScale(clusterHeight[mg.b]);
         return (
           <g key={mi}>
-            <line x1={cx1} y1={childH1} x2={cx1} y2={yh} stroke={INK} strokeWidth={2} />
-            <line x1={cx2} y1={childH2} x2={cx2} y2={yh} stroke={INK} strokeWidth={2} />
-            <line x1={cx1} y1={yh} x2={cx2} y2={yh} stroke={INK} strokeWidth={2} />
-            <text x={(cx1 + cx2) / 2} y={yh - 6} textAnchor="middle" fontFamily={MONO} fontSize={14} fill={CORAL} fontWeight={700}>{mg.h}</text>
+            <line x1={cx1} y1={childH1} x2={cx1} y2={yh} stroke={INK} strokeWidth={2.4} />
+            <line x1={cx2} y1={childH2} x2={cx2} y2={yh} stroke={INK} strokeWidth={2.4} />
+            <line x1={cx1} y1={yh} x2={cx2} y2={yh} stroke={INK} strokeWidth={2.4} />
+            <text x={(cx1 + cx2) / 2} y={yh - 8} textAnchor="middle" fontFamily={MONO} fontSize={18} fill={CORAL} fontWeight={700}>{mg.h}</text>
           </g>
         );
       })}
-      <text x={1420} y={CONTENT_BOTTOM - 8} textAnchor="middle" fontFamily={SANS} fontSize={16} fill={DIM}>
+      <text x={1420} y={CONTENT_BOTTOM - 8} textAnchor="middle" fontFamily={SANS} fontSize={20} fill={DIM}>
         Row {done} of 5 · single linkage · A=0 B=1 C=3 D=8 E=9 F=15
       </text>
     </g>
@@ -471,69 +466,73 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
 
 SCENES["zmatrices"] = ZMatricesScene;
 
-/* ---------------- Divisive: top-down idea ---------------- */
+/* ---------------- Divisive: top-down idea (nine-image comparison) ---------------- */
 
 const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: number }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const local = frame / fps;
   const duration = scene.end - scene.start;
-  const nStages = 3;
-  const { idx: stageIdx } = stageIndex(local, duration, nStages, 0.5);
+  const nStages = 8;
+  const { idx: stageIdx } = stageIndex(local, duration, nStages + 1, 0.5);
 
-  // left: agglomerative bottom-up; right: divisive top-down
-  const leftX = 260, rightX = 1100;
-  const cy = 520;
-  const renderAgg = () => {
-    // many small dots -> one big
-    const pts = Array.from({ length: 9 }).map((_, i) => ({ x: leftX + (i % 3) * 60 - 60, y: cy + Math.floor(i / 3) * 60 - 60 }));
-    return (
-      <g>
-        <text x={leftX + 60} y={CONTENT_TOP + 20} textAnchor="middle" fontFamily={SANS} fontSize={28} fontWeight={700} fill={TEAL}>Agglomerative</text>
-        <text x={leftX + 60} y={CONTENT_TOP + 52} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>many singletons → merges</text>
-        {stageIdx === 0 ? pts.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={14} fill={TEAL} stroke={INK} strokeWidth={1.2} />) : null}
-        {stageIdx === 1 ? (
-          <g>
-            <circle cx={leftX + 30} cy={cy - 10} r={46} fill={TEAL} fillOpacity={0.35} stroke={TEAL} strokeWidth={2} />
-            <circle cx={leftX + 90} cy={cy - 10} r={46} fill={CORAL} fillOpacity={0.35} stroke={CORAL} strokeWidth={2} />
-            <circle cx={leftX + 60} cy={cy + 50} r={46} fill={"#2ca02c"} fillOpacity={0.35} stroke={"#2ca02c"} strokeWidth={2} />
+  const names = ND.names as string[];
+  const images = ND.images as string[];
+  const aggStages = ND.agg_stages as number[][];
+  const divStages = ND.div_stages as number[][];
+
+  const aggLabels = aggStages[Math.min(stageIdx, aggStages.length - 1)];
+  const divLabels = divStages[Math.min(stageIdx, divStages.length - 1)];
+
+  // cluster color palette
+  const palette = [TEAL, CORAL, GOLD, BLUE, "#2ca02c", "#7b2cbf", "#B87A0A", "#2B6CB0", "#C0492F"];
+
+  const cellW = 96;
+  const cellH = 72;
+  const gap = 10;
+  const gridW = 3 * cellW + 2 * gap;
+  const gridH = 3 * cellH + 2 * gap;
+
+  const leftX = 120;
+  const rightX = 1000;
+  const topY = CONTENT_TOP + 60;
+
+  const renderGrid = (x0: number, labels: number[], title: string, color: string, subtitle: string) => (
+    <g>
+      <text x={x0 + gridW / 2} y={topY - 26} textAnchor="middle" fontFamily={SANS} fontSize={28} fontWeight={700} fill={color}>{title}</text>
+      <text x={x0 + gridW / 2} y={topY - 2} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>{subtitle}</text>
+      {names.map((name, i) => {
+        const r = Math.floor(i / 3);
+        const c = i % 3;
+        const x = x0 + c * (cellW + gap);
+        const y = topY + 16 + r * (cellH + gap);
+        const cl = labels[i];
+        const col = palette[cl % palette.length];
+        return (
+          <g key={i}>
+            <rect x={x - 4} y={y - 4} width={cellW + 8} height={cellH + 8} rx={8} fill={col} fillOpacity={0.18} stroke={col} strokeWidth={3} />
+            <image href={staticFile(images[i])} x={x} y={y} width={cellW} height={cellH} preserveAspectRatio="xMidYMid slice" />
+            <text x={x + cellW / 2} y={y + cellH + 16} textAnchor="middle" fontFamily={SANS} fontSize={16} fontWeight={700} fill={INK}>{name}</text>
           </g>
-        ) : null}
-        {stageIdx >= 2 ? (
-          <circle cx={leftX + 60} cy={cy} r={90} fill={TEAL} fillOpacity={0.25} stroke={TEAL} strokeWidth={2.5} />
-        ) : null}
-      </g>
-    );
-  };
-  const renderDiv = () => {
-    return (
-      <g>
-        <text x={rightX} y={CONTENT_TOP + 20} textAnchor="middle" fontFamily={SANS} fontSize={28} fontWeight={700} fill={CORAL}>Divisive</text>
-        <text x={rightX} y={CONTENT_TOP + 52} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>one cluster → splits</text>
-        {stageIdx === 0 ? (
-          <circle cx={rightX} cy={cy} r={90} fill={CORAL} fillOpacity={0.25} stroke={CORAL} strokeWidth={2.5} />
-        ) : null}
-        {stageIdx === 1 ? (
-          <g>
-            <circle cx={rightX - 60} cy={cy} r={56} fill={TEAL} fillOpacity={0.35} stroke={TEAL} strokeWidth={2} />
-            <circle cx={rightX + 60} cy={cy} r={56} fill={CORAL} fillOpacity={0.35} stroke={CORAL} strokeWidth={2} />
-          </g>
-        ) : null}
-        {stageIdx >= 2 ? (
-          <g>
-            <circle cx={rightX - 90} cy={cy - 30} r={40} fill={TEAL} fillOpacity={0.35} stroke={TEAL} strokeWidth={2} />
-            <circle cx={rightX - 90} cy={cy + 40} r={40} fill={TEAL} fillOpacity={0.35} stroke={TEAL} strokeWidth={2} />
-            <circle cx={rightX + 60} cy={cy} r={56} fill={CORAL} fillOpacity={0.35} stroke={CORAL} strokeWidth={2} />
-          </g>
-        ) : null}
-      </g>
-    );
-  };
+        );
+      })}
+    </g>
+  );
+
+  const nClustersAgg = new Set(aggLabels).size;
+  const nClustersDiv = new Set(divLabels).size;
+
   return (
     <g>
-      {renderAgg()}
-      {renderDiv()}
-      <line x1={W / 2} y1={CONTENT_TOP + 80} x2={W / 2} y2={CONTENT_BOTTOM - 40} stroke={INK} strokeOpacity={0.12} strokeWidth={1.4} />
+      <text x={W / 2} y={CONTENT_TOP + 6} textAnchor="middle" fontFamily={SANS} fontSize={30} fontWeight={700} fill={INK}>
+        Same nine images, two hierarchical strategies
+      </text>
+      {renderGrid(leftX, aggLabels, "Agglomerative (average)", TEAL, `bottom-up · ${nClustersAgg} clusters`)}
+      {renderGrid(rightX, divLabels, "Divisive (Macnaughton-Smith)", CORAL, `top-down · ${nClustersDiv} clusters`)}
+      <line x1={W / 2} y1={CONTENT_TOP + 50} x2={W / 2} y2={CONTENT_BOTTOM - 40} stroke={INK} strokeOpacity={0.12} strokeWidth={1.4} />
+      <text x={W / 2} y={CONTENT_BOTTOM - 12} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+        Stage {stageIdx} of {nStages} · both use the same 24-dim CIELAB histograms
+      </text>
     </g>
   );
 };
@@ -550,42 +549,62 @@ const DivisiveBaselineScene: React.FC<{ t: number; data: any; scene: any; index:
   const nStages = 2;
   const { idx: stageIdx } = stageIndex(local, duration, nStages, 0.5);
 
-  // points in two natural groups
-  const pts = [
-    { x: 320, y: 420 }, { x: 360, y: 460 }, { x: 400, y: 400 }, { x: 440, y: 470 },
-    { x: 900, y: 420 }, { x: 940, y: 460 }, { x: 980, y: 400 }, { x: 1020, y: 470 },
-  ];
+  const points = KD.points as number[];
+  const histA = KD.initA.history as any[];
+  const histB = KD.initB.history as any[];
+
+  // show init + a few iterations
+  const iterA = Math.min(histA.length - 1, Math.max(0, stageIdx * 2));
+  const iterB = Math.min(histB.length - 1, Math.max(0, stageIdx * 2));
+  const curA = histA[iterA];
+  const curB = histB[iterB];
+
+  const xScale = (v: number) => 260 + (v / 11) * 360; // panel A
+  const xScaleB = (v: number) => 1040 + (v / 11) * 360; // panel B
+  const yBase = 520;
+
+  const renderPanel = (xScaleFn: (v:number)=>number, hist: any, cur: any, title: string, color: string, initLabel: string, iter: number) => (
+    <g>
+      <text x={xScaleFn(6)} y={CONTENT_TOP + 20} textAnchor="middle" fontFamily={SANS} fontSize={26} fontWeight={700} fill={color}>{title}</text>
+      <text x={xScaleFn(6)} y={CONTENT_TOP + 48} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>{initLabel}</text>
+      {/* number line */}
+      <line x1={xScaleFn(0)} y1={yBase} x2={xScaleFn(10)} y2={yBase} stroke={INK} strokeOpacity={0.3} strokeWidth={1.4} />
+      {/* points colored by assignment */}
+      {points.map((p, i) => {
+        const a = cur.assign[i];
+        const c = a === 0 ? TEAL : CORAL;
+        return <circle key={i} cx={xScaleFn(p)} cy={yBase} r={12} fill={c} stroke={INK} strokeWidth={1.4} />;
+      })}
+      {/* centroids */}
+      {cur.centroids.map((cc: number, k: number) => (
+        <g key={k}>
+          <line x1={xScaleFn(cc)} y1={yBase - 26} x2={xScaleFn(cc)} y2={yBase + 26} stroke={k === 0 ? TEAL : CORAL} strokeWidth={3} />
+          <text x={xScaleFn(cc)} y={yBase - 34} textAnchor="middle" fontFamily={MONO} fontSize={18} fontWeight={700} fill={k === 0 ? TEAL : CORAL}>{cc.toFixed(2)}</text>
+        </g>
+      ))}
+      <text x={xScaleFn(6)} y={yBase + 60} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+        iteration {iter} of {hist.length - 1}
+      </text>
+    </g>
+  );
 
   return (
     <g>
-      <text x={W / 2} y={CONTENT_TOP + 10} textAnchor="middle" fontFamily={SANS} fontSize={30} fontWeight={700} fill={INK}>Simple baseline: K-means with K = 2</text>
-      <text x={W / 2} y={CONTENT_TOP + 46} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>Split the current cluster, then recurse on each part.</text>
-      {/* panels */}
-      <g>
-        <text x={420} y={CONTENT_TOP + 90} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={TEAL}>Initialisation A</text>
-        {pts.map((p, i) => (
-          <circle key={i} cx={p.x} cy={p.y} r={16} fill={i < 4 ? TEAL : CORAL} stroke={INK} strokeWidth={1.2} />
-        ))}
-        {stageIdx >= 1 ? (
-          <line x1={680} y1={360} x2={680} y2={560} stroke={INK} strokeWidth={2.5} strokeDasharray="8 6" />
-        ) : null}
-      </g>
-      <g>
-        <text x={1000} y={CONTENT_TOP + 90} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={CORAL}>Initialisation B</text>
-        {pts.map((p, i) => (
-          <circle key={i} cx={p.x + 580} cy={p.y} r={16} fill={i % 2 === 0 ? TEAL : CORAL} stroke={INK} strokeWidth={1.2} />
-        ))}
-        {stageIdx >= 1 ? (
-          <line x1={1260} y1={360} x2={1260} y2={560} stroke={INK} strokeWidth={2.5} strokeDasharray="8 6" />
-        ) : null}
-      </g>
+      <text x={W / 2} y={CONTENT_TOP + 6} textAnchor="middle" fontFamily={SANS} fontSize={30} fontWeight={700} fill={INK}>
+        Baseline: K-means with K = 2
+      </text>
+      <text x={W / 2} y={CONTENT_TOP + 40} textAnchor="middle" fontFamily={SANS} fontSize={20} fill={DIM}>
+        To split a selected cluster, run K-means with K = 2. Result depends on initialisation.
+      </text>
+      {renderPanel(xScale, histA, curA, "Initialisation A", TEAL, "centroids start at 0 and 2", iterA)}
+      {renderPanel(xScaleB, histB, curB, "Initialisation B", CORAL, "centroids start at 4 and 6", iterB)}
       {stageIdx >= 1 ? (
         <g>
-          <rect x={180} y={CONTENT_BOTTOM - 120} width={W - 360} height={90} rx={12} fill={PANEL} fillOpacity={0.94} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
-          <text x={220} y={CONTENT_BOTTOM - 86} fontFamily={SANS} fontSize={20} fill={INK}>
-            Different initialisations can split the same cluster in different ways.
+          <rect x={180} y={CONTENT_BOTTOM - 130} width={W - 360} height={100} rx={12} fill={PANEL} fillOpacity={0.94} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
+          <text x={220} y={CONTENT_BOTTOM - 96} fontFamily={SANS} fontSize={20} fill={INK}>
+            Both panels show the same 12 points. Different initial centroids lead to different final splits.
           </text>
-          <text x={220} y={CONTENT_BOTTOM - 56} fontFamily={SANS} fontSize={20} fill={INK}>
+          <text x={220} y={CONTENT_BOTTOM - 66} fontFamily={SANS} fontSize={20} fill={INK}>
             Split heights need not be monotone, so the result may not form a conventional dendrogram.
           </text>
         </g>
@@ -606,32 +625,53 @@ const DivisiveMSScene: React.FC<{ t: number; data: any; scene: any; index: numbe
   const nStages = 3;
   const { idx: stageIdx } = stageIndex(local, duration, nStages, 0.5);
 
+  const obs = ["A", "B", "C", "D", "E", "F"];
+  const obsX = [0, 1, 2, 3, 4, 5];
+  // G holds remaining; H splinter. Stage 0: all in G, H empty. Stage1: A moved to H. Stage2: B moved to H.
+  let inH: string[] = [];
+  if (stageIdx >= 1) inH = ["A"];
+  if (stageIdx >= 2) inH = ["A", "B"];
+  const inG = obs.filter((o) => !inH.includes(o));
+
+  const gX = 200, gW = 740, gY = CONTENT_TOP + 90, gH = 280;
+  const hX = 980, hW = 740, hY = CONTENT_TOP + 90, hH = 280;
+
   return (
     <g>
-      <text x={W / 2} y={CONTENT_TOP + 10} textAnchor="middle" fontFamily={SANS} fontSize={32} fontWeight={700} fill={INK}>Macnaughton-Smith splinter-group procedure</text>
-      <text x={W / 2} y={CONTENT_TOP + 46} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>A deterministic divisive splitting rule.</text>
+      <text x={W / 2} y={CONTENT_TOP + 6} textAnchor="middle" fontFamily={SANS} fontSize={32} fontWeight={700} fill={INK}>Macnaughton-Smith splinter-group procedure</text>
+      <text x={W / 2} y={CONTENT_TOP + 40} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>A deterministic divisive splitting rule.</text>
 
-      {/* groups visual */}
       <g>
-        <rect x={180} y={CONTENT_TOP + 90} width={760} height={260} rx={16} fill={PANEL} fillOpacity={0.9} stroke={TEAL} strokeOpacity={0.3} strokeWidth={1.6} />
-        <text x={560} y={CONTENT_TOP + 124} textAnchor="middle" fontFamily={SANS} fontSize={24} fontWeight={700} fill={TEAL}>G — observations still in the original group</text>
-        <rect x={1000} y={CONTENT_TOP + 90} width={740} height={260} rx={16} fill={PANEL} fillOpacity={0.9} stroke={CORAL} strokeOpacity={0.3} strokeWidth={1.6} />
-        <text x={1370} y={CONTENT_TOP + 124} textAnchor="middle" fontFamily={SANS} fontSize={24} fontWeight={700} fill={CORAL}>H — new splinter group</text>
+        <rect x={gX} y={gY} width={gW} height={gH} rx={16} fill={PANEL} fillOpacity={0.9} stroke={TEAL} strokeOpacity={0.3} strokeWidth={1.6} />
+        <text x={gX + gW / 2} y={gY + 34} textAnchor="middle" fontFamily={SANS} fontSize={24} fontWeight={700} fill={TEAL}>G — observations still in the original group</text>
+        {inG.map((o, i) => (
+          <g key={o}>
+            <circle cx={gX + 60 + i * 110} cy={gY + 150} r={26} fill={TEAL} fillOpacity={0.35} stroke={TEAL} strokeWidth={2} />
+            <text x={gX + 60 + i * 110} y={gY + 158} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={INK}>{o}</text>
+          </g>
+        ))}
+        <rect x={hX} y={hY} width={hW} height={hH} rx={16} fill={PANEL} fillOpacity={0.9} stroke={CORAL} strokeOpacity={0.3} strokeWidth={1.6} />
+        <text x={hX + hW / 2} y={hY + 34} textAnchor="middle" fontFamily={SANS} fontSize={24} fontWeight={700} fill={CORAL}>H — new splinter group</text>
+        {inH.length === 0 ? (
+          <text x={hX + hW / 2} y={hY + 150} textAnchor="middle" fontFamily={SANS} fontSize={20} fill={DIM}>(empty)</text>
+        ) : inH.map((o, i) => (
+          <g key={o}>
+            <circle cx={hX + 60 + i * 110} cy={hY + 150} r={26} fill={CORAL} fillOpacity={0.35} stroke={CORAL} strokeWidth={2} />
+            <text x={hX + 60 + i * 110} y={hY + 158} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={INK}>{o}</text>
+          </g>
+        ))}
       </g>
 
-      {/* score formula */}
-      <rect x={180} y={CONTENT_TOP + 380} width={W - 360} height={150} rx={12} fill={PANEL} fillOpacity={0.94} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
-      <text x={W / 2} y={CONTENT_TOP + 420} textAnchor="middle" fontFamily={MONO} fontSize={26} fill={INK}>
-        s(i) = (1/(|G|-1)) sum over j in G, j != i of d(i,j)  -  (1/|H|) sum over j in H of d(i,j)
-      </text>
-      <text x={W / 2} y={CONTENT_TOP + 460} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+      {/* formula via LaTeX SVG */}
+      <image href={staticFile("eq/mss_score.svg")} x={360} y={CONTENT_TOP + 400} width={1200} height={160} preserveAspectRatio="xMidYMid meet" />
+
+      <text x={W / 2} y={CONTENT_TOP + 580} textAnchor="middle" fontFamily={SANS} fontSize={20} fill={DIM}>
         average dissimilarity to the rest of G  minus  average dissimilarity to H
       </text>
-      <text x={W / 2} y={CONTENT_TOP + 500} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+      <text x={W / 2} y={CONTENT_TOP + 620} textAnchor="middle" fontFamily={SANS} fontSize={20} fill={DIM}>
         A positive score means the observation is, on average, closer to H.
       </text>
 
-      {/* steps */}
       <g>
         {[
           "1. Find the observation with the largest average dissimilarity to the rest of G; move it to H.",
@@ -640,11 +680,9 @@ const DivisiveMSScene: React.FC<{ t: number; data: any; scene: any; index: numbe
           "4. Recalculate scores and repeat.",
           "5. Stop when the largest remaining score is non-positive.",
         ].map((step, i) => {
-          const visible = i <= stageIdx * 1 + (stageIdx >= 2 ? 2 : 0);
-          // reveal progressively: stage 0 -> first 2 steps, stage1 -> 4, stage2 -> all
           const show = stageIdx === 0 ? i < 2 : stageIdx === 1 ? i < 4 : true;
           return show ? (
-            <text key={i} x={200} y={CONTENT_TOP + 560 + i * 30} fontFamily={SANS} fontSize={20} fill={INK}>
+            <text key={i} x={200} y={CONTENT_TOP + 680 + i * 32} fontFamily={SANS} fontSize={20} fill={INK}>
               {step}
             </text>
           ) : null;
@@ -655,4 +693,42 @@ const DivisiveMSScene: React.FC<{ t: number; data: any; scene: any; index: numbe
 };
 
 SCENES["divisive_ms"] = DivisiveMSScene;
+
+/* ---------------- Merged linkage scene ---------------- */
+
+const MergedLinkageScene: React.FC<{ t: number; data: any; scene: any; index: number }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame / fps;
+  const duration = scene.end - scene.start;
+  const nStages = 4;
+  const { idx: stageIdx } = stageIndex(local, duration, nStages, 0.5);
+
+  return (
+    <g>
+      <foreignObject x={80} y={CONTENT_TOP} width={W - 160} height={400}>
+        <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <img src={staticFile("diagrams/linkage.png")} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} />
+        </div>
+      </foreignObject>
+      {stageIdx >= 2 && (
+        <g>
+          <rect x={180} y={CONTENT_BOTTOM - 240} width={W - 360} height={210} rx={14} fill={PAPER} fillOpacity={0.96} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
+          <text x={220} y={CONTENT_BOTTOM - 200} fontFamily={MONO} fontSize={24} fill={INK} fontWeight={700}>{"d_single(G,H) = min_{i in G, j in H} d(i,j)"}</text>
+          <text x={220} y={CONTENT_BOTTOM - 160} fontFamily={MONO} fontSize={24} fill={INK} fontWeight={700}>{"d_complete(G,H) = max_{i in G, j in H} d(i,j)"}</text>
+          <text x={220} y={CONTENT_BOTTOM - 120} fontFamily={MONO} fontSize={24} fill={INK} fontWeight={700}>{"d_average(G,H) = (1/(|G||H|)) sum_{i in G} sum_{j in H} d(i,j)"}</text>
+          <text x={220} y={CONTENT_BOTTOM - 78} fontFamily={SANS} fontSize={20} fill={DIM}>Single: closest cross-pair · Complete: farthest cross-pair · Average: all cross-pairs equally.</text>
+          <text x={220} y={CONTENT_BOTTOM - 48} fontFamily={SANS} fontSize={20} fill={DIM}>Same two clusters G and H; only the rule for combining distances changes.</text>
+        </g>
+      )}
+      <text x={W / 2} y={CONTENT_TOP + 430} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+        Stage {stageIdx + 1} of {nStages}: {stageIdx === 0 ? "all cross-pairs" : stageIdx === 1 ? "closest and farthest pairs" : stageIdx === 2 ? "average over all pairs" : "formulas"}
+      </text>
+    </g>
+  );
+};
+
+SCENES["linkage"] = MergedLinkageScene;
+
+
 // build 0

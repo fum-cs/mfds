@@ -206,9 +206,9 @@ export const BoardGrid: React.FC = () => (
 export const Branding: React.FC = () => (
   <g>
     <image href={staticFile("fum-logo.png")} x={28} y={34} width={74} height={96} />
-    <text x={118} y={60} fontFamily={SANS} fontSize={21} fontWeight={700} fill={INK}>Ferdowsi University of Mashhad</text>
-    <text x={118} y={87} fontFamily={SANS} fontSize={17} fill={TEAL}>Department of Computer Science</text>
-    <text x={118} y={111} fontFamily={SANS} fontSize={17} fill={TEAL}>Mahmood Amintoosi</text>
+    <text x={118} y={76} fontFamily={SANS} fontSize={21} fontWeight={700} fill={INK}>Ferdowsi University of Mashhad</text>
+    <text x={118} y={103} fontFamily={SANS} fontSize={17} fill={TEAL}>Department of Computer Science</text>
+    <text x={118} y={127} fontFamily={SANS} fontSize={17} fill={TEAL}>Mahmood Amintoosi</text>
   </g>
 );
 
