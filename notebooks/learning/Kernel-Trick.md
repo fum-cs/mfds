@@ -58,9 +58,10 @@ Illustration depicting the mapping $\phi$ and the kernel function $k$.
 Any algorithm that can be expressed solely in terms of dot products between input samples can potentially be "kernelized".
 
 *   **Linear Classifiers:** Algorithms like the Perceptron or Logistic Regression (when expressed in their dual forms) rely on dot products. By replacing the standard dot product $\mathbf{x}_i^T \mathbf{x}_j$ with $K(\mathbf{x}_i, \mathbf{x}_j)$, these algorithms implicitly operate in the feature space $\mathcal{F}$. While they find a *linear* separator (hyperplane) in $\mathcal{F}$, this separator corresponds to a *non-linear* decision boundary in the original input space $\mathcal{X}$.
-*   **Kernel PCA:** Principal Component Analysis (PCA) finds principal components by analyzing the eigenvectors of the covariance matrix, which can be computed from dot products. Kernel PCA performs PCA in the feature space $\mathcal{F}$ defined by the kernel $K$, allowing it to find non-linear structures in the data.
-*   **Support Vector Machines (SVM):**  SVMs are perhaps the most famous example of kernelized algorithms. They find an optimal separating hyperplane, and the kernel trick allows them to find complex, non-linear decision boundaries efficiently.
-*   **Other Examples:** Gaussian Processes, Ridge Regression (Kernel Ridge Regression), clustering algorithms (like Spectral Clustering) can also leverage kernels.
+*   **Kernel K-means:** Uses kernel evaluations to perform clustering in an implicit feature space, allowing nonlinear cluster structures.
+*   **Kernel PCA:** Performs PCA in the feature space $\mathcal{F}$ defined by the kernel $K$, allowing nonlinear structure to be captured in a low-dimensional representation. See [Kernel PCA](Kernel-PCA.ipynb) for the derivation and example.
+*   **Kernel Regression (Kernel Ridge Regression):** Uses kernel evaluations to fit nonlinear regression functions. See [Kernel Regression](Kernel-Regression.ipynb) for details.
+*   **Other Examples:** Support Vector Machines, Gaussian Processes, and Spectral Clustering can also leverage kernels.
 
 ## 6. Common Kernel Functions
 
@@ -280,7 +281,7 @@ The Kernel Trick is a powerful mathematical technique that allows linear algorit
 *   **Kernel Function:** $K(\mathbf{x}, \mathbf{z})$ computes the dot product in $\mathcal{F}$ directly.
 *   **Common Kernels:** Linear, Polynomial, RBF (Gaussian).
 *   **Mercer's Theorem:** Defines the condition (positive semidefinite Gram matrix) for a function to be a valid kernel.
-*   **Applications:** Kernel K-means, Kernel PCA, Kernel Ridge Regression, etc.
+*   **Applications:** Kernel K-means, Kernel PCA, and Kernel Ridge Regression.
 *   **Trade-offs:** Enables non-linearity but can be computationally expensive for large datasets and requires careful kernel selection/tuning.
    
 
