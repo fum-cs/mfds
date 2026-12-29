@@ -95,6 +95,7 @@ project:
         - file: notebooks/learning/Learning-Foundations.md
         - file: notebooks/learning/Boosting-Ranking-Voting.md
         - file: notebooks/learning/Kernel-Trick.md
+        - file: notebooks/learning/Kernel-PCA.ipynb
         - file: notebooks/learning/Kernel-Regression.ipynb        
     - title: Random Graphs and Random Walks
       children:
