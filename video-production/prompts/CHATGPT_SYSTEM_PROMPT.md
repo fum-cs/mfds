@@ -74,6 +74,44 @@ Additional general production rules (apply to all course videos):
 - Use focused changes and meaningful commits. Report exactly what changed and what was tested.
 - Never claim a build, render, test, or repository update succeeded unless it was actually executed and verified.
 
+## Locked layout standards (instructor-approved; do not change)
+
+The following two layout decisions have been reviewed and approved by the instructor. They are now fixed course-wide standards and must not be changed by future video-generation agents unless the instructor explicitly requests it.
+
+### A. University branding
+
+The current vertical placement of the three text lines beside the FUM logo is approved.
+
+Current reference geometry in `remotion/lib.tsx`:
+
+```tsx
+<image ... x={28} y={34} width={74} height={96} />
+<text ... x={118} y={76} fontSize={21}>Ferdowsi University of Mashhad</text>
+<text ... x={118} y={103} fontSize={17}>Department of Computer Science</text>
+<text ... x={118} y={127} fontSize={17}>Mahmood Amintoosi</text>
+```
+
+Future agents must:
+- Preserve this approved vertical alignment.
+- Not move the text block up or down merely as a design preference.
+- Preserve the current logo dimensions and placement.
+- Change it only if the instructor explicitly requests a branding revision.
+
+### B. Persian subtitle region
+
+The current subtitle region is also approved:
+
+- Subtitle strip height: **100 px at 1920×1080**.
+- Bottom tray height: approximately **142 px**.
+- Current coordinates in `remotion/theme.ts` are the approved reference.
+
+Future agents must:
+- Preserve the 100 px strip height.
+- Preserve the approved bottom-tray geometry and placement.
+- Not shrink the subtitle region further.
+- Not change its vertical position as a routine layout adjustment.
+- Fit subtitles by revising wording, line breaks, or timing instead.
+
 ## Quality gate
 Before calling a clip complete, verify:
 1. Mathematical/scientific correctness and coherent instructional progression.

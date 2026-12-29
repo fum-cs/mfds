@@ -255,7 +255,6 @@ function makeSixObsScene(method: string, title: string) {
 
     return (
       <g>
-        <text x={W / 2} y={CONTENT_TOP + 10} textAnchor="middle" fontFamily={SANS} fontSize={34} fontWeight={700} fill={INK}>{title}</text>
         <line x1={260} y1={lineY} x2={W - 260} y2={lineY} stroke={INK} strokeOpacity={0.35} strokeWidth={1.6} />
         {Array.from({ length: 17 }).map((_, i) => {
           const v = i - 1;
@@ -372,10 +371,10 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
   const tableX = 120;
   const tableY = 340;
   const rowH = 50;
-  const lineY = 380;
+  const lineY = 735;
 
   const dendroTop = 430;
-  const dendroBottom = 860;
+  const dendroBottom = 700;
   const hScale = (h: number) => dendroBottom - (h / 6) * (dendroBottom - dendroTop);
 
   return (
@@ -403,11 +402,24 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
           </g>
         );
       })}
-      <rect x={tableX - 6} y={tableY + 5 * rowH + 12} width={560} height={96} rx={10} fill={PANEL} fillOpacity={0.94} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
-      <text x={tableX + 8} y={tableY + 5 * rowH + 44} fontFamily={SANS} fontSize={20} fill={INK}>{Z_ROWS[stepIdx].text}</text>
-      <text x={tableX + 8} y={tableY + 5 * rowH + 74} fontFamily={SANS} fontSize={16} fill={DIM}>
-        Indices 0-5 are observations; new clusters start at 6.
-      </text>
+      {(() => {
+        const txt = Z_ROWS[stepIdx].text;
+        const lines = txt.split(". ").map((s, i, arr) => (i < arr.length - 1 ? s + "." : s));
+        const boxW = 760;
+        const boxH = 36 + lines.length * 26 + 30;
+        const boxY = tableY + 5 * rowH + 12;
+        return (
+          <g>
+            <rect x={tableX - 6} y={boxY} width={boxW} height={boxH} rx={10} fill={PANEL} fillOpacity={0.94} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
+            {lines.map((ln, i) => (
+              <text key={i} x={tableX + 8} y={boxY + 30 + i * 26} fontFamily={SANS} fontSize={20} fill={INK}>{ln}</text>
+            ))}
+            <text x={tableX + 8} y={boxY + 30 + lines.length * 26 + 4} fontFamily={SANS} fontSize={16} fill={DIM}>
+              Indices 0-5 are observations; new clusters start at 6.
+            </text>
+          </g>
+        );
+      })()}
       {/* RIGHT: number line (compact) */}
       <line x1={1000} y1={lineY} x2={1840} y2={lineY} stroke={INK} strokeOpacity={0.35} strokeWidth={1.6} />
       {obsPos.map((c, i) => {
@@ -436,8 +448,8 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
         const label = cl >= 6 ? `${cl}: {${memberLetters}}` : names[cl];
         return (
           <g key={cl}>
-            <rect x={minx - 14} y={lineY - 58} width={maxx - minx + 28} height={26} rx={6} fill={PANEL} fillOpacity={0.85} stroke={color} strokeOpacity={0.6} strokeWidth={1.2} />
-            <text x={midx} y={lineY - 38} textAnchor="middle" fontFamily={MONO} fontSize={18} fontWeight={700} fill={color}>{label}</text>
+            <rect x={minx - 14} y={lineY + 14} width={maxx - minx + 28} height={26} rx={6} fill={PANEL} fillOpacity={0.85} stroke={color} strokeOpacity={0.6} strokeWidth={1.2} />
+            <text x={midx} y={lineY + 34} textAnchor="middle" fontFamily={MONO} fontSize={18} fontWeight={700} fill={color}>{label}</text>
           </g>
         );
       })}
@@ -473,34 +485,55 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
   const { fps } = useVideoConfig();
   const local = frame / fps;
   const duration = scene.end - scene.start;
-  const nStages = 8;
-  const { idx: stageIdx } = stageIndex(local, duration, nStages + 1, 0.5);
-
-  const names = ND.names as string[];
-  const images = ND.images as string[];
   const aggStages = ND.agg_stages as number[][];
   const divStages = ND.div_stages as number[][];
+  const names = ND.names as string[];
+  const images = ND.images as string[];
+  const totalStages = aggStages.length + divStages.length;
+  const { idx: stageIdx } = stageIndex(local, duration, totalStages, 0.5);
+  const phase = stageIdx < aggStages.length ? 0 : 1;
+  const phaseStage = phase === 0 ? stageIdx : stageIdx - aggStages.length;
+  const labels = phase === 0
+    ? aggStages[Math.min(phaseStage, aggStages.length - 1)]
+    : divStages[Math.min(phaseStage, divStages.length - 1)];
+  const nClusters = new Set(labels).size;
 
-  const aggLabels = aggStages[Math.min(stageIdx, aggStages.length - 1)];
-  const divLabels = divStages[Math.min(stageIdx, divStages.length - 1)];
-
-  // cluster color palette
   const palette = [TEAL, CORAL, GOLD, BLUE, "#2ca02c", "#7b2cbf", "#B87A0A", "#2B6CB0", "#C0492F"];
 
-  const cellW = 96;
-  const cellH = 72;
-  const gap = 10;
+  const cellW = 96, cellH = 72, gap = 10;
   const gridW = 3 * cellW + 2 * gap;
   const gridH = 3 * cellH + 2 * gap;
-
   const leftX = 120;
-  const rightX = 1000;
-  const topY = CONTENT_TOP + 60;
+  const topY = CONTENT_TOP + 90;
 
-  const renderGrid = (x0: number, labels: number[], title: string, color: string, subtitle: string) => (
+  // group indices by cluster label
+  const groups: Record<number, number[]> = {};
+  labels.forEach((lab, i) => { if (!groups[lab]) groups[lab] = []; groups[lab].push(i); });
+
+  const renderEnclosures = (x0: number) => (
     <g>
-      <text x={x0 + gridW / 2} y={topY - 26} textAnchor="middle" fontFamily={SANS} fontSize={28} fontWeight={700} fill={color}>{title}</text>
-      <text x={x0 + gridW / 2} y={topY - 2} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>{subtitle}</text>
+      {Object.keys(groups).map((ck) => {
+        const cl = Number(ck);
+        const idxs = groups[cl];
+        const cols = idxs.map((i) => i % 3);
+        const rows = idxs.map((i) => Math.floor(i / 3));
+        const minC = Math.min(...cols), maxC = Math.max(...cols);
+        const minR = Math.min(...rows), maxR = Math.max(...rows);
+        const x = x0 + minC * (cellW + gap) - 8;
+        const y = topY + 16 + minR * (cellH + gap) - 8;
+        const w = (maxC - minC + 1) * (cellW + gap) - gap + 16;
+        const h = (maxR - minR + 1) * (cellH + gap) - gap + 16;
+        const col = palette[cl % palette.length];
+        return (
+          <rect key={cl} x={x} y={y} width={w} height={h} rx={12}
+            fill={col} fillOpacity={0.14} stroke={col} strokeWidth={3} />
+        );
+      })}
+    </g>
+  );
+
+  const renderGrid = (x0: number) => (
+    <g>
       {names.map((name, i) => {
         const r = Math.floor(i / 3);
         const c = i % 3;
@@ -510,34 +543,54 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
         const col = palette[cl % palette.length];
         return (
           <g key={i}>
-            <rect x={x - 4} y={y - 4} width={cellW + 8} height={cellH + 8} rx={8} fill={col} fillOpacity={0.18} stroke={col} strokeWidth={3} />
             <image href={staticFile(images[i])} x={x} y={y} width={cellW} height={cellH} preserveAspectRatio="xMidYMid slice" />
+            <rect x={x} y={y} width={cellW} height={cellH} fill="none" stroke={col} strokeWidth={2.5} rx={6} />
             <text x={x + cellW / 2} y={y + cellH + 16} textAnchor="middle" fontFamily={SANS} fontSize={16} fontWeight={700} fill={INK}>{name}</text>
           </g>
         );
       })}
+      {renderEnclosures(x0)}
     </g>
   );
 
-  const nClustersAgg = new Set(aggLabels).size;
-  const nClustersDiv = new Set(divLabels).size;
+  const phaseLabel = phase === 0 ? "Phase 1 · Agglomerative (average): singleton clusters → merges" : "Phase 2 · Divisive (Macnaughton-Smith): one cluster → splits";
+  const phaseColor = phase === 0 ? TEAL : CORAL;
 
   return (
     <g>
       <text x={W / 2} y={CONTENT_TOP + 6} textAnchor="middle" fontFamily={SANS} fontSize={30} fontWeight={700} fill={INK}>
         Same nine images, two hierarchical strategies
       </text>
-      {renderGrid(leftX, aggLabels, "Agglomerative (average)", TEAL, `bottom-up · ${nClustersAgg} clusters`)}
-      {renderGrid(rightX, divLabels, "Divisive (Macnaughton-Smith)", CORAL, `top-down · ${nClustersDiv} clusters`)}
-      <line x1={W / 2} y1={CONTENT_TOP + 50} x2={W / 2} y2={CONTENT_BOTTOM - 40} stroke={INK} strokeOpacity={0.12} strokeWidth={1.4} />
+      <text x={W / 2} y={CONTENT_TOP + 40} textAnchor="middle" fontFamily={SANS} fontSize={20} fill={phaseColor} fontWeight={700}>
+        {phaseLabel}
+      </text>
+      <text x={leftX + gridW / 2} y={topY - 20} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={phaseColor}>
+        {phase === 0 ? "Agglomerative (average)" : "Divisive (Macnaughton-Smith)"} · {nClusters} clusters
+      </text>
+      {phase === 0 ? (
+        <g>
+          {renderGrid(leftX)}
+          <text x={leftX + gridW / 2} y={topY + gridH + 60} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+            Stage {phaseStage + 1} of {aggStages.length} · bottom-up merges
+          </text>
+        </g>
+      ) : (
+        <g>
+          {renderGrid(leftX)}
+          <text x={leftX + gridW / 2} y={topY + gridH + 60} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+            Stage {phaseStage + 1} of {divStages.length} · top-down splits
+          </text>
+        </g>
+      )}
       <text x={W / 2} y={CONTENT_BOTTOM - 12} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
-        Stage {stageIdx} of {nStages} · both use the same 24-dim CIELAB histograms
+        Stage {stageIdx + 1} of {totalStages} · both use the same 24-dim CIELAB histograms
       </text>
     </g>
   );
 };
 
 SCENES["divisive_topdown"] = DivisiveTopdownScene;
+
 
 /* ---------------- Divisive: baseline K-means ---------------- */
 
@@ -561,12 +614,12 @@ const DivisiveBaselineScene: React.FC<{ t: number; data: any; scene: any; index:
 
   const xScale = (v: number) => 260 + (v / 11) * 360; // panel A
   const xScaleB = (v: number) => 1040 + (v / 11) * 360; // panel B
-  const yBase = 520;
+  const yBase = 620;
 
   const renderPanel = (xScaleFn: (v:number)=>number, hist: any, cur: any, title: string, color: string, initLabel: string, iter: number) => (
     <g>
-      <text x={xScaleFn(6)} y={CONTENT_TOP + 20} textAnchor="middle" fontFamily={SANS} fontSize={26} fontWeight={700} fill={color}>{title}</text>
-      <text x={xScaleFn(6)} y={CONTENT_TOP + 48} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>{initLabel}</text>
+      <text x={xScaleFn(6)} y={CONTENT_TOP + 60} textAnchor="middle" fontFamily={SANS} fontSize={26} fontWeight={700} fill={color}>{title}</text>
+      <text x={xScaleFn(6)} y={CONTENT_TOP + 88} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>{initLabel}</text>
       {/* number line */}
       <line x1={xScaleFn(0)} y1={yBase} x2={xScaleFn(10)} y2={yBase} stroke={INK} strokeOpacity={0.3} strokeWidth={1.4} />
       {/* points colored by assignment */}
@@ -590,10 +643,7 @@ const DivisiveBaselineScene: React.FC<{ t: number; data: any; scene: any; index:
 
   return (
     <g>
-      <text x={W / 2} y={CONTENT_TOP + 6} textAnchor="middle" fontFamily={SANS} fontSize={30} fontWeight={700} fill={INK}>
-        Baseline: K-means with K = 2
-      </text>
-      <text x={W / 2} y={CONTENT_TOP + 40} textAnchor="middle" fontFamily={SANS} fontSize={20} fill={DIM}>
+      <text x={W / 2} y={CONTENT_TOP + 20} textAnchor="middle" fontFamily={SANS} fontSize={20} fill={DIM}>
         To split a selected cluster, run K-means with K = 2. Result depends on initialisation.
       </text>
       {renderPanel(xScale, histA, curA, "Initialisation A", TEAL, "centroids start at 0 and 2", iterA)}
@@ -714,9 +764,9 @@ const MergedLinkageScene: React.FC<{ t: number; data: any; scene: any; index: nu
       {stageIdx >= 2 && (
         <g>
           <rect x={180} y={CONTENT_BOTTOM - 240} width={W - 360} height={210} rx={14} fill={PAPER} fillOpacity={0.96} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
-          <text x={220} y={CONTENT_BOTTOM - 200} fontFamily={MONO} fontSize={24} fill={INK} fontWeight={700}>{"d_single(G,H) = min_{i in G, j in H} d(i,j)"}</text>
-          <text x={220} y={CONTENT_BOTTOM - 160} fontFamily={MONO} fontSize={24} fill={INK} fontWeight={700}>{"d_complete(G,H) = max_{i in G, j in H} d(i,j)"}</text>
-          <text x={220} y={CONTENT_BOTTOM - 120} fontFamily={MONO} fontSize={24} fill={INK} fontWeight={700}>{"d_average(G,H) = (1/(|G||H|)) sum_{i in G} sum_{j in H} d(i,j)"}</text>
+          <image href={staticFile("eq/linkage_single.svg")} x={220} y={CONTENT_BOTTOM - 225} width={520} height={40} preserveAspectRatio="xMinYMid meet" />
+          <image href={staticFile("eq/linkage_complete.svg")} x={220} y={CONTENT_BOTTOM - 175} width={520} height={40} preserveAspectRatio="xMinYMid meet" />
+          <image href={staticFile("eq/linkage_average.svg")} x={220} y={CONTENT_BOTTOM - 125} width={520} height={40} preserveAspectRatio="xMinYMid meet" />
           <text x={220} y={CONTENT_BOTTOM - 78} fontFamily={SANS} fontSize={20} fill={DIM}>Single: closest cross-pair · Complete: farthest cross-pair · Average: all cross-pairs equally.</text>
           <text x={220} y={CONTENT_BOTTOM - 48} fontFamily={SANS} fontSize={20} fill={DIM}>Same two clusters G and H; only the rule for combining distances changes.</text>
         </g>
@@ -729,6 +779,10 @@ const MergedLinkageScene: React.FC<{ t: number; data: any; scene: any; index: nu
 };
 
 SCENES["linkage"] = MergedLinkageScene;
+
+// sixobs_title_complete relies on the generic VideoFrame heading only.
+const TitleOnlyScene: React.FC<{ t: number; data: any; scene: any; index: number }> = () => null;
+SCENES["sixobs_title_complete"] = TitleOnlyScene;
 
 
 // build 0
