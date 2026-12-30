@@ -196,17 +196,16 @@ save(fig, "divisive.png")
 # advantages
 fig, ax = plt.subplots(figsize=(16,6))
 ax.axis("off")
-ax.text(0.5,0.92,"Advantages and limitations", ha="center", fontsize=24, weight="bold")
 adv = ["No K needed at construction","Nested partitions at several resolutions","Many dissimilarity measures","Interpretable merge history"]
 lim = ["Greedy, irreversible merges","Depends on distance, scaling, linkage, outliers","Single linkage can chain","Complete sensitive to distant pairs","O(N^2) memory","Dendrogram always exists"]
-y=0.82
-ax.text(0.25,y,"Advantages",ha="center",fontsize=18,weight="bold",color="#2f5f6b"); y-=0.06
+y=0.84
+ax.text(0.16,y,"Advantages",ha="left",fontsize=20,weight="bold",color="#2f5f6b"); y-=0.07
 for a in adv:
-    ax.text(0.25,y,"• "+a,ha="center",fontsize=16); y-=0.055
-y=0.82
-ax.text(0.75,y,"Limitations",ha="center",fontsize=18,weight="bold",color="#c0492f"); y-=0.06
+    ax.text(0.16,y,"• "+a,ha="left",fontsize=18); y-=0.062
+y=0.84
+ax.text(0.55,y,"Limitations",ha="left",fontsize=20,weight="bold",color="#c0492f"); y-=0.07
 for l in lim:
-    ax.text(0.75,y,"• "+l,ha="center",fontsize=16); y-=0.055
+    ax.text(0.55,y,"• "+l,ha="left",fontsize=18); y-=0.062
 save(fig, "advantages.png")
 
 # summary
@@ -215,10 +214,9 @@ ax.axis("off")
 items = ["Agglomerative: N-1 merges (bottom-up)","Divisive: repeated splits (top-down)",
         "Dendrogram: leaves, merges, heights, cuts","Single chains; complete compact; average compromise",
         "Z matrix: indices, height, size","Nested family; not proof of structure"]
-y=0.9
+y=0.88
 for it in items:
-    ax.text(0.08,y,"• "+it,ha="left",fontsize=18); y-=0.12
-ax.set_title("Summary", fontsize=24)
+    ax.text(0.08,y,"• "+it,ha="left",fontsize=20); y-=0.12
 save(fig, "summary.png")
 
 print("ALL DONE")

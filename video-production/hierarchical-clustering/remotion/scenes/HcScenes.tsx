@@ -5,11 +5,13 @@ import { clamp01, smooth, makePlot, PlotPanel, lerp } from "../lib";
 import bridgeRaw from "../data/bridge_stages.json";
 import sixRaw from "../data/sixobs_stages.json";
 import nineRaw from "../data/nine_images.json";
+import nineTreeRaw from "../data/nine_tree.json";
 import kmeansRaw from "../data/kmeans_demo.json";
 
 const BD = bridgeRaw as any;
 const SD = sixRaw as any;
 const ND = nineRaw as any;
+const NTD = nineTreeRaw as any;
 const KD = kmeansRaw as any;
 
 const DIAGRAMS: Record<string, string> = {
@@ -431,6 +433,7 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
           <g key={i}>
             <circle cx={x} cy={lineY} r={10} fill={color} stroke={INK} strokeWidth={1.4} />
             <text x={x} y={lineY - 22} textAnchor="middle" fontFamily={SANS} fontSize={20} fontWeight={700} fill={INK}>{names[i]}</text>
+            <text x={x} y={lineY + 62} textAnchor="middle" fontFamily={MONO} fontSize={18} fill={DIM}>{i}</text>
           </g>
         );
       })}
@@ -478,7 +481,15 @@ const ZMatricesScene: React.FC<{ t: number; data: any; scene: any; index: number
 
 SCENES["zmatrices"] = ZMatricesScene;
 
-/* ---------------- Divisive: top-down idea (nine-image comparison) ---------------- */
+/* ---------------- Divisive: hierarchical comparison (sequential panels) ---------------- */
+
+const AGG = NTD.agg as any;
+const DIV = NTD.div as any;
+const AGG_LEAVES = AGG.leaf_order as number[];
+const DIV_LEAVES = DIV.leaf_order as number[];
+const AGG_MERGES = AGG.merges as any[];
+const DIV_NODES = DIV.nodes as any[];
+const DIV_ROOT = DIV.root as number;
 
 const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: number }> = ({ scene }) => {
   const frame = useCurrentFrame();
@@ -492,98 +503,174 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
   const totalStages = aggStages.length + divStages.length;
   const { idx: stageIdx } = stageIndex(local, duration, totalStages, 0.5);
   const phase = stageIdx < aggStages.length ? 0 : 1;
-  const phaseStage = phase === 0 ? stageIdx : stageIdx - aggStages.length;
-  const labels = phase === 0
-    ? aggStages[Math.min(phaseStage, aggStages.length - 1)]
-    : divStages[Math.min(phaseStage, divStages.length - 1)];
-  const nClusters = new Set(labels).size;
+  const aggStage = phase === 0 ? stageIdx : aggStages.length - 1;
+  const divStage = phase === 0 ? 0 : stageIdx - aggStages.length;
 
-  const palette = [TEAL, CORAL, GOLD, BLUE, "#2ca02c", "#7b2cbf", "#B87A0A", "#2B6CB0", "#C0492F"];
+  // ---- Agglomerative panel (left) ----
+  const leftX = 60;
+  const panelW = 860;
+  const panelY = CONTENT_TOP + 50;
+  const panelH = 620;
+  const aggLeafY = panelY + panelH - 70;
+  const aggTop = panelY + 30;
+  const aggMaxH = Math.max(...AGG_MERGES.map((m: any) => m.h as number));
+  const aggHScale = (h: number) => aggLeafY - (h / aggMaxH) * (aggLeafY - aggTop);
+  const aggLeafX = (i: number) => leftX + 40 + i * ((panelW - 80) / (AGG_LEAVES.length - 1));
+  const leafPosAgg: Record<number, number> = {};
+  AGG_LEAVES.forEach((leaf, i) => { leafPosAgg[leaf] = aggLeafX(i); });
+  const mergeByIdAgg: Record<number, any> = {};
+  AGG_MERGES.forEach((m: any) => { mergeByIdAgg[m.new] = m; });
+  const clusterXAgg = (cid: number): number => {
+    if (cid < ND.names.length) return leafPosAgg[cid];
+    const m = mergeByIdAgg[cid];
+    return aggLeafX(AGG_LEAVES.indexOf? 0 : 0);
+  };
+  // compute x for internal cluster as mean leaf positions of its members
+  const aggMembers: Record<number, number[]> = {};
+  for (let i = 0; i < ND.names.length; i++) aggMembers[i] = [i];
+  AGG_MERGES.forEach((m: any) => {
+    aggMembers[m.new] = [...aggMembers[m.a], ...aggMembers[m.b]];
+  });
+  const aggClusterX = (cid: number): number => {
+    const ms = aggMembers[cid];
+    const xs = ms.map((i: number) => leafPosAgg[i]);
+    return xs.reduce((s: number, v: number) => s + v, 0) / xs.length;
+  };
+  const aggClusterY = (cid: number): number => {
+    if (cid < ND.names.length) return aggLeafY;
+    return aggHScale(mergeByIdAgg[cid].h);
+  };
 
-  const cellW = 96, cellH = 72, gap = 10;
-  const gridW = 3 * cellW + 2 * gap;
-  const gridH = 3 * cellH + 2 * gap;
-  const leftX = 120;
-  const topY = CONTENT_TOP + 90;
+  const aggMergesToShow = AGG_MERGES.slice(0, aggStage);
 
-  // group indices by cluster label
-  const groups: Record<number, number[]> = {};
-  labels.forEach((lab, i) => { if (!groups[lab]) groups[lab] = []; groups[lab].push(i); });
+  // ---- Divisive panel (right) ----
+  const rightX = 1000;
+  const rPanelW = 860;
+  const divLeafY = panelY + panelH - 70;
+  const divTop = panelY + 30;
+  const levelH = 90;
+  const divLeafX = (i: number) => rightX + 40 + i * ((rPanelW - 80) / (DIV_LEAVES.length - 1));
+  const leafPosDiv: Record<number, number> = {};
+  DIV_LEAVES.forEach((leaf, i) => { leafPosDiv[leaf] = divLeafX(i); });
+  const divMembersOf = (node: any) => node.members as number[];
+  const divNodeX = (node: any) => {
+    const ms = node.members as number[];
+    const xs = ms.map((i: number) => leafPosDiv[i]);
+    return xs.reduce((s: number, v: number) => s + v, 0) / xs.length;
+  };
+  const divNodeY = (node: any) => divTop + node.depth * levelH;
 
-  const renderEnclosures = (x0: number) => (
-    <g>
-      {Object.keys(groups).map((ck) => {
-        const cl = Number(ck);
-        const idxs = groups[cl];
-        const cols = idxs.map((i) => i % 3);
-        const rows = idxs.map((i) => Math.floor(i / 3));
-        const minC = Math.min(...cols), maxC = Math.max(...cols);
-        const minR = Math.min(...rows), maxR = Math.max(...rows);
-        const x = x0 + minC * (cellW + gap) - 8;
-        const y = topY + 16 + minR * (cellH + gap) - 8;
-        const w = (maxC - minC + 1) * (cellW + gap) - gap + 16;
-        const h = (maxR - minR + 1) * (cellH + gap) - gap + 16;
-        const col = palette[cl % palette.length];
-        return (
-          <rect key={cl} x={x} y={y} width={w} height={h} rx={12}
-            fill={col} fillOpacity={0.14} stroke={col} strokeWidth={3} />
-        );
-      })}
-    </g>
-  );
+  // render nodes whose split_stage <= divStage (creation). Root split_stage 0.
+  const divNodesToShow = DIV_NODES.filter((n: any) => n.split_stage <= divStage);
 
-  const renderGrid = (x0: number) => (
-    <g>
-      {names.map((name, i) => {
-        const r = Math.floor(i / 3);
-        const c = i % 3;
-        const x = x0 + c * (cellW + gap);
-        const y = topY + 16 + r * (cellH + gap);
-        const cl = labels[i];
-        const col = palette[cl % palette.length];
-        return (
-          <g key={i}>
-            <image href={staticFile(images[i])} x={x} y={y} width={cellW} height={cellH} preserveAspectRatio="xMidYMid slice" />
-            <rect x={x} y={y} width={cellW} height={cellH} fill="none" stroke={col} strokeWidth={2.5} rx={6} />
-            <text x={x + cellW / 2} y={y + cellH + 16} textAnchor="middle" fontFamily={SANS} fontSize={16} fontWeight={700} fill={INK}>{name}</text>
-          </g>
-        );
-      })}
-      {renderEnclosures(x0)}
-    </g>
-  );
-
-  const phaseLabel = phase === 0 ? "Phase 1 · Agglomerative (average): singleton clusters → merges" : "Phase 2 · Divisive (Macnaughton-Smith): one cluster → splits";
-  const phaseColor = phase === 0 ? TEAL : CORAL;
+  const thumbW = 26, thumbH = 20, thumbGap = 2;
 
   return (
     <g>
       <text x={W / 2} y={CONTENT_TOP + 6} textAnchor="middle" fontFamily={SANS} fontSize={30} fontWeight={700} fill={INK}>
         Same nine images, two hierarchical strategies
       </text>
-      <text x={W / 2} y={CONTENT_TOP + 40} textAnchor="middle" fontFamily={SANS} fontSize={20} fill={phaseColor} fontWeight={700}>
-        {phaseLabel}
+      <text x={W / 2} y={CONTENT_TOP + 36} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
+        {phase === 0 ? "Phase 1 · Agglomerative (average): bottom-up merges" : "Phase 2 · Divisive (Macnaughton-Smith): top-down splits"}
       </text>
-      <text x={leftX + gridW / 2} y={topY - 20} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={phaseColor}>
-        {phase === 0 ? "Agglomerative (average)" : "Divisive (Macnaughton-Smith)"} · {nClusters} clusters
+
+      {/* Left panel title */}
+      <text x={leftX + panelW / 2} y={panelY + 18} textAnchor="middle" fontFamily={SANS} fontSize={24} fontWeight={700} fill={TEAL}>
+        Agglomerative (average) · {new Set((aggStage < aggStages.length ? aggStages[aggStage] : aggStages[aggStages.length-1])).size} clusters
       </text>
-      {phase === 0 ? (
-        <g>
-          {renderGrid(leftX)}
-          <text x={leftX + gridW / 2} y={topY + gridH + 60} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
-            Stage {phaseStage + 1} of {aggStages.length} · bottom-up merges
-          </text>
-        </g>
-      ) : (
-        <g>
-          {renderGrid(leftX)}
-          <text x={leftX + gridW / 2} y={topY + gridH + 60} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
-            Stage {phaseStage + 1} of {divStages.length} · top-down splits
-          </text>
-        </g>
-      )}
-      <text x={W / 2} y={CONTENT_BOTTOM - 12} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
-        Stage {stageIdx + 1} of {totalStages} · both use the same 24-dim CIELAB histograms
+      {/* Agg dendrogram lines */}
+      <g>
+        {aggMergesToShow.map((m: any, mi: number) => {
+          const xParent = aggClusterX(m.new);
+          const yParent = aggClusterY(m.new);
+          const xL = aggClusterX(m.a);
+          const yL = aggClusterY(m.a);
+          const xR = aggClusterX(m.b);
+          const yR = aggClusterY(m.b);
+          return (
+            <g key={mi}>
+              <line x1={xL} y1={yL} x2={xL} y2={yParent} stroke={TEAL} strokeWidth={2.2} />
+              <line x1={xR} y1={yR} x2={xR} y2={yParent} stroke={TEAL} strokeWidth={2.2} />
+              <line x1={xL} y1={yParent} x2={xR} y2={yParent} stroke={TEAL} strokeWidth={2.2} />
+              <text x={(xL + xR) / 2} y={yParent - 6} textAnchor="middle" fontFamily={MONO} fontSize={14} fill={CORAL} fontWeight={700}>{m.h.toFixed(2)}</text>
+            </g>
+          );
+        })}
+        {/* leaves: images */}
+        {AGG_LEAVES.map((leaf, i) => {
+          const x = aggLeafX(i);
+          return (
+            <g key={leaf}>
+              <image href={staticFile(images[leaf])} x={x - thumbW / 2 - 6} y={aggLeafY + 8} width={thumbW + 12} height={thumbH + 8} preserveAspectRatio="xMidYMid slice" />
+              <rect x={x - thumbW / 2 - 6} y={aggLeafY + 8} width={thumbW + 12} height={thumbH + 8} fill="none" stroke={INK} strokeWidth={1} rx={4} />
+              <text x={x} y={aggLeafY + thumbH + 28} textAnchor="middle" fontFamily={SANS} fontSize={14} fontWeight={700} fill={INK}>{names[leaf]}</text>
+            </g>
+          );
+        })}
+      </g>
+      <text x={leftX + panelW / 2} y={panelY + panelH + 10} textAnchor="middle" fontFamily={SANS} fontSize={16} fill={DIM}>
+        Stage {aggStage + 1} of {aggStages.length} · bottom-up merges
+      </text>
+
+      {/* Right panel title */}
+      <text x={rightX + rPanelW / 2} y={panelY + 18} textAnchor="middle" fontFamily={SANS} fontSize={24} fontWeight={700} fill={CORAL}>
+        Divisive (Macnaughton-Smith) · {divStage === 0 ? 1 : new Set(divStages[divStage]).size} clusters
+      </text>
+      {/* Divisive tree */}
+      <g>
+        {/* edges */}
+        {divNodesToShow.map((node: any, ni: number) => {
+          // draw edge from parent if exists
+          return null;
+        })}
+        {DIV_NODES.map((node: any, ni: number) => {
+          if (node.children.length === 0) return null;
+          const parentShown = divNodesToShow.includes(node);
+          if (!parentShown) return null;
+          return node.children.map((ci: number) => {
+            const child = DIV_NODES[ci];
+            const childShown = divNodesToShow.includes(child);
+            if (!childShown) return null;
+            const x1 = divNodeX(node);
+            const y1 = divNodeY(node) + 16;
+            const x2 = divNodeX(child);
+            const y2 = divNodeY(child) - 4;
+            return (
+              <line key={`${ni}-${ci}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke={CORAL} strokeWidth={2} />
+            );
+          });
+        })}
+        {/* nodes */}
+        {divNodesToShow.map((node: any, ni: number) => {
+          const x = divNodeX(node);
+          const y = divNodeY(node);
+          const ms = node.members as number[];
+          const w = ms.length * (thumbW + thumbGap) + 8;
+          const isNew = node.split_stage === divStage;
+          return (
+            <g key={ni}>
+              <rect x={x - w / 2} y={y - 12} width={w} height={thumbH + 16} rx={6}
+                fill={PANEL} fillOpacity={0.95} stroke={isNew ? CORAL : TEAL} strokeWidth={isNew ? 3 : 1.4} />
+              {ms.map((leaf: number, mi: number) => (
+                <image key={leaf} href={staticFile(images[leaf])}
+                  x={x - w / 2 + 4 + mi * (thumbW + thumbGap)} y={y - 8}
+                  width={thumbW} height={thumbH} preserveAspectRatio="xMidYMid slice" />
+              ))}
+              {node.is_leaf ? (
+                <text x={x} y={y + thumbH + 18} textAnchor="middle" fontFamily={SANS} fontSize={12} fontWeight={700} fill={INK}>
+                  {names[ms[0]]}
+                </text>
+              ) : null}
+            </g>
+          );
+        })}
+      </g>
+      <text x={rightX + rPanelW / 2} y={panelY + panelH + 10} textAnchor="middle" fontFamily={SANS} fontSize={16} fill={DIM}>
+        Stage {divStage + 1} of {divStages.length} · top-down splits
+      </text>
+
+      <text x={W / 2} y={CONTENT_BOTTOM - 8} textAnchor="middle" fontFamily={SANS} fontSize={16} fill={DIM}>
+        Both use the same 24-dim CIELAB histograms · agglomerative then divisive (sequential)
       </text>
     </g>
   );
@@ -763,12 +850,16 @@ const MergedLinkageScene: React.FC<{ t: number; data: any; scene: any; index: nu
       </foreignObject>
       {stageIdx >= 2 && (
         <g>
-          <rect x={180} y={CONTENT_BOTTOM - 240} width={W - 360} height={210} rx={14} fill={PAPER} fillOpacity={0.96} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
-          <image href={staticFile("eq/linkage_single.svg")} x={220} y={CONTENT_BOTTOM - 225} width={520} height={40} preserveAspectRatio="xMinYMid meet" />
-          <image href={staticFile("eq/linkage_complete.svg")} x={220} y={CONTENT_BOTTOM - 175} width={520} height={40} preserveAspectRatio="xMinYMid meet" />
-          <image href={staticFile("eq/linkage_average.svg")} x={220} y={CONTENT_BOTTOM - 125} width={520} height={40} preserveAspectRatio="xMinYMid meet" />
-          <text x={220} y={CONTENT_BOTTOM - 78} fontFamily={SANS} fontSize={20} fill={DIM}>Single: closest cross-pair · Complete: farthest cross-pair · Average: all cross-pairs equally.</text>
-          <text x={220} y={CONTENT_BOTTOM - 48} fontFamily={SANS} fontSize={20} fill={DIM}>Same two clusters G and H; only the rule for combining distances changes.</text>
+          <rect x={100} y={CONTENT_BOTTOM - 260} width={W - 200} height={250} rx={14} fill={PAPER} fillOpacity={0.96} stroke={INK} strokeOpacity={0.14} strokeWidth={1.4} />
+          {/* labels */}
+          <text x={386} y={CONTENT_BOTTOM - 240} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={TEAL}>Single linkage</text>
+          <text x={960} y={CONTENT_BOTTOM - 240} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={CORAL}>Complete linkage</text>
+          <text x={1533} y={CONTENT_BOTTOM - 240} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={BLUE}>Average linkage</text>
+          <image href={staticFile("eq/linkage_single.svg")} x={386 - 228} y={CONTENT_BOTTOM - 215} width={457} height={90} preserveAspectRatio="xMidYMid meet" />
+          <image href={staticFile("eq/linkage_complete.svg")} x={960 - 256} y={CONTENT_BOTTOM - 215} width={513} height={90} preserveAspectRatio="xMidYMid meet" />
+          <image href={staticFile("eq/linkage_average.svg")} x={1533 - 276} y={CONTENT_BOTTOM - 215} width={553} height={90} preserveAspectRatio="xMidYMid meet" />
+          <text x={180} y={CONTENT_BOTTOM - 95} fontFamily={SANS} fontSize={20} fill={DIM}>Single: closest cross-pair · Complete: farthest cross-pair · Average: all cross-pairs equally.</text>
+          <text x={180} y={CONTENT_BOTTOM - 65} fontFamily={SANS} fontSize={20} fill={DIM}>Same two clusters G and H; only the rule for combining distances changes.</text>
         </g>
       )}
       <text x={W / 2} y={CONTENT_TOP + 430} textAnchor="middle" fontFamily={SANS} fontSize={18} fill={DIM}>
