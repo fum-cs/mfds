@@ -545,32 +545,39 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
   const rightX = 1000;
   const rPanelW = 860;
   const divLeafY = panelY + panelH - 70;
-  const divTop = panelY + 30;
-  const levelH = 90;
-  const divLeafX = (i: number) => rightX + 40 + i * ((rPanelW - 80) / (DIV_LEAVES.length - 1));
+  const divTop = panelY + 70;
+  const levelH = 104;
+  // Canonical sample order is preserved in DIV_LEAVES. Leaf x positions are
+  // scaled by ~15% around the tree centre (1345) to enlarge the right-hand
+  // tree while keeping the topology, parent-child links, and subtree order.
+  // Leaf x positions indexed by DIV_LEAVES slots (0,2,1,3,5,4,6,7,8).
+  const DIV_LEAF_XS = [1351, 1414, 1098, 1161, 1224, 1288, 1466, 1529, 1592];
+  const divLeafX = (i: number) => DIV_LEAF_XS[i];
   const leafPosDiv: Record<number, number> = {};
   DIV_LEAVES.forEach((leaf, i) => { leafPosDiv[leaf] = divLeafX(i); });
   const divMembersOf = (node: any) => node.members as number[];
-  // Recursive, topology-aware horizontal position for the divisive tree.
-  const divNodeUnitCache: Record<number, number> = {};
-  const divNodeUnit = (idx: number): number => {
-    if (divNodeUnitCache[idx] !== undefined) return divNodeUnitCache[idx];
+  // Recursive horizontal position: leaf uses its slot position; internal node
+  // is the midpoint of its two children, so edges stay attached correctly.
+  const divNodeXCache: Record<number, number> = {};
+  const divNodeXById = (idx: number): number => {
+    if (divNodeXCache[idx] !== undefined) return divNodeXCache[idx];
     const node = DIV_NODES[idx];
     let v: number;
     if (node.is_leaf) {
-      v = DIV_LEAVES.indexOf(node.members[0]);
+      const slot = DIV_LEAVES.indexOf(node.members[0]);
+      v = divLeafX(slot);
     } else if (node.children && node.children.length === 2) {
-      v = (divNodeUnit(node.children[0]) + divNodeUnit(node.children[1])) / 2;
+      v = (divNodeXById(node.children[0]) + divNodeXById(node.children[1])) / 2;
     } else {
       const ms = node.members as number[];
-      v = ms.reduce((s: number, i: number) => s + DIV_LEAVES.indexOf(i), 0) / ms.length;
+      v = ms.reduce((s: number, leaf: number) => s + divLeafX(DIV_LEAVES.indexOf(leaf)), 0) / ms.length;
     }
-    divNodeUnitCache[idx] = v;
+    divNodeXCache[idx] = v;
     return v;
   };
   const divNodeX = (node: any) => {
     const idx = (node && typeof node.id === "number") ? node.id : DIV_NODES.indexOf(node);
-    return divLeafX(divNodeUnit(idx));
+    return divNodeXById(idx);
   };
   let divNodeY = (node: any) => divTop + node.depth * levelH;
 
@@ -578,6 +585,7 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
   const divNodesToShow = DIV_NODES.filter((n: any) => n.split_stage <= divStage);
 
   const thumbW = 26, thumbH = 20, thumbGap = 2;
+  const divThumbW = 30, divThumbH = 23, divThumbGap = 3;
 
   // Vertical position is determined exclusively by tree depth (no staggering).
   divNodeY = (node: any) => divTop + node.depth * levelH;
@@ -649,7 +657,7 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
             const midY = (y1 + y2) / 2;
             return (
               <polyline key={`${ni}-${ci}`} points={`${x1},${y1} ${x1},${midY} ${x2},${midY} ${x2},${y2}`}
-                fill="none" stroke={CORAL} strokeWidth={2} />
+                fill="none" stroke={CORAL} strokeWidth={2.4} />
             );
           });
         })}
@@ -658,22 +666,19 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
           const x = divNodeX(node);
           const y = divNodeY(node);
           const ms = node.members as number[];
-          const w = ms.length * (thumbW + thumbGap) + 8;
+          const w = ms.length * (divThumbW + divThumbGap) + 8;
           const isNew = node.split_stage === divStage;
           return (
             <g key={ni}>
-              <text x={x} y={y - 16} textAnchor="middle" fontFamily={MONO} fontSize={11} fontWeight={700} fill={DIM}>
-                {`C${node.id}`}
-              </text>
-              <rect x={x - w / 2} y={y - 12} width={w} height={thumbH + 16} rx={6}
+              <rect x={x - w / 2} y={y - 12} width={w} height={divThumbH + 16} rx={6}
                 fill={PANEL} fillOpacity={0.95} stroke={isNew ? CORAL : TEAL} strokeWidth={isNew ? 3 : 1.4} />
               {ms.map((leaf: number, mi: number) => (
                 <image key={leaf} href={staticFile(images[leaf])}
-                  x={x - w / 2 + 4 + mi * (thumbW + thumbGap)} y={y - 8}
-                  width={thumbW} height={thumbH} preserveAspectRatio="xMidYMid slice" />
+                  x={x - w / 2 + 4 + mi * (divThumbW + divThumbGap)} y={y - 8}
+                  width={divThumbW} height={divThumbH} preserveAspectRatio="xMidYMid slice" />
               ))}
               {node.is_leaf ? (
-                <text x={x} y={y + thumbH + 18} textAnchor="middle" fontFamily={SANS} fontSize={12} fontWeight={700} fill={INK}>
+                <text x={x} y={y + divThumbH + 18} textAnchor="middle" fontFamily={SANS} fontSize={12} fontWeight={700} fill={INK}>
                   {names[ms[0]]}
                 </text>
               ) : null}

@@ -12,7 +12,7 @@ from content_data import VIDEO
 
 MODEL = Path(os.environ.get(
     "PIPER_MODEL",
-    "/home/m.amintoosi@SAD.UM.AC.IR/.piper/models/en_US-lessac-medium.onnx",
+    "/home/m.amintoosi@SAD.UM.AC.IR/.piper/models/en_US-ryan-medium.onnx",
 ))
 OUT_ROOT = PROJ / "audio" / "scenes"
 OUT_ROOT.mkdir(parents=True, exist_ok=True)

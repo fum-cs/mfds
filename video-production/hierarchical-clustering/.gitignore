@@ -1,0 +1,15 @@
+# Generated assets (reproducible via scripts)
+audio/
+exports/
+public/diagrams/
+__pycache__/
+*.pyc
+*.wav
+*.mp4
+*.jpg
+*.png
+# keep tracked source images/logo in public/images and public/eq via gitignore exceptions
+!public/images/
+!public/eq/
+!public/fum-logo.png
+EOF

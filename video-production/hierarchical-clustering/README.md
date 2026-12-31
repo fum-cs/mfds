@@ -1,12 +1,12 @@
 # Hierarchical Clustering Educational Video
 
-Silent instructional video for the Hierarchical Clustering section of MFDS.
+Instructional video for the Hierarchical Clustering section of MFDS.
 
 - Source of truth: `notebooks/high-dimensional-spaces/Hierarchical-Clustering.ipynb`.
-- On-screen content is in English; subtitles are in Persian.
-- No narration or audio; no music or sound effects.
-- Format: 1920x1080, 30 fps, H.264. Silent version has no audio stream.
-- Duration: determined by scene timing (approx. 6 minutes).
+- On-screen content is in English; subtitles are in Persian (RTL).
+- Final version includes English male narration. A silent version is also produced.
+- Format: 1920x1080, 30 fps, H.264. Narrated version has an AAC audio stream.
+- Duration: determined by scene timing (approx. 6 minutes 11 seconds).
 
 ## Final scene order
 
@@ -30,36 +30,76 @@ Silent instructional video for the Hierarchical Clustering section of MFDS.
 18. advantages
 19. summary
 
-## Build
+## Environment
 
-Rendered outputs live in the local production workspace:
-`/data/git/openmontage-video-migration/hierarchical-clustering-videos/hc-v2/`.
-
-Set `OPENMONTAGE_HOME` if OpenMontage is installed elsewhere. The default is `/home/m.amintoosi@SAD.UM.AC.IR/Documents/OpenMontage`.
+Set these variables (adjust to your machine):
 
 ```bash
-cd /data/git/openmontage-video-migration/hierarchical-clustering-videos/hc-v2
-export OPENMONTAGE_HOME=/home/m.amintoosi@SAD.UM.AC.IR/Documents/OpenMontage
+export OPENMONTAGE_HOME=/path/to/OpenMontage
 export PYTHON=$OPENMONTAGE_HOME/.venv/bin/python
 export FFMPEG=$OPENMONTAGE_HOME/.local/bin/ffmpeg
 export FFPROBE=$OPENMONTAGE_HOME/.local/bin/ffprobe
+```
 
-# 1. Generate diagrams, subtitles, timing props
+Dependencies: Python 3.12, Remotion CLI, ffmpeg/ffprobe, Piper TTS (male English model), and the Python packages used by the scripts (`numpy`, `soundfile`, `Pillow`).
+
+## 1. Prepare data
+
+```bash
+cd video-production/hierarchical-clustering
 $PYTHON scripts/prepare_data.py
 $PYTHON scripts/build_subs.py
+```
 
-# 2. Render silent video
+## 2. Generate narration audio
+
+Narration text source: `scripts/narration/01-hierarchical-clustering.en.md` (also `scripts/content_data.py`).
+
+Voice: Piper TTS, male English model `en_US-ryan-medium` (American English).
+
+```bash
+export PIPER_MODEL=/path/to/models/en_US-ryan-medium.onnx
+$PYTHON scripts/tts_generate.py
+$PYTHON scripts/concat_audio.py
+```
+
+Outputs: `audio/scenes/scene_*.wav`, `audio/durations.json`, `audio/narration.wav`.
+
+Audio generation documentation:
+- Tool: Piper TTS (`piper-tts`), invoked via `PiperVoice` in `scripts/tts_generate.py`.
+- Voice/model: `en_US-ryan-medium.onnx` (male, US English, medium quality).
+- Config: `PIPER_MODEL` env var (default path in script).
+- Processing: each scene's text is split into sentences and synthesized; 0.25 s pauses are inserted between pieces; silent scenes produce empty WAV files.
+- Synchronization: `scripts/concat_audio.py` places each scene audio at its scene start time from `content_data.py` and pads with silence, including `pause_after`.
+- Regeneration: rerun `tts_generate.py` then `concat_audio.py`. Do not commit the large model weights; keep only scripts and the narration source.
+
+## 3. Render the video
+
+```bash
 bash scripts/render.sh
 ```
 
-`scripts/render.sh` runs diagram generation and thumbnail extraction.
+`render.sh` runs data preparation, subtitle generation, Remotion rendering, and (if `audio/narration.wav` exists) muxes the narration into `exports/01-hierarchical-clustering-en.mp4`. It also keeps `exports/01-hierarchical-clustering-silent.mp4`.
+
+## 4. Validate
+
+```bash
+$FFPROBE -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate \
+  -show_entries format=duration,size -of default=nw=1 exports/01-hierarchical-clustering-en.mp4
+```
+
+Expected: 1920x1080, 30 fps, H.264 video, AAC audio, duration ~371 s.
+
+## Outputs
+
+- `exports/01-hierarchical-clustering-silent.mp4` (no audio stream)
+- `exports/01-hierarchical-clustering-en.mp4` (narrated)
 
 ## Nine-image comparison
 
-Slide 15 compares agglomerative (average linkage) and divisive (Macnaughton-Smith)
-on the same nine photographs (three flowers, three oceans, three tigers) from
-`notebooks/high-dimensional-spaces/Image-Clustering.ipynb`, using the same
-24-dimensional normalized CIELAB colour histograms and Euclidean distance matrix.
+Slide 14 compares agglomerative (average linkage) and divisive (Macnaughton-Smith)
+on the same nine photographs (three flowers, three oceans, three tigers), using the
+same 24-dimensional normalized CIELAB colour histograms and Euclidean distance matrix.
 Cluster assignments are produced by the actual algorithms, not hand-drawn.
 
 ## Persian subtitle pipeline
@@ -70,21 +110,14 @@ Cluster assignments are produced by the actual algorithms, not hand-drawn.
 - `scripts/retime_scenes.py` preserves both `cues` and `cues_fa`.
 - Fixed 100 px subtitle strip; no shrinking.
 
-## Outputs
-- `exports/01-hierarchical-clustering-silent.mp4` (no audio stream)
+## Narration script
 
-## Optional male English voiceover policy
-
-If an English voiceover is generated in a future version:
-- Use a clearly male English voice.
-- Inspect available local voice models and verify with a short sample.
-- Keep the model path configurable through `PIPER_MODEL`.
-- Do not add Persian narration.
-- Document the selected male voice model in this README.
+- Source: `scripts/narration/01-hierarchical-clustering.en.md`
+- Deliverable copy: `deliverables/01-hierarchical-clustering/narration-en.md`
 
 ## Environment variables
+
 - `OPENMONTAGE_HOME`: OpenMontage installation directory.
-- `PYTHON`: Python interpreter with the required packages.
+- `PYTHON`: Python interpreter with required packages.
 - `FFMPEG`, `FFPROBE`: ffmpeg/ffprobe binaries.
-- `PIPER_MODEL`: Piper English voice model path (not used in the silent build).
-<!-- build 0 -->
+- `PIPER_MODEL`: Piper English voice model path.

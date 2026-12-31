@@ -89,7 +89,7 @@ Here are the same two linkage rules on data with three compact groups plus a bri
 
 **Approx. time:** 3:34–3:55 (213.68–235.26 s, 21.579999999999984 s)
 
-Divisive clustering starts with all observations in one cluster and repeatedly splits a selected cluster into two. Agglomerative clustering does the opposite: it starts with many singleton clusters and repeatedly merges them. Both produce a nested family of partitions, but from opposite directions.
+Here both strategies are applied to the same nine images, represented by the same twenty-four-dimensional colour histograms. On the left, agglomerative clustering merges the closest clusters bottom-up. On the right, divisive clustering starts with all nine images and repeatedly splits a cluster into two, top-down. The two hierarchies need not agree, and the top-down splits reveal structure from coarse to fine.
 
 ## Scene 15 — `divisive_baseline` — A simple baseline
 
