@@ -32,15 +32,14 @@ Hierarchical clustering, Agglomerative, Divisive, Dendrogram, Single linkage, Co
 - `0:50` Agglomerative clustering
 - `0:52` Reading a dendrogram
 - `1:15` Linkage criteria
-- `1:38` Linkage on two clusters
-- `1:55` Chaining effect
-- `2:13` Single linkage
-- `2:36` Complete linkage
-- `2:38` Complete linkage
-- `2:53` Linkage on A,B versus C
-- `3:09` SciPy linkage matrix Z
-- `3:35` Divisive clustering
-- `3:38` Top-down idea
+- `1:51` Single linkage
+- `2:14` Complete linkage
+- `2:16` Complete linkage
+- `2:31` Linkage on A,B versus C
+- `2:48` SciPy linkage matrix Z
+- `3:14` Chaining effect
+- `3:31` Divisive clustering
+- `3:34` Top-down idea
 - `3:55` A simple baseline
 - `4:18` Macnaughton-Smith
 - `4:41` Divisive split example

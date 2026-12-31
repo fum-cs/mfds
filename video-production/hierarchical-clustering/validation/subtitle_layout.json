@@ -3,7 +3,7 @@
   "video": "video1",
   "cue": 1,
   "lines": 1,
-  "max_width_px": 732.8,
+  "max_width_px": 699.7,
   "duration": 4.9
  },
  {
@@ -17,14 +17,14 @@
   "video": "video1",
   "cue": 3,
   "lines": 1,
-  "max_width_px": 608.5,
+  "max_width_px": 577.3,
   "duration": 7.7
  },
  {
   "video": "video1",
   "cue": 4,
   "lines": 1,
-  "max_width_px": 641.8,
+  "max_width_px": 610.6,
   "duration": 6.9
  },
  {
@@ -45,113 +45,113 @@
   "video": "video1",
   "cue": 7,
   "lines": 1,
-  "max_width_px": 641.5,
+  "max_width_px": 1045.6,
   "duration": 10.3
  },
  {
   "video": "video1",
   "cue": 8,
   "lines": 1,
-  "max_width_px": 469.1,
+  "max_width_px": 437.9,
   "duration": 9.2
  },
  {
   "video": "video1",
   "cue": 9,
   "lines": 1,
-  "max_width_px": 644.4,
-  "duration": 10.5
+  "max_width_px": 697.7,
+  "duration": 9.5
  },
  {
   "video": "video1",
   "cue": 10,
   "lines": 1,
-  "max_width_px": 829.6,
-  "duration": 9.4
+  "max_width_px": 644.4,
+  "duration": 7.5
  },
  {
   "video": "video1",
   "cue": 11,
   "lines": 1,
-  "max_width_px": 696.4,
-  "duration": 7.8
+  "max_width_px": 674.0,
+  "duration": 7.5
  },
  {
   "video": "video1",
   "cue": 12,
   "lines": 1,
-  "max_width_px": 963.5,
-  "duration": 6.9
+  "max_width_px": 835.6,
+  "duration": 7.5
  },
  {
   "video": "video1",
   "cue": 13,
-  "lines": 1,
-  "max_width_px": 442.1,
-  "duration": 8.0
- },
- {
-  "video": "video1",
-  "cue": 14,
-  "lines": 1,
-  "max_width_px": 435.0,
-  "duration": 7.1
- },
- {
-  "video": "video1",
-  "cue": 15,
   "lines": 1,
   "max_width_px": 655.4,
   "duration": 10.7
  },
  {
   "video": "video1",
-  "cue": 16,
+  "cue": 14,
   "lines": 1,
   "max_width_px": 832.5,
   "duration": 9.5
  },
  {
   "video": "video1",
-  "cue": 17,
+  "cue": 15,
   "lines": 1,
   "max_width_px": 541.7,
   "duration": 6.8
  },
  {
   "video": "video1",
-  "cue": 18,
+  "cue": 16,
   "lines": 1,
   "max_width_px": 473.6,
   "duration": 6.1
  },
  {
   "video": "video1",
-  "cue": 19,
+  "cue": 17,
   "lines": 1,
   "max_width_px": 562.4,
   "duration": 7.5
  },
  {
   "video": "video1",
-  "cue": 20,
+  "cue": 18,
   "lines": 1,
   "max_width_px": 397.0,
   "duration": 6.7
  },
  {
   "video": "video1",
-  "cue": 21,
+  "cue": 19,
   "lines": 1,
   "max_width_px": 552.4,
   "duration": 11.8
  },
  {
   "video": "video1",
-  "cue": 22,
+  "cue": 20,
   "lines": 1,
   "max_width_px": 812.9,
   "duration": 10.6
+ },
+ {
+  "video": "video1",
+  "cue": 21,
+  "lines": 1,
+  "max_width_px": 442.1,
+  "duration": 8.0
+ },
+ {
+  "video": "video1",
+  "cue": 22,
+  "lines": 1,
+  "max_width_px": 435.0,
+  "duration": 7.1
  },
  {
   "video": "video1",

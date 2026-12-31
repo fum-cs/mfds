@@ -4,8 +4,8 @@
  "filename": "01-hierarchical-clustering",
  "title_en": "Hierarchical Clustering",
  "fps": 30,
- "totalSeconds": 367.24,
- "durationInFrames": 11017,
+ "totalSeconds": 371.24,
+ "durationInFrames": 11137,
  "scenes": [
   {
    "id": "title",
@@ -153,9 +153,9 @@
   {
    "id": "divisive_topdown",
    "start": 213.68,
-   "end": 231.26,
+   "end": 235.26,
    "from": 6410,
-   "to": 6938,
+   "to": 7058,
    "slide": [
     "Top-down idea",
     "One cluster to many"
@@ -163,10 +163,10 @@
   },
   {
    "id": "divisive_baseline",
-   "start": 231.26,
-   "end": 254.04,
-   "from": 6938,
-   "to": 7621,
+   "start": 235.26,
+   "end": 258.04,
+   "from": 7058,
+   "to": 7741,
    "slide": [
     "A simple baseline",
     "K-means with K=2"
@@ -174,10 +174,10 @@
   },
   {
    "id": "divisive_ms",
-   "start": 254.04,
-   "end": 276.89,
-   "from": 7621,
-   "to": 8307,
+   "start": 258.04,
+   "end": 280.89,
+   "from": 7741,
+   "to": 8427,
    "slide": [
     "Macnaughton-Smith",
     "Splinter-group procedure"
@@ -185,10 +185,10 @@
   },
   {
    "id": "divisive_example",
-   "start": 276.89,
-   "end": 307.07,
-   "from": 8307,
-   "to": 9212,
+   "start": 280.89,
+   "end": 311.07,
+   "from": 8427,
+   "to": 9332,
    "slide": [
     "Divisive split example",
     "A=0 B=0.2 C=0.4 D=5 E=5.2 F=5.4"
@@ -196,10 +196,10 @@
   },
   {
    "id": "advantages",
-   "start": 307.07,
-   "end": 340.45,
-   "from": 9212,
-   "to": 10214,
+   "start": 311.07,
+   "end": 344.45,
+   "from": 9332,
+   "to": 10334,
    "slide": [
     "Advantages and limitations",
     "Trade-offs of hierarchical clustering"
@@ -207,10 +207,10 @@
   },
   {
    "id": "summary",
-   "start": 340.45,
-   "end": 367.24,
-   "from": 10214,
-   "to": 11017,
+   "start": 344.45,
+   "end": 371.24,
+   "from": 10334,
+   "to": 11137,
    "slide": [
     "Summary",
     "Key ideas"
@@ -461,100 +461,100 @@
   {
    "id": "cue-25",
    "scene": "divisive_baseline",
-   "from": 6954,
-   "to": 7268,
-   "start": 231.81,
-   "end": 242.25,
+   "from": 7074,
+   "to": 7388,
+   "start": 235.81,
+   "end": 246.25,
    "file": "subs/fa/video1/cue_25.png",
    "text": "در هر تقسیم K-means با K برابر ۲ اعمال می‌شود."
   },
   {
    "id": "cue-26",
    "scene": "divisive_baseline",
-   "from": 7284,
-   "to": 7564,
-   "start": 242.8,
-   "end": 252.14,
+   "from": 7404,
+   "to": 7684,
+   "start": 246.8,
+   "end": 256.14,
    "file": "subs/fa/video1/cue_26.png",
    "text": "مقداردهی اولیه و ارتفاع‌های غیر یکنواخت این روش را محدود می‌کنند."
   },
   {
    "id": "cue-27",
    "scene": "divisive_ms",
-   "from": 7638,
-   "to": 7952,
-   "start": 254.59,
-   "end": 265.06,
+   "from": 7758,
+   "to": 8072,
+   "start": 258.59,
+   "end": 269.06,
    "file": "subs/fa/video1/cue_27.png",
    "text": "G مشاهده‌های باقی‌مانده را نگه می‌دارد؛ H گروه جداشده است."
   },
   {
    "id": "cue-28",
    "scene": "divisive_ms",
-   "from": 7968,
-   "to": 8249,
-   "start": 265.61,
-   "end": 274.98,
+   "from": 8088,
+   "to": 8369,
+   "start": 269.61,
+   "end": 278.98,
    "file": "subs/fa/video1/cue_28.png",
    "text": "امتیاز میانگین فاصله تا G منهای میانگین فاصله تا H است."
   },
   {
    "id": "cue-29",
    "scene": "divisive_example",
-   "from": 8324,
-   "to": 8730,
-   "start": 277.48,
-   "end": 290.99,
+   "from": 8444,
+   "to": 8850,
+   "start": 281.48,
+   "end": 294.99,
    "file": "subs/fa/video1/cue_29.png",
    "text": "B و C به H منتقل می‌شوند؛ امتیازهای باقی‌مانده منفی هستند."
   },
   {
    "id": "cue-30",
    "scene": "divisive_example",
-   "from": 8747,
-   "to": 9153,
-   "start": 291.58,
-   "end": 305.1,
+   "from": 8867,
+   "to": 9273,
+   "start": 295.58,
+   "end": 309.1,
    "file": "subs/fa/video1/cue_30.png",
    "text": "تقسیم نهایی: H برابر A,B,C و G برابر D,E,F است."
   },
   {
    "id": "cue-31",
    "scene": "advantages",
-   "from": 9228,
-   "to": 9701,
-   "start": 307.61,
-   "end": 323.36,
+   "from": 9348,
+   "to": 9821,
+   "start": 311.61,
+   "end": 327.36,
    "file": "subs/fa/video1/cue_31.png",
    "text": "مزایا: نیازی به K نیست، تو در تو، قابل تفسیر."
   },
   {
    "id": "cue-32",
    "scene": "advantages",
-   "from": 9717,
-   "to": 10157,
-   "start": 323.91,
-   "end": 338.57,
+   "from": 9837,
+   "to": 10277,
+   "start": 327.91,
+   "end": 342.57,
    "file": "subs/fa/video1/cue_32.png",
    "text": "محدودیت‌ها: حریصانه، وابسته به مقیاس، O از N به توان ۲."
   },
   {
    "id": "cue-33",
    "scene": "summary",
-   "from": 10233,
-   "to": 10600,
-   "start": 341.09,
-   "end": 353.35,
+   "from": 10353,
+   "to": 10720,
+   "start": 345.09,
+   "end": 357.35,
    "file": "subs/fa/video1/cue_33.png",
    "text": "ادغام‌های پایین به بالا در برابر تقسیم‌های بالا به پایین."
   },
   {
    "id": "cue-34",
    "scene": "summary",
-   "from": 10620,
-   "to": 10948,
-   "start": 353.99,
-   "end": 364.95,
+   "from": 10740,
+   "to": 11068,
+   "start": 357.99,
+   "end": 368.95,
    "file": "subs/fa/video1/cue_34.png",
    "text": "انتخاب پیوند کل سلسله‌مراتب را تغییر می‌دهد."
   }

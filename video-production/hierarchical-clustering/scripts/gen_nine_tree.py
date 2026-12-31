@@ -30,13 +30,22 @@ for m in agg_merges:
                       "members": sorted(members[new_id])})
     new_id += 1
 
-# Canonical leaf order: image IDs 1..9 (samples 0..8) in both panels.
-leaf_order = list(range(N))
+# Canonical leaf order for both panels (intentional, planar dendrogram):
+# flower1, flower3, flower2, ocean1, ocean3, ocean2, tiger1, tiger2, tiger3
+leaf_order = [0, 2, 1, 3, 5, 4, 6, 7, 8]
 
 pos_in_order = {leaf: i for i, leaf in enumerate(leaf_order)}
 
-def cluster_x(mset):
-    return sum(pos_in_order[i] for i in mset) / len(mset)
+# Recursive, topology-aware horizontal layout for the agglomerative tree.
+# x is in leaf units. Leaves take their canonical slot; internal nodes sit
+# midway between their two children. Children leaf-sets must be disjoint.
+agg_x_unit = {}
+for leaf in range(N):
+    agg_x_unit[leaf] = pos_in_order[leaf]
+for m in merge_list:
+    xl = agg_x_unit[m["a"]]
+    xr = agg_x_unit[m["b"]]
+    agg_x_unit[m["new"]] = (xl + xr) / 2.0
 
 # x position in leaf units (0..N-1); will scale in UI
 agg_merges_out = []
@@ -46,9 +55,9 @@ for m in merge_list:
     agg_merges_out.append({
         "a": a, "b": b, "new": m["new"],
         "h": m["h"],
-        "x": cluster_x(members[m["new"]]),
-        "left_x": cluster_x(ma),
-        "right_x": cluster_x(mb),
+        "x": agg_x_unit[m["new"]],
+        "left_x": agg_x_unit[a],
+        "right_x": agg_x_unit[b],
         "left_cluster": a,
         "right_cluster": b,
         "left_is_leaf": a < N,
@@ -117,12 +126,22 @@ for parent, chs in children_map.items():
 
 # Build tree recursively for layout: leaves order from DFS of node_children following children order.
 # Determine children order maybe by min member.
-# Canonical leaf order: image IDs 1..9 (samples 0..8) in both panels.
-div_leaf_order = list(range(N))
+# Same canonical leaf order in the divisive panel.
+div_leaf_order = [0, 2, 1, 3, 5, 4, 6, 7, 8]
 div_pos = {leaf: i for i, leaf in enumerate(div_leaf_order)}
 
-def div_cluster_x(mset):
-    return sum(div_pos[i] for i in mset) / len(mset)
+def div_leaf_unit(leaf):
+    return div_pos[leaf]
+
+def div_x_unit(node):
+    # topology-aware: leaves take canonical slot; internal node midway between children
+    if len(node) == 1:
+        return div_pos[list(node)[0]]
+    chs = node_children.get(node, [])
+    if len(chs) == 2:
+        return (div_x_unit(chs[0]) + div_x_unit(chs[1])) / 2.0
+    # fallback: mean of members (should not happen)
+    return sum(div_pos[i] for i in node) / len(node)
 
 # Compute depth of each node.
 def depth(node, d=0):
@@ -163,7 +182,7 @@ def build(node):
         "children": child_indices,
         "depth": node_depth[node],
         "split_stage": node_split_stage.get(node, 0),
-        "x": div_cluster_x(node),
+        "x": div_x_unit(node),
         "is_leaf": len(node) == 1,
     })
     return idx
@@ -217,7 +236,17 @@ assert sorted(new_ids) == list(range(N, N + len(agg_merges)))
 for m in merge_list:
     assert m["a"] != m["b"]
     assert m["a"] < m["new"] and m["b"] < m["new"]
-print("AGG VALIDATION: leaves=", N, "merges=", len(agg_merges), "all binary OK")
+# leaf sets of the two children must be disjoint, non-interleaving intervals
+for m in merge_list:
+    pa = sorted(pos_in_order[i] for i in members[m["a"]])
+    pb = sorted(pos_in_order[i] for i in members[m["b"]])
+    assert (max(pa) < min(pb)) or (max(pb) < min(pa)), f"interleaving merge {m['new']}"
+    union = sorted(pa + pb)
+    assert union == list(range(union[0], union[-1] + 1)), f"non-contiguous merge {m['new']}"
+# distinct internal nodes at same height/level? check distinct x among merges at same parent depth not needed; check no two merges share identical (x,h)
+xs_hs = [(round(mm["x"] if False else agg_x_unit[mm["new"]], 6), mm["h"]) for mm in merge_list]
+assert len(set(xs_hs)) == len(xs_hs), "duplicate (x,height) among merges"
+print("AGG VALIDATION: leaves=", N, "merges=", len(agg_merges), "binary+planar OK")
 
 # Divisive: structural checks
 DIV_NODES = nodes_out
@@ -270,4 +299,12 @@ max_depth = max(n["depth"] for n in DIV_NODES)
 for d in range(max_depth + 1):
     nodes_at = [n for n in DIV_NODES if n["depth"] == d]
     assert nodes_at, f"no nodes at depth {d}"
-print("DIV VALIDATION: nodes=", len(DIV_NODES), "leaves=", len(leaves), "max_depth=", max_depth, "binary/cycle/depth OK")
+# distinct internal nodes at same depth do not share the same x
+from collections import defaultdict as _dd
+by_depth = _dd(set)
+for i, n in enumerate(DIV_NODES):
+    if n["children"]:
+        by_depth[n["depth"]].add(round(n["x"], 6))
+for d, xs in by_depth.items():
+    assert len(xs) == len([n for n in DIV_NODES if n["depth"] == d and n["children"]]), f"duplicate x at depth {d}"
+print("DIV VALIDATION: nodes=", len(DIV_NODES), "leaves=", len(leaves), "max_depth=", max_depth, "binary/cycle/depth/x OK")

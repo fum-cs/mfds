@@ -210,7 +210,7 @@ VIDEO = {
             ],
         },
         {
-            "id": 'divisive_topdown', "start": 213.68, "end": 231.26, "pause_after": 0.8,
+            "id": 'divisive_topdown', "start": 213.68, "end": 235.26, "pause_after": 0.8,
             "slide": ['Top-down idea', 'One cluster to many'],
             "cues": [
                 (214.1, 222.07, 'Divisive clustering starts with all observations in one cluster.'),
@@ -222,63 +222,63 @@ VIDEO = {
             ],
         },
         {
-            "id": 'divisive_baseline', "start": 231.26, "end": 254.04, "pause_after": 0.8,
+            "id": 'divisive_baseline', "start": 235.26, "end": 258.04, "pause_after": 0.8,
             "slide": ['A simple baseline', 'K-means with K=2'],
             "cues": [
-                (231.81, 242.25, 'Apply K-means with K equals 2 at each split.'),
-                (242.8, 252.14, 'Initialisation and non-monotone heights limit this approach.')
+                (235.81, 246.25, 'Apply K-means with K equals 2 at each split.'),
+                (246.8, 256.14, 'Initialisation and non-monotone heights limit this approach.')
             ],
             "cues_fa": [
-                (231.81, 242.25, 'در هر تقسیم K-means با K برابر ۲ اعمال می\u200cشود.'),
-                (242.8, 252.14, 'مقداردهی اولیه و ارتفاع\u200cهای غیر یکنواخت این روش را محدود می\u200cکنند.')
+                (235.81, 246.25, 'در هر تقسیم K-means با K برابر ۲ اعمال می\u200cشود.'),
+                (246.8, 256.14, 'مقداردهی اولیه و ارتفاع\u200cهای غیر یکنواخت این روش را محدود می\u200cکنند.')
             ],
         },
         {
-            "id": 'divisive_ms', "start": 254.04, "end": 276.89, "pause_after": 0.8,
+            "id": 'divisive_ms', "start": 258.04, "end": 280.89, "pause_after": 0.8,
             "slide": ['Macnaughton-Smith', 'Splinter-group procedure'],
             "cues": [
-                (254.59, 265.06, 'G holds remaining observations; H is the splinter group.'),
-                (265.61, 274.98, 'Score is average to G minus average to H.')
+                (258.59, 269.06, 'G holds remaining observations; H is the splinter group.'),
+                (269.61, 278.98, 'Score is average to G minus average to H.')
             ],
             "cues_fa": [
-                (254.59, 265.06, 'G مشاهده\u200cهای باقی\u200cمانده را نگه می\u200cدارد؛ H گروه جداشده است.'),
-                (265.61, 274.98, 'امتیاز میانگین فاصله تا G منهای میانگین فاصله تا H است.')
+                (258.59, 269.06, 'G مشاهده\u200cهای باقی\u200cمانده را نگه می\u200cدارد؛ H گروه جداشده است.'),
+                (269.61, 278.98, 'امتیاز میانگین فاصله تا G منهای میانگین فاصله تا H است.')
             ],
         },
         {
-            "id": 'divisive_example', "start": 276.89, "end": 307.07, "pause_after": 0.8,
+            "id": 'divisive_example', "start": 280.89, "end": 311.07, "pause_after": 0.8,
             "slide": ['Divisive split example', 'A=0 B=0.2 C=0.4 D=5 E=5.2 F=5.4'],
             "cues": [
-                (277.48, 290.99, 'B and C move to H; remaining scores are negative.'),
-                (291.58, 305.1, 'Final split: H equals A,B,C and G equals D,E,F.')
+                (281.48, 294.99, 'B and C move to H; remaining scores are negative.'),
+                (295.58, 309.1, 'Final split: H equals A,B,C and G equals D,E,F.')
             ],
             "cues_fa": [
-                (277.48, 290.99, 'B و C به H منتقل می\u200cشوند؛ امتیازهای باقی\u200cمانده منفی هستند.'),
-                (291.58, 305.1, 'تقسیم نهایی: H برابر A,B,C و G برابر D,E,F است.')
+                (281.48, 294.99, 'B و C به H منتقل می\u200cشوند؛ امتیازهای باقی\u200cمانده منفی هستند.'),
+                (295.58, 309.1, 'تقسیم نهایی: H برابر A,B,C و G برابر D,E,F است.')
             ],
         },
         {
-            "id": 'advantages', "start": 307.07, "end": 340.45, "pause_after": 0.8,
+            "id": 'advantages', "start": 311.07, "end": 344.45, "pause_after": 0.8,
             "slide": ['Advantages and limitations', 'Trade-offs of hierarchical clustering'],
             "cues": [
-                (307.61, 323.36, 'Advantages: no K needed, nested, interpretable.'),
-                (323.91, 338.57, 'Limitations: greedy, scaling, O of N squared.')
+                (311.61, 327.36, 'Advantages: no K needed, nested, interpretable.'),
+                (327.91, 342.57, 'Limitations: greedy, scaling, O of N squared.')
             ],
             "cues_fa": [
-                (307.61, 323.36, 'مزایا: نیازی به K نیست، تو در تو، قابل تفسیر.'),
-                (323.91, 338.57, 'محدودیت\u200cها: حریصانه، وابسته به مقیاس، O از N به توان ۲.')
+                (311.61, 327.36, 'مزایا: نیازی به K نیست، تو در تو، قابل تفسیر.'),
+                (327.91, 342.57, 'محدودیت\u200cها: حریصانه، وابسته به مقیاس، O از N به توان ۲.')
             ],
         },
         {
-            "id": 'summary', "start": 340.45, "end": 367.24, "pause_after": 1.0,
+            "id": 'summary', "start": 344.45, "end": 371.24, "pause_after": 1.0,
             "slide": ['Summary', 'Key ideas'],
             "cues": [
-                (341.09, 353.35, 'Bottom-up merges versus top-down splits.'),
-                (353.99, 364.95, 'Linkage choice changes the whole hierarchy.')
+                (345.09, 357.35, 'Bottom-up merges versus top-down splits.'),
+                (357.99, 368.95, 'Linkage choice changes the whole hierarchy.')
             ],
             "cues_fa": [
-                (341.09, 353.35, 'ادغام\u200cهای پایین به بالا در برابر تقسیم\u200cهای بالا به پایین.'),
-                (353.99, 364.95, 'انتخاب پیوند کل سلسله\u200cمراتب را تغییر می\u200cدهد.')
+                (345.09, 357.35, 'ادغام\u200cهای پایین به بالا در برابر تقسیم\u200cهای بالا به پایین.'),
+                (357.99, 368.95, 'انتخاب پیوند کل سلسله\u200cمراتب را تغییر می\u200cدهد.')
             ],
         },
     ],

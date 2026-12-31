@@ -520,22 +520,20 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
   AGG_LEAVES.forEach((leaf, i) => { leafPosAgg[leaf] = aggLeafX(i); });
   const mergeByIdAgg: Record<number, any> = {};
   AGG_MERGES.forEach((m: any) => { mergeByIdAgg[m.new] = m; });
-  const clusterXAgg = (cid: number): number => {
-    if (cid < ND.names.length) return leafPosAgg[cid];
-    const m = mergeByIdAgg[cid];
-    return aggLeafX(AGG_LEAVES.indexOf? 0 : 0);
-  };
-  // compute x for internal cluster as mean leaf positions of its members
+  // compute members for leaf-position lookups (used for y/labels only)
   const aggMembers: Record<number, number[]> = {};
   for (let i = 0; i < ND.names.length; i++) aggMembers[i] = [i];
   AGG_MERGES.forEach((m: any) => {
     aggMembers[m.new] = [...aggMembers[m.a], ...aggMembers[m.b]];
   });
-  const aggClusterX = (cid: number): number => {
-    const ms = aggMembers[cid];
-    const xs = ms.map((i: number) => leafPosAgg[i]);
-    return xs.reduce((s: number, v: number) => s + v, 0) / xs.length;
+  // Recursive, topology-aware horizontal position (leaf units -> pixels).
+  // Leaf = canonical slot; internal node = midpoint of its two children.
+  const aggXUnit = (cid: number): number => {
+    if (cid < ND.names.length) return AGG_LEAVES.indexOf(cid);
+    const m = mergeByIdAgg[cid];
+    return m.x as number;
   };
+  const aggClusterX = (cid: number): number => aggLeafX(aggXUnit(cid));
   const aggClusterY = (cid: number): number => {
     if (cid < ND.names.length) return aggLeafY;
     return aggHScale(mergeByIdAgg[cid].h);
@@ -553,10 +551,26 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
   const leafPosDiv: Record<number, number> = {};
   DIV_LEAVES.forEach((leaf, i) => { leafPosDiv[leaf] = divLeafX(i); });
   const divMembersOf = (node: any) => node.members as number[];
+  // Recursive, topology-aware horizontal position for the divisive tree.
+  const divNodeUnitCache: Record<number, number> = {};
+  const divNodeUnit = (idx: number): number => {
+    if (divNodeUnitCache[idx] !== undefined) return divNodeUnitCache[idx];
+    const node = DIV_NODES[idx];
+    let v: number;
+    if (node.is_leaf) {
+      v = DIV_LEAVES.indexOf(node.members[0]);
+    } else if (node.children && node.children.length === 2) {
+      v = (divNodeUnit(node.children[0]) + divNodeUnit(node.children[1])) / 2;
+    } else {
+      const ms = node.members as number[];
+      v = ms.reduce((s: number, i: number) => s + DIV_LEAVES.indexOf(i), 0) / ms.length;
+    }
+    divNodeUnitCache[idx] = v;
+    return v;
+  };
   const divNodeX = (node: any) => {
-    const ms = node.members as number[];
-    const xs = ms.map((i: number) => leafPosDiv[i]);
-    return xs.reduce((s: number, v: number) => s + v, 0) / xs.length;
+    const idx = DIV_NODES.indexOf(node);
+    return divLeafX(divNodeUnit(idx));
   };
   let divNodeY = (node: any) => divTop + node.depth * levelH;
 
