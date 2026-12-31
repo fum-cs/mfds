@@ -569,7 +569,7 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
     return v;
   };
   const divNodeX = (node: any) => {
-    const idx = DIV_NODES.indexOf(node);
+    const idx = (node && typeof node.id === "number") ? node.id : DIV_NODES.indexOf(node);
     return divLeafX(divNodeUnit(idx));
   };
   let divNodeY = (node: any) => divTop + node.depth * levelH;
@@ -635,25 +635,21 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
       </text>
       {/* Divisive tree */}
       <g>
-        {/* edges */}
-        {divNodesToShow.map((node: any, ni: number) => {
-          // draw edge from parent if exists
-          return null;
-        })}
+        {/* edges: immediate parent-child only, orthogonal */}
         {DIV_NODES.map((node: any, ni: number) => {
-          if (node.children.length === 0) return null;
-          const parentShown = divNodesToShow.includes(node);
-          if (!parentShown) return null;
+          if (!node.children || node.children.length === 0) return null;
+          if (!divNodesToShow.includes(node)) return null;
           return node.children.map((ci: number) => {
             const child = DIV_NODES[ci];
-            const childShown = divNodesToShow.includes(child);
-            if (!childShown) return null;
+            if (!divNodesToShow.includes(child)) return null;
             const x1 = divNodeX(node);
-            const y1 = divNodeY(node) + 16;
+            const y1 = divNodeY(node) + 14;
             const x2 = divNodeX(child);
-            const y2 = divNodeY(child) - 4;
+            const y2 = divNodeY(child) - 12;
+            const midY = (y1 + y2) / 2;
             return (
-              <line key={`${ni}-${ci}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke={CORAL} strokeWidth={2} />
+              <polyline key={`${ni}-${ci}`} points={`${x1},${y1} ${x1},${midY} ${x2},${midY} ${x2},${y2}`}
+                fill="none" stroke={CORAL} strokeWidth={2} />
             );
           });
         })}
@@ -666,6 +662,9 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
           const isNew = node.split_stage === divStage;
           return (
             <g key={ni}>
+              <text x={x} y={y - 16} textAnchor="middle" fontFamily={MONO} fontSize={11} fontWeight={700} fill={DIM}>
+                {`C${node.id}`}
+              </text>
               <rect x={x - w / 2} y={y - 12} width={w} height={thumbH + 16} rx={6}
                 fill={PANEL} fillOpacity={0.95} stroke={isNew ? CORAL : TEAL} strokeWidth={isNew ? 3 : 1.4} />
               {ms.map((leaf: number, mi: number) => (
