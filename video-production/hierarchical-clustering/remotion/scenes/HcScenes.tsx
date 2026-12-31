@@ -512,7 +512,7 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
   const panelY = CONTENT_TOP + 50;
   const panelH = 620;
   const aggLeafY = panelY + panelH - 70;
-  const aggTop = panelY + 30;
+  const aggTop = panelY + 60;
   const aggMaxH = Math.max(...AGG_MERGES.map((m: any) => m.h as number));
   const aggHScale = (h: number) => aggLeafY - (h / aggMaxH) * (aggLeafY - aggTop);
   const aggLeafX = (i: number) => leftX + 40 + i * ((panelW - 80) / (AGG_LEAVES.length - 1));
@@ -565,38 +565,8 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
 
   const thumbW = 26, thumbH = 20, thumbGap = 2;
 
-  // Stagger vertically any node boxes that overlap horizontally, preserving fixed leaf positions.
-  const offsets = DIV_NODES.map(() => 0);
-  const byDepth: Record<number, number[]> = {};
-  DIV_NODES.forEach((node: any, i: number) => {
-    if (!byDepth[node.depth]) byDepth[node.depth] = [];
-    byDepth[node.depth].push(i);
-  });
-  Object.keys(byDepth).forEach((ds) => {
-    const depth = Number(ds);
-    const idxs = byDepth[depth].slice().sort((a, b) => divNodeX(DIV_NODES[a]) - divNodeX(DIV_NODES[b]));
-    const placed: { left: number; right: number; top: number; bottom: number }[] = [];
-    idxs.forEach((idx) => {
-      const node = DIV_NODES[idx];
-      const ms = node.members as number[];
-      const w = ms.length * (thumbW + thumbGap) + 8;
-      const h = thumbH + 16;
-      const x = divNodeX(node);
-      const base = divTop + depth * levelH;
-      let shift = 0;
-      for (let tries = 0; tries < 4; tries++) {
-        const y = base + shift;
-        const r = { left: x - w / 2, right: x + w / 2, top: y - 12, bottom: y - 12 + h };
-        const hit = placed.some((p) => r.left < p.right && p.left < r.right && r.top < p.bottom && p.top < r.bottom);
-        if (!hit) break;
-        shift += 44;
-      }
-      offsets[idx] = shift;
-      const y = base + shift;
-      placed.push({ left: x - w / 2, right: x + w / 2, top: y - 12, bottom: y - 12 + h });
-    });
-  });
-  divNodeY = (node: any) => divTop + node.depth * levelH + offsets[DIV_NODES.indexOf(node)];
+  // Vertical position is determined exclusively by tree depth (no staggering).
+  divNodeY = (node: any) => divTop + node.depth * levelH;
 
   return (
     <g>

@@ -206,3 +206,68 @@ print("wrote", OUT)
 print("agg leaves", leaf_order)
 print("div leaves", div_leaf_order)
 print("div nodes", len(nodes_out), "max_depth", max_depth)
+
+# ---------- Validation ----------
+# Agglomerative: 9 leaves, 8 binary merges
+assert N == 9
+assert len(agg_merges) == 8
+assert len(leaf_order) == N
+new_ids = [m["new"] for m in merge_list]
+assert sorted(new_ids) == list(range(N, N + len(agg_merges)))
+for m in merge_list:
+    assert m["a"] != m["b"]
+    assert m["a"] < m["new"] and m["b"] < m["new"]
+print("AGG VALIDATION: leaves=", N, "merges=", len(agg_merges), "all binary OK")
+
+# Divisive: structural checks
+DIV_NODES = nodes_out
+DIV_ROOT = root_idx
+children_of = {i: list(DIV_NODES[i]["children"]) for i in range(len(DIV_NODES))}
+parent_of = {i: None for i in range(len(DIV_NODES))}
+for i, n in enumerate(DIV_NODES):
+    for c in n["children"]:
+        assert parent_of[c] is None, "multiple parents"
+        parent_of[c] = i
+visited = set()
+def dfs_cycle(u, stack):
+    if u in stack:
+        return True
+    if u in visited:
+        return False
+    visited.add(u)
+    stack.add(u)
+    for c in children_of[u]:
+        if dfs_cycle(c, stack):
+            return True
+    stack.discard(u)
+    return False
+assert not dfs_cycle(DIV_ROOT, set()), "cycle detected"
+for i, n in enumerate(DIV_NODES):
+    if n["children"]:
+        assert len(n["children"]) == 2, f"node {i} has {len(n['children'])} children"
+leaves = [i for i, n in enumerate(DIV_NODES) if n["is_leaf"]]
+assert len(leaves) == N
+leaf_members = []
+for i in leaves:
+    assert len(DIV_NODES[i]["members"]) == 1
+    leaf_members.append(DIV_NODES[i]["members"][0])
+assert sorted(leaf_members) == list(range(N))
+assert sorted(DIV_NODES[DIV_ROOT]["members"]) == list(range(N))
+for i, n in enumerate(DIV_NODES):
+    for c in n["children"]:
+        assert DIV_NODES[c]["depth"] == n["depth"] + 1, f"skipped level {i}->{c}"
+reach = set()
+stack = [DIV_ROOT]
+while stack:
+    u = stack.pop()
+    if u in reach: continue
+    reach.add(u)
+    for c in children_of[u]:
+        stack.append(c)
+assert reach == set(range(len(DIV_NODES))), "unreachable nodes"
+# vertical spacing consistency: one levelH per depth
+max_depth = max(n["depth"] for n in DIV_NODES)
+for d in range(max_depth + 1):
+    nodes_at = [n for n in DIV_NODES if n["depth"] == d]
+    assert nodes_at, f"no nodes at depth {d}"
+print("DIV VALIDATION: nodes=", len(DIV_NODES), "leaves=", len(leaves), "max_depth=", max_depth, "binary/cycle/depth OK")
