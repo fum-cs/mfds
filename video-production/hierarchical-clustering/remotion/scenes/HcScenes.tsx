@@ -558,12 +558,45 @@ const DivisiveTopdownScene: React.FC<{ t: number; data: any; scene: any; index: 
     const xs = ms.map((i: number) => leafPosDiv[i]);
     return xs.reduce((s: number, v: number) => s + v, 0) / xs.length;
   };
-  const divNodeY = (node: any) => divTop + node.depth * levelH;
+  let divNodeY = (node: any) => divTop + node.depth * levelH;
 
   // render nodes whose split_stage <= divStage (creation). Root split_stage 0.
   const divNodesToShow = DIV_NODES.filter((n: any) => n.split_stage <= divStage);
 
   const thumbW = 26, thumbH = 20, thumbGap = 2;
+
+  // Stagger vertically any node boxes that overlap horizontally, preserving fixed leaf positions.
+  const offsets = DIV_NODES.map(() => 0);
+  const byDepth: Record<number, number[]> = {};
+  DIV_NODES.forEach((node: any, i: number) => {
+    if (!byDepth[node.depth]) byDepth[node.depth] = [];
+    byDepth[node.depth].push(i);
+  });
+  Object.keys(byDepth).forEach((ds) => {
+    const depth = Number(ds);
+    const idxs = byDepth[depth].slice().sort((a, b) => divNodeX(DIV_NODES[a]) - divNodeX(DIV_NODES[b]));
+    const placed: { left: number; right: number; top: number; bottom: number }[] = [];
+    idxs.forEach((idx) => {
+      const node = DIV_NODES[idx];
+      const ms = node.members as number[];
+      const w = ms.length * (thumbW + thumbGap) + 8;
+      const h = thumbH + 16;
+      const x = divNodeX(node);
+      const base = divTop + depth * levelH;
+      let shift = 0;
+      for (let tries = 0; tries < 4; tries++) {
+        const y = base + shift;
+        const r = { left: x - w / 2, right: x + w / 2, top: y - 12, bottom: y - 12 + h };
+        const hit = placed.some((p) => r.left < p.right && p.left < r.right && r.top < p.bottom && p.top < r.bottom);
+        if (!hit) break;
+        shift += 44;
+      }
+      offsets[idx] = shift;
+      const y = base + shift;
+      placed.push({ left: x - w / 2, right: x + w / 2, top: y - 12, bottom: y - 12 + h });
+    });
+  });
+  divNodeY = (node: any) => divTop + node.depth * levelH + offsets[DIV_NODES.indexOf(node)];
 
   return (
     <g>

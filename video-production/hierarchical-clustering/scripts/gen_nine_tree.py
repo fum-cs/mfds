@@ -30,12 +30,8 @@ for m in agg_merges:
                       "members": sorted(members[new_id])})
     new_id += 1
 
-# leaf order via scipy dendrogram
-import numpy as np
-from scipy.cluster.hierarchy import dendrogram
-Z = np.array([[m["a"], m["b"], m["h"], len(members[m["new"]])] for m in merge_list])
-dd = dendrogram(Z, no_plot=True)
-leaf_order = [int(x) for x in dd["ivl"]]  # leaf original indices in left-to-right order
+# Canonical leaf order: image IDs 1..9 (samples 0..8) in both panels.
+leaf_order = list(range(N))
 
 pos_in_order = {leaf: i for i, leaf in enumerate(leaf_order)}
 
@@ -121,17 +117,8 @@ for parent, chs in children_map.items():
 
 # Build tree recursively for layout: leaves order from DFS of node_children following children order.
 # Determine children order maybe by min member.
-def dfs_order(node):
-    if len(node) == 1:
-        return [next(iter(node))]
-    # internal: sort children by min member
-    chs = sorted(node_children.get(node, []), key=lambda c: min(c))
-    out = []
-    for c in chs:
-        out.extend(dfs_order(c))
-    return out
-
-div_leaf_order = dfs_order(root)
+# Canonical leaf order: image IDs 1..9 (samples 0..8) in both panels.
+div_leaf_order = list(range(N))
 div_pos = {leaf: i for i, leaf in enumerate(div_leaf_order)}
 
 def div_cluster_x(mset):
@@ -167,10 +154,10 @@ nodes_out = []
 def build(node):
     if node in node_index:
         return node_index[node]
-    idx = len(nodes_out)
-    node_index[node] = idx
     chs = node_children.get(node, [])
     child_indices = [build(c) for c in chs] if chs else []
+    idx = len(nodes_out)
+    node_index[node] = idx
     nodes_out.append({
         "members": sorted(node),
         "children": child_indices,
