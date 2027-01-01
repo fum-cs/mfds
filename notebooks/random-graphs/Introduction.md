@@ -8,7 +8,7 @@
 
 Many data sets contain relationships, not just independent observations. People communicate, web pages link to one another, cities are joined by roads, papers cite earlier work, and atoms form bonds. A **graph** represents objects and their relationships: objects become **vertices** (nodes), and relationships become **edges** (links).
 
-For example, in a social network, people may be vertices and friendships edges. In a molecular graph, atoms are vertices and chemical bonds are edges. Once data are represented as a graph, we can ask questions about connectivity, reachability, paths, groups, and the importance of individual vertices. Graphs are consequently a language for relational data and a foundation for network analysis, graph algorithms, and graph-based machine learning.
+For example, in a social network, people may be vertices and friendships edges. In a molecular graph, atoms are vertices and chemical bonds are edges. Once data are represented as a graph, we can ask questions about connectivity, reachability, paths, groups, and the importance of individual vertices. Graphs are consequently a language for relational data and a foundation for network analysis, graph algorithms, and graph-based machine learning. For a systematic introduction to graph theory and networks, see {cite}`vanSteen2010GraphTheory;Newman2010Networks`.
 
 ## A motivating example: the bridges of Königsberg
 
@@ -139,8 +139,4 @@ We will use these foundations to study (1) graph definitions, representations, a
 6. Give an example where an MST and a shortest-path tree from a chosen source differ.
 7. Does a directed graph containing a directed cycle have a topological ordering? Explain.
 
-## References
-
-- M. van Steen, *Graph Theory and Complex Networks: An Introduction*.
-- M. E. J. Newman, *Networks: An Introduction*, Oxford University Press, 2010.
-- M. J. Zaki and W. Meira Jr., *Data Mining and Machine Learning: Fundamental Concepts and Algorithms*, 2nd ed., 2020.
+For a more extensive treatment of graph terminology and network models, see {cite}`vanSteen2010GraphTheory;Newman2010Networks`. The algorithmic discussion is also covered in standard algorithm texts such as {cite}`Cormen2022IntroductionAlgorithms`. The data-science perspective is developed further in {cite}`zaki2020data`.
