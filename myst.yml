@@ -59,7 +59,6 @@ project:
         - file: notebooks/high-dimensional-spaces/Three-Families-of-Clustering-Algorithms.ipynb
         - file: notebooks/high-dimensional-spaces/K-Medoids.ipynb
         - file: notebooks/high-dimensional-spaces/Spectral-Clustering.ipynb
-        - file: notebooks/random-graphs/Basic-Graph-Algorithms.ipynb
 
     - title: High-Dimensional Spaces
       children:
@@ -95,6 +94,7 @@ project:
     - title: Graphs, Random Graphs, and Random Walks
       children:
         - file: notebooks/random-graphs/Introduction.md
+        - file: notebooks/random-graphs/Basic-Graph-Algorithms.ipynb
         - file: notebooks/random-graphs/Fundamentals.ipynb
         - file: notebooks/random-graphs/Erdos-Renyi.ipynb
         - file: notebooks/random-graphs/Phase-Transition.ipynb
