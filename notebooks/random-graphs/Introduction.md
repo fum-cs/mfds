@@ -139,8 +139,4 @@ We will use these foundations to study (1) graph definitions, representations, a
 6. Give an example where an MST and a shortest-path tree from a chosen source differ.
 7. Does a directed graph containing a directed cycle have a topological ordering? Explain.
 
-## References
-
-- M. van Steen, *Graph Theory and Complex Networks: An Introduction*.
-- M. E. J. Newman, *Networks: An Introduction*, Oxford University Press, 2010.
-- M. J. Zaki and W. Meira Jr., *Data Mining and Machine Learning: Fundamental Concepts and Algorithms*, 2nd ed., 2020.
+For a more extensive treatment of graph terminology and network models, see {cite}`vanSteen2010GraphTheory;Newman2010Networks`. The algorithmic discussion is also covered in standard algorithm texts such as {cite}`Cormen2022IntroductionAlgorithms`. The data-science perspective is developed further in {cite}`zaki2020data`.
