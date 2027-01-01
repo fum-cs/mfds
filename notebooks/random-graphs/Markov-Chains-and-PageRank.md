@@ -1,155 +1,154 @@
 # Markov Chains, Random Walks, and PageRank
 
-A graph has so far been a *static* object: who is connected to whom. A **random walk** turns it into
-a process — a token that moves from vertex to vertex — and that process has a limiting behaviour
-which is, remarkably, computable. Three useful things come out of this single idea:
+A graph is a static description of relationships. A **random walk** turns it into a stochastic process: a token moves from one vertex to another according to a transition rule. This gives a bridge from graph theory to probability, linear algebra, and ranking.
 
-- the *stationary distribution* of the walk, which ranks vertices by how often the walk visits them;
-- **PageRank**, which is that ranking with one modification that makes it well defined on the web;
-- **Markov chain Monte Carlo**, a way to sample from a distribution we can evaluate but not
-  normalise — the machinery behind the E-step of EM and behind Bayesian computation.
+The main ideas in this section are:
 
-Only matrix–vector multiplication is needed, plus the eigenvalue idea from the
-[spectral clustering page](../high-dimensional-spaces/Spectral-Clustering.ipynb): the same spectrum
-answers both "how does this graph split?" and "how fast does a walk explore it?".
+- a **Markov chain**, whose next state depends on the current state;
+- the **stationary distribution**, a probability distribution unchanged by one transition;
+- a random walk on a graph and its relation to vertex degrees;
+- **PageRank**, which modifies a web walk to handle dangling pages and guarantee a unique ranking.
 
-## 1. The walk and its transition matrix
+The matrix viewpoint connects this material to matrix multiplication and eigenvectors. It also prepares the ground for Markov chain Monte Carlo (MCMC), which is mentioned briefly at the end.
 
-Let $G$ be an undirected graph with adjacency matrix $A$ and degrees $\deg(v)$. From vertex $u$ we
-pick one of its $\deg(u)$ neighbours uniformly and step there. The whole rule is a row-stochastic
-matrix,
+## 1. Markov chains and transition matrices
 
-$$P = D^{-1}A, \qquad P_{uv} = \frac{A_{uv}}{\deg(u)}, \qquad \sum_{v} P_{uv} = 1 .$$
+A discrete-time Markov chain is a sequence of random states $X_0,X_1,\ldots$ satisfying the Markov property
 
-With $p_t$ a *row* vector holding the probability of being at each vertex after $t$ steps,
+$$
+\Pr(X_{t+1}=j\mid X_t=i,X_{t-1},\ldots,X_0)
+=\Pr(X_{t+1}=j\mid X_t=i).
+$$
 
-$$p_{t+1} = p_t P .$$
+The current state contains all the information from the past that is needed to describe the next step. For a finite state space, transition probabilities are stored in a matrix $P$. We use the **row-stochastic convention**:
 
-So a random walk is repeated multiplication by a fixed matrix — the same operation as in the
-matrix product page, and the same "power iteration" that computes dominant eigenvectors in the SVD
-chapter.
+$$
+P_{ij}=\Pr(X_{t+1}=j\mid X_t=i),\qquad
+P_{ij}\geq 0,\qquad \sum_jP_{ij}=1.
+$$
 
-**Worked example: a path of three vertices.** For $1-2-3$ the degrees are $1,2,1$ and
+If $p_t$ is a row vector whose entries give the state probabilities at time $t$, then
 
-$$P = \begin{pmatrix} 0 & 1 & 0 \\ \tfrac12 & 0 & \tfrac12 \\ 0 & 1 & 0 \end{pmatrix},
-\qquad p_0 = (1,0,0).$$
+$$
+p_{t+1}=p_tP,\qquad p_t=p_0P^t.
+$$
 
-Then $p_1 = (0,1,0)$, $p_2 = (\tfrac12,0,\tfrac12)$, $p_3 = (0,1,0)$, and so on forever: the walk
-**never settles**. It is forced to alternate between the two sides. This is *periodicity*, and it is
-why the plain walk is not yet a ranking method.
+A probability vector $\pi$ is **stationary** if
 
-## 2. Stationary distribution
+$$
+\pi=\pi P.
+$$
 
-A distribution $\pi$ is stationary when $\pi P = \pi$: started in $\pi$, the law of the walk never
-changes. For an undirected graph the stationary distribution is proportional to the degrees,
+Thus a stationary distribution is a left eigenvector of $P$ associated with eigenvalue one, normalised so its entries sum to one.
 
-$$\pi_v = \frac{\deg(v)}{2m}, \qquad m = |E| ,$$
+## 2. Random walks on undirected graphs
 
-and the check is one line:
+Let $G$ be an undirected graph with adjacency matrix $A$ and degree matrix $D=\operatorname{diag}(d_1,\ldots,d_n)$. Assume first that there are no isolated vertices. A simple random walk at vertex $i$ chooses one of its neighbours uniformly. Its transition matrix is
 
-$$(\pi P)_u = \sum_v \pi_v P_{vu}
-= \sum_v \frac{\deg(v)}{2m}\cdot\frac{A_{vu}}{\deg(v)}
-= \frac{1}{2m}\sum_v A_{vu} = \frac{\deg(u)}{2m} = \pi_u .$$
+$$
+P=D^{-1}A,\qquad P_{ij}=\frac{A_{ij}}{d_i}.
+$$
 
-The walk therefore **spends time at a vertex in proportion to its degree**. Existence and uniqueness
-come from Perron–Frobenius: $P$ has eigenvalue $1$ with a non-negative eigenvector, and if the graph
-is connected and aperiodic (for instance has one self-loop) every other eigenvalue satisfies
-$|\lambda| < 1$.
+For a connected undirected graph, the stationary distribution is proportional to vertex degree:
 
-## 3. How fast the walk mixes
+$$
+\pi_i=\frac{d_i}{2m},\qquad m=|E|.
+$$
 
-Order the eigenvalues $1 = \lambda_1 > \lambda_2 \ge \cdots \ge \lambda_n \ge -1$. Then
+To verify this, use symmetry of $A$:
 
-$$\|p_t - \pi\|_1 \;\le\; \sqrt{n}\,|\lambda_2|^t ,$$
+$$
+(\pi P)_j
+=\sum_i\frac{d_i}{2m}\frac{A_{ij}}{d_i}
+=\frac{1}{2m}\sum_iA_{ij}
+=\frac{d_j}{2m}
+=\pi_j.
+$$
 
-so the **spectral gap** $1-|\lambda_2|$ is the mixing rate: a large gap means fast exploration. Here
-the page meets the spectral clustering one. For the random-walk Laplacian
-$L_{rw} = I - D^{-1}A$ we have
+The walk therefore spends, in the long run, a fraction of time at a vertex proportional to its degree, provided the chain is irreducible and aperiodic so that the distribution from an arbitrary starting state converges to $\pi$.
 
-$$\lambda_2(L_{rw}) = 1 - \lambda_2(P),$$
+**Example: a path with three vertices.** For $1-2-3$,
 
-i.e. *the eigenvalue that decides whether a graph falls apart into clusters also decides how quickly
-a walk forgets where it started.* Two questions, one spectrum.
+$$
+P=\begin{pmatrix}
+0&1&0\\
+1/2&0&1/2\\
+0&1&0
+\end{pmatrix}.
+$$
 
-## 4. PageRank: the walk that cannot get stuck
+Starting at vertex 1, the walk moves to 2, then to either 1 or 3, and continues alternating between the two sides and the middle. Its stationary distribution is $(1/4,1/2,1/4)$, but the distribution at each time does not converge to it from a point mass: the chain has period two. This distinction is important: a stationary distribution can exist even when ordinary iteration does not converge.
 
-Ranking web pages by $\pi_v \propto \deg(v)$ fails for two reasons: a page with no out-links traps the
-walk, and a bipartite or periodic structure prevents convergence. PageRank repairs both with a single
-device, a **teleport** — with probability $\alpha$, jump to a uniformly random page:
+If the graph has isolated vertices, $D^{-1}$ is undefined for their rows. One must specify a convention, such as adding self-loops at isolated vertices or defining their transition rows separately.
 
-$$\tilde P = (1-\alpha)P + \frac{\alpha}{n}\mathbf{1}\mathbf{1}^{\top}.$$
+## 3. Directed graphs and dangling nodes
 
-The stationary distribution of the damped chain solves
+For a directed graph, a random walk follows outgoing edges. If a vertex has out-degree zero, it is a **dangling node** and its transition row cannot be normalised by its out-degree. PageRank handles such rows explicitly, usually by replacing them with a probability distribution over all vertices (uniformly, in the basic model).
 
-$$\pi = \pi\tilde P
-\iff
-\big(I - (1-\alpha)P\big)\,\pi = \frac{\alpha}{n}\mathbf{1},$$
+The distinction between in-degree and out-degree is essential: the transition probability from $i$ to $j$ is determined by the outgoing links of $i$, not the incoming links of $j$.
 
-a linear system, equivalently an eigenproblem for $\tilde P$ with eigenvalue $1$. The chain is now
-aperiodic and irreducible, $\pi$ exists and is unique, and power iteration converges at rate
-$(1-\alpha)|\lambda_2|$.
+## 4. PageRank: teleportation
 
-**Worked example.** For the three-vertex path with $\alpha = 0.15$, the equations
-$\pi_j = \frac{\alpha}{n} + (1-\alpha)\sum_i \pi_i P_{ij}$ give
+A web surfer may reach a page with no outgoing link or become trapped in a periodic part of the graph. PageRank adds **teleportation**: with probability $\alpha$ the surfer jumps to a page selected from a prescribed probability vector $v$; with probability $1-\alpha$ the surfer follows the graph transition matrix $P$.
 
-$$\pi \approx (0.257,\; 0.486,\; 0.257),$$
+After dangling rows have been replaced by $v$, the Google matrix in our row-stochastic convention is
 
-against $(0.25, 0.50, 0.25)$ for the undamped walk. The ordering is unchanged; teleport pulls every
-value a little toward $1/n$. Page and Brin used $\alpha \approx 0.15$. Concentrating the teleport on a
-seed set instead of the uniform distribution gives *personalised* PageRank, which is how
-neighbourhood-based recommenders and citation impact measures use the same iteration.
+$$
+\widetilde P=(1-\alpha)P+\alpha\boldsymbol{1}v,
+$$
 
-## 5. MCMC: sampling from what you can only evaluate
+where $\boldsymbol{1}$ is a column vector of ones and $v$ is a row probability vector. The PageRank vector satisfies
 
-Suppose we want to sample from $\pi(x) \propto f(x)$ where $f$ is known but its normalising constant
-is not — a Bayesian posterior, a Boltzmann distribution, the conditional law inside an E-step.
-Direct sampling is out of reach, but a Markov chain *whose stationary distribution is $\pi$* is
-enough: run it long and keep the states.
+$$
+\pi=\pi\widetilde P
+= (1-\alpha)\pi P+\alpha v.
+$$
 
-**Metropolis–Hastings.** At state $x$ propose $x' \sim q(\cdot\mid x)$ and accept with probability
+Equivalently,
 
-$$\alpha(x \to x') = \min\left(1,\;
-\frac{f(x')\,q(x\mid x')}{f(x)\,q(x'\mid x)}\right),$$
+$$
+\pi\big[I-(1-\alpha)P\big]=\alpha v.
+$$
 
-otherwise stay where you are. Only the ratio of $f$ appears, never its normalising constant — that
-is the entire trick. The chain satisfies *detailed balance*,
+This equation can be solved as a linear system, but for large graphs it is usually solved by **power iteration**:
 
-$$\pi(x)\,q(x'\mid x)\,\alpha(x\to x') = \pi(x')\,q(x\mid x')\,\alpha(x'\to x),$$
+$$
+\pi^{(t+1)}=(1-\alpha)\pi^{(t)}P+\alpha v.
+$$
 
-which implies $\pi$ is stationary. **Gibbs sampling** is the special case "resample one coordinate
-from its full conditional", for which the acceptance probability is exactly $1$; it is the standard
-tool for latent-variable models.
+When $0<\alpha<1$ and every teleportation probability is positive, every state can be reached with positive probability and self-transition is possible. The resulting chain is irreducible and aperiodic, so it has a unique stationary distribution and power iteration converges to it.
 
-Three practical facts worth stating once: discard a *burn-in*; consecutive samples are correlated, so
-the effective sample size is smaller than the iteration count; and a chain can look healthy in a trace
-plot while mixing badly — hence several chains and a comparison of their answers.
+The parameter $\alpha$ is often called the teleportation or damping probability. A common illustrative value is $0.15$. A non-uniform $v$ gives **personalised PageRank**, which biases the ranking toward a selected set of pages or vertices.
 
-## 6. Where this leads
+## 5. The spectral connection
 
-- **Hidden Markov models** are a Markov chain on *hidden states* plus an emission model. The forward
-  recursion is the walk of §1 with a reweighting by the likelihood at every step, which is why its
-  cost is $O(n^2T)$ rather than the $O(n^T)$ of enumerating state sequences.
-- **Spectral clustering** uses the same spectrum as §3 for a different question (where to cut).
-- **EM** needs expectations that Gibbs and Metropolis–Hastings can supply when the E-step cannot be
-  computed in closed form.
+For an undirected graph, the random-walk matrix is related to the random-walk Laplacian
+
+$$
+L_{rw}=I-D^{-1}A=I-P.
+$$
+
+Consequently, if $\lambda$ is an eigenvalue of $P$, then $1-\lambda$ is an eigenvalue of $L_{rw}$. Eigenvalues describe aspects of both graph structure and random-walk dynamics. In particular, eigenvalues near one can indicate slow mixing, while small nonzero Laplacian eigenvalues are related to bottlenecks and graph partitioning.
+
+Care is needed when stating convergence bounds. For a general directed transition matrix, eigenvalues alone do not automatically give a simple bound on convergence in the ordinary $\ell_1$ norm; non-normal matrices may exhibit transient behaviour. The cleanest spectral statements arise under additional assumptions, for example for reversible chains in an appropriate weighted inner product.
+
+## 6. A brief connection to Markov chain Monte Carlo
+
+Markov chains are also used to generate samples from a target probability distribution. In **Markov chain Monte Carlo**, we design a transition rule whose stationary distribution is the distribution we want to sample. The Metropolis–Hastings method is a central example: it proposes a move and accepts it with a probability chosen to make the target distribution stationary.
+
+This is conceptually related to random walks on graphs, but the objectives differ. PageRank seeks a ranking distribution on vertices; MCMC seeks samples from a specified target distribution. Detailed MCMC algorithms are beyond the main scope of this graph introduction.
 
 ## Exercises
 
-1. For the three-vertex path compute $P^2$ and $P^3$, and explain the alternation using the
-   eigenvalues of $P$ (they are $1, 0, -1$).
-2. Show that a bipartite graph gives $\lambda = -1$ for $P$ and hence period $2$, and that adding a
-   single self-loop removes the period without changing the stationary distribution.
-3. Implement PageRank by power iteration on a random $10\times10$ directed graph. Plot
-   $\|\pi_{t+1}-\pi_t\|_1$ and check that it falls by a factor $\approx(1-\alpha)|\lambda_2|$ per
-   iteration.
-4. Write Metropolis–Hastings for $\pi(x)\propto e^{-x^2/2}\left(1+\sin^2 3x\right)$ on the line,
-   and compare the normalised histogram with the exact density.
+1. Verify that every row of the transition matrix for the three-vertex path sums to one, and verify its stationary distribution.
+2. Starting from vertex 1 in the three-vertex path, compute $p_1,p_2,p_3$. Explain why these distributions do not converge, although a stationary distribution exists.
+3. For a connected undirected graph, verify algebraically that $\pi_i=d_i/(2m)$ is stationary.
+4. Explain why a directed vertex with out-degree zero causes a problem for a random walk and how PageRank resolves it.
+5. Starting from the PageRank iteration, derive the linear-system equation for $\pi$ using the row-vector convention.
+6. Explain the difference between the goals of PageRank and MCMC.
 
-## Sources
+## References
 
-- T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, 2nd ed.,
-  §14.10 (PageRank) and §8.6 (MCMC).
-- M. J. Zaki, W. Meira Jr., *Data Mining and Machine Learning*, ch. 5 (Markov chains and random
-  walks on graphs).
-- A. Blum, J. Hopcroft, R. Kannan, *Foundations of Data Science*, ch. 5–6 (random walks, Markov
-  chains, mixing).
+- T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, 2nd ed., §14.10 (PageRank) and §8.6 (MCMC).
+- M. J. Zaki and W. Meira Jr., *Data Mining and Machine Learning: Fundamental Concepts and Algorithms*, 2nd ed., chapters on Markov chains and graph mining.
+- A. Blum, J. Hopcroft, R. Kannan, *Foundations of Data Science*, chapters on random walks and Markov chains.
