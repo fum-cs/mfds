@@ -118,7 +118,7 @@ $$
 
 When $0<\alpha<1$ and every teleportation probability is positive, every state can be reached with positive probability and self-transition is possible. The resulting chain is irreducible and aperiodic, so it has a unique stationary distribution and power iteration converges to it.
 
-The parameter $\alpha$ is often called the teleportation or damping probability. A common illustrative value is $0.15$. A non-uniform $v$ gives **personalised PageRank**, which biases the ranking toward a selected set of pages or vertices.
+The parameter $\alpha$ is often called the teleportation or damping probability. A common illustrative value is $0.15$. A non-uniform $v$ gives **personalised PageRank**, which biases the ranking toward a selected set of pages or vertices. For further discussion of PageRank and Markov chain methods, see {cite}`hastie2009esl;zaki2020data;Blum2020FoundationsDataScience`.
 
 ## 5. The spectral connection
 
@@ -147,8 +147,3 @@ This is conceptually related to random walks on graphs, but the objectives diffe
 5. Starting from the PageRank iteration, derive the linear-system equation for $\pi$ using the row-vector convention.
 6. Explain the difference between the goals of PageRank and MCMC.
 
-## References
-
-- T. Hastie, R. Tibshirani, J. Friedman, *The Elements of Statistical Learning*, 2nd ed., §14.10 (PageRank) and §8.6 (MCMC).
-- M. J. Zaki and W. Meira Jr., *Data Mining and Machine Learning: Fundamental Concepts and Algorithms*, 2nd ed., chapters on Markov chains and graph mining.
-- A. Blum, J. Hopcroft, R. Kannan, *Foundations of Data Science*, chapters on random walks and Markov chains.
