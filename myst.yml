@@ -100,6 +100,7 @@ project:
     - title: Graphs, Random Graphs, and Random Walks
       children:
         - file: notebooks/random-graphs/Introduction.md
+        - file: notebooks/random-graphs/Basic-Graph-Algorithms.ipynb
         - file: notebooks/random-graphs/Fundamentals.ipynb
         - file: notebooks/random-graphs/Erdos-Renyi.ipynb
         - file: notebooks/random-graphs/Phase-Transition.ipynb
