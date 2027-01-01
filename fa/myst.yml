@@ -101,10 +101,9 @@ project:
         # - file: learning/Boosting-Ranking-Voting.md
         # - file: learning/Kernel-Trick.md
         # - file: learning/Kernel-Regression.ipynb
-    - title: "گراف‌های تصادفی و قدم زدن تصادفی"
+    - title: "گراف، گراف‌های تصادفی و گشت تصادفی"
       children:
-        - file: random-graphs/Graph-Theory-Intro.md
-        # - file: random-graphs/Introduction.ipynb
+        - file: random-graphs/Introduction.md
         # - file: random-graphs/Fundamentals.ipynb
         # - file: random-graphs/Erdos-Renyi.ipynb
         # - file: random-graphs/Phase-Transition.ipynb

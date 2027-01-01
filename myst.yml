@@ -97,10 +97,9 @@ project:
         - file: notebooks/learning/Kernel-Trick.md
         - file: notebooks/learning/Kernel-PCA.ipynb
         - file: notebooks/learning/Kernel-Regression.ipynb        
-    - title: Random Graphs and Random Walks
+    - title: Graphs, Random Graphs, and Random Walks
       children:
-        - file: notebooks/random-graphs/Graph-Theory-Intro.md
-        - file: notebooks/random-graphs/Introduction.ipynb
+        - file: notebooks/random-graphs/Introduction.md
         - file: notebooks/random-graphs/Fundamentals.ipynb
         - file: notebooks/random-graphs/Erdos-Renyi.ipynb
         - file: notebooks/random-graphs/Phase-Transition.ipynb
