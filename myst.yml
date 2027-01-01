@@ -53,18 +53,13 @@ project:
     - title: Clustering,  Other topics
       children:
         - file: notebooks/high-dimensional-spaces/Exhaustive-Clustering.ipynb
+        - file: notebooks/high-dimensional-spaces/Proximity-Matrices-and-Dissimilarity.ipynb
         - file: notebooks/high-dimensional-spaces/Hierarchical-Clustering.ipynb
         - file: notebooks/high-dimensional-spaces/Tumor-Microarray-Example.md
-        - file: notebooks/high-dimensional-spaces/Proximity-Matrices-and-Dissimilarity.ipynb
         - file: notebooks/high-dimensional-spaces/Three-Families-of-Clustering-Algorithms.ipynb
         - file: notebooks/high-dimensional-spaces/K-Medoids.ipynb
-        - file: notebooks/high-dimensional-spaces/Practical-Issues-Cluster-Number.ipynb
-
         - file: notebooks/high-dimensional-spaces/Spectral-Clustering.ipynb
-        - file: notebooks/high-dimensional-spaces/DBSCAN.ipynb
-        - file: notebooks/high-dimensional-spaces/Fuzzy-C-Means.ipynb
-        - file: notebooks/high-dimensional-spaces/Mean-Shift.ipynb
-        - file: notebooks/high-dimensional-spaces/Affinity-Propagation.ipynb
+        - file: notebooks/random-graphs/Basic-Graph-Algorithms.ipynb
 
     - title: High-Dimensional Spaces
       children:
@@ -100,11 +95,17 @@ project:
     - title: Graphs, Random Graphs, and Random Walks
       children:
         - file: notebooks/random-graphs/Introduction.md
-        - file: notebooks/random-graphs/Basic-Graph-Algorithms.ipynb
         - file: notebooks/random-graphs/Fundamentals.ipynb
         - file: notebooks/random-graphs/Erdos-Renyi.ipynb
         - file: notebooks/random-graphs/Phase-Transition.ipynb
         - file: notebooks/random-graphs/Markov-Chains-and-PageRank.md
+    - title: Additional Clustering Methods and Practical Considerations
+      children:
+        - file: notebooks/high-dimensional-spaces/Practical-Issues-Cluster-Number.ipynb
+        - file: notebooks/high-dimensional-spaces/DBSCAN.ipynb
+        - file: notebooks/high-dimensional-spaces/Fuzzy-C-Means.ipynb
+        - file: notebooks/high-dimensional-spaces/Mean-Shift.ipynb
+        - file: notebooks/high-dimensional-spaces/Affinity-Propagation.ipynb
     - title: Appendix
       children:
         - file: notebooks/python/Computation-on-arrays-broadcasting.ipynb
