@@ -60,17 +60,12 @@ project:
     - title: "خوشه‌بندی و موضوع‌های دیگر"
       children:
         - file: high-dimensional-spaces/Exhaustive-Clustering.md
+        - file: high-dimensional-spaces/Proximity-Matrices-and-Dissimilarity.ipynb
         - file: high-dimensional-spaces/Hierarchical-Clustering.ipynb
         - file: high-dimensional-spaces/Tumor-Microarray-Example.md
-        - file: high-dimensional-spaces/Proximity-Matrices-and-Dissimilarity.ipynb
         - file: high-dimensional-spaces/Three-Families-of-Clustering-Algorithms.ipynb
         - file: high-dimensional-spaces/K-Medoids.ipynb
-        - file: high-dimensional-spaces/Practical-Issues-Cluster-Number.ipynb
         - file: high-dimensional-spaces/Spectral-Clustering.ipynb
-        - file: high-dimensional-spaces/DBSCAN.ipynb
-        - file: high-dimensional-spaces/Fuzzy-C-Means.ipynb
-        - file: high-dimensional-spaces/Mean-Shift.ipynb
-        - file: high-dimensional-spaces/Affinity-Propagation.ipynb
     - title: "فضاهای با ابعاد بالا"
       children:
         - file: high-dimensional-spaces/High-Dimensional-Spaces.md
@@ -108,6 +103,13 @@ project:
         # - file: random-graphs/Erdos-Renyi.ipynb
         # - file: random-graphs/Phase-Transition.ipynb
         # - file: random-graphs/Markov-Chains-and-PageRank.md
+    - title: "روش‌های تکمیلی خوشه‌بندی و ملاحظات عملی"
+      children:
+        - file: high-dimensional-spaces/Practical-Issues-Cluster-Number.ipynb
+        - file: high-dimensional-spaces/DBSCAN.ipynb
+        - file: high-dimensional-spaces/Fuzzy-C-Means.ipynb
+        - file: high-dimensional-spaces/Mean-Shift.ipynb
+        - file: high-dimensional-spaces/Affinity-Propagation.ipynb
     - title: "پیوست"
       children:
         # - file: python/Computation-on-arrays-broadcasting.ipynb
